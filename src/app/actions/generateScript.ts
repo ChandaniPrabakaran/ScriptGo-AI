@@ -26,7 +26,9 @@ export async function generateScript(formData: {
         throw new Error("Unauthorized");
     }
 
-    const languageInstruction = formData.language ? `The entire script MUST be written in ${formData.language}.` : "";
+    const languageInstruction = formData.language && formData.language !== "English"
+        ? `STRICT REQUIREMENT: The ENTITY of the script, including BOTH the 'visual' descriptions and the 'audio/dialogue' content, MUST be written entirely in ${formData.language}. Do not use any English.`
+        : "";
     const frameworkInstruction = formData.framework && formData.framework !== "None"
         ? `Follow the ${formData.framework} marketing framework strictly for the structure of the script.`
         : "";
@@ -38,10 +40,10 @@ export async function generateScript(formData: {
     
     The output must be a JSON object with a 'content' field that is an array of objects.
     Each object in the array represents a scene or segment and MUST have two fields:
-    - 'visual': Detailed visual cue or instructions for the camera/editor. (Keep visual instructions in English but ensure the description matches the context).
-    - 'audio': The exact words to be spoken or sound effects in ${formData.language || 'English'}.
+    - 'visual': Detailed visual cue or instructions for the camera/editor, written COMPLETELY in ${formData.language || 'English'}.
+    - 'audio': The exact words to be spoken or sound effects, written COMPLETELY in ${formData.language || 'English'}.
 
-    Return ONLY the JSON object. Do not include any other text or markdown formatting.
+    Return ONLY the JSON object. Do not include any other text, markdown formatting, or English translations.
   `;
 
     try {
