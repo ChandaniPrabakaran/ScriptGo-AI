@@ -31,6 +31,8 @@ function EditorContent() {
     const [platform, setPlatform] = useState("YouTube");
     const [length, setLength] = useState("Standard");
     const [audience, setAudience] = useState("General");
+    const [language, setLanguage] = useState("English");
+    const [framework, setFramework] = useState("None");
 
     const [loading, setLoading] = useState(false);
     const [saveLoading, setSaveLoading] = useState(false);
@@ -69,9 +71,11 @@ function EditorContent() {
         try {
             // Pass length and audience in the prompt for more detailed results
             const result = await generateScript({
-                topic: `${topic} (Length: ${length}, Audience: ${audience})`,
+                topic,
                 tone,
-                platform
+                platform,
+                language,
+                framework
             });
             setScript(result.content);
             setScriptId(result.id);
@@ -164,8 +168,8 @@ function EditorContent() {
                                             type="button"
                                             onClick={() => setPlatform(p)}
                                             className={`px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider border transition-all ${platform === p
-                                                    ? "bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-600/20"
-                                                    : "bg-slate-900/50 border-slate-800 text-slate-500 hover:border-slate-600"
+                                                ? "bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-600/20"
+                                                : "bg-slate-900/50 border-slate-800 text-slate-500 hover:border-slate-600"
                                                 }`}
                                         >
                                             {p}
@@ -183,7 +187,7 @@ function EditorContent() {
                                     onChange={(e) => setTone(e.target.value)}
                                     className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all font-medium appearance-none cursor-pointer"
                                 >
-                                    {["Professional", "Funny", "Epic", "Storytelling", "educational", "Angry"].map(t => (
+                                    {["Professional", "Funny", "Epic", "Storytelling", "Educational", "Angry"].map(t => (
                                         <option key={t} className="bg-slate-900">{t}</option>
                                     ))}
                                 </select>
@@ -216,6 +220,38 @@ function EditorContent() {
                                         <option>General</option>
                                         <option>Experts</option>
                                         <option>Beginners</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="space-y-2">
+                                    <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
+                                        <Globe className="w-3 h-3" /> Language
+                                    </label>
+                                    <select
+                                        value={language}
+                                        onChange={(e) => setLanguage(e.target.value)}
+                                        className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-2.5 text-[10px] font-bold focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                                    >
+                                        {["English", "Tamil", "Hindi", "Spanish", "French", "German"].map(l => (
+                                            <option key={l}>{l}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
+                                        <Filter className="w-3 h-3" /> Framework
+                                    </label>
+                                    <select
+                                        value={framework}
+                                        onChange={(e) => setFramework(e.target.value)}
+                                        className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-2.5 text-[10px] font-bold focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                                    >
+                                        <option>None</option>
+                                        <option>AIDA (Attention, Interest, Desire, Action)</option>
+                                        <option>PAS (Problem, Agitation, Solution)</option>
+                                        <option>Storytelling</option>
                                     </select>
                                 </div>
                             </div>
