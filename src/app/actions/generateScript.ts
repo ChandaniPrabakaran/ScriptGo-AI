@@ -98,3 +98,70 @@ export async function updateScript(id: string, content: any) {
     if (error) throw error;
     return { success: true };
 }
+export async function generateCalendar(formData: {
+    topic: string;
+    tone: string;
+    platform: string;
+    language?: string;
+    days: number;
+}) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+        throw new Error("Unauthorized");
+    }
+
+    const languageInstruction = formData.language && formData.language !== "English"
+        ? `STRICT REQUIREMENT: Everything in the response MUST be written in ${formData.language}.`
+        : "";
+
+    const prompt = `
+    Create a ${formData.days}-day content calendar about "${formData.topic}" for ${formData.platform}.
+    Tone: ${formData.tone}.
+    ${languageInstruction}
+
+    The output must be a JSON object with a 'days' field that is an array of ${formData.days} objects.
+    Each object MUST have:
+    - 'day': Number (1 to ${formData.days})
+    - 'title': A catchy title for this day's post.
+    - 'script': An array of objects, each with 'visual' and 'audio' fields (like a normal script segment).
+
+    Return ONLY the JSON object. No markdown, no extra text.
+    `;
+
+    try {
+        const response = await openai.chat.completions.create({
+            model: "google/gemini-2.0-flash-001",
+            messages: [
+                {
+                    role: "system",
+                    content: "You are an expert content strategist and scriptwriter. Respond only with valid JSON.",
+                },
+                { role: "user", content: prompt },
+            ],
+        });
+
+        const content = response.choices[0].message.content || "{}";
+        const cleanJson = content.replace(/```json|```/g, "").trim();
+        const parsedResult = JSON.parse(cleanJson);
+
+        // Save as a special type of script
+        const { data: script, error } = await supabase
+            .from("scripts")
+            .insert({
+                user_id: user.id,
+                title: `${formData.days}-Day Plan: ${formData.topic}`,
+                platform: "Calendar",
+                content: parsedResult.days,
+            })
+            .select()
+            .single();
+
+        if (error) throw error;
+        return script;
+    } catch (error) {
+        console.error("Error generating calendar:", error);
+        throw new Error("Failed to generate content calendar");
+    }
+}

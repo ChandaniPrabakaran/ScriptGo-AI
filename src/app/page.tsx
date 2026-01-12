@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layout, Sparkles, Send, Shield, Zap, ArrowRight, Play, Globe } from "lucide-react";
+import { Layout, Sparkles, Send, Shield, Zap, ArrowRight, Play, Globe, Calendar as CalendarIcon } from "lucide-react";
 
 export default function Home() {
   return (
@@ -127,18 +127,19 @@ export default function Home() {
         </div>
 
         {/* Features */}
-        <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-40">
+        <div id="features" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-40">
           {[
             { icon: <Zap className="text-indigo-400" />, title: "Hyper-Speed", desc: "Generate multi-scene scripts in under 3 seconds with Gemini 2.0." },
             { icon: <Sparkles className="text-emerald-400" />, title: "Dual-Stream", desc: "Sync your visuals and audio perfectly with our split-screen editor." },
+            { icon: <CalendarIcon className="text-amber-400" />, title: "Auto-Calendar", desc: "Plan 7 or 30 days of consecutive content in one single click." },
             { icon: <Shield className="text-blue-400" />, title: "Cloud Sync", desc: "Save your creations to Supabase and access them anywhere, anytime." }
           ].map((f, i) => (
-            <div key={i} className="p-10 glass border border-slate-800 rounded-[40px] text-left space-y-4 hover:border-indigo-500/50 transition-all hover:bg-slate-900/40 relative overflow-hidden group">
-              <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/5">
+            <div key={i} className="p-8 glass border border-slate-800 rounded-[40px] text-left space-y-4 hover:border-indigo-500/50 transition-all hover:bg-slate-900/40 relative overflow-hidden group">
+              <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/5">
                 {f.icon}
               </div>
-              <h3 className="text-2xl font-black italic tracking-tighter text-slate-100">{f.title}</h3>
-              <p className="text-slate-500 font-medium leading-relaxed italic">{f.desc}</p>
+              <h3 className="text-xl font-black italic tracking-tighter text-slate-100">{f.title}</h3>
+              <p className="text-slate-500 text-sm font-medium leading-relaxed italic">{f.desc}</p>
             </div>
           ))}
         </div>

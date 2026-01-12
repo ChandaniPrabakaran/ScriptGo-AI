@@ -30,9 +30,10 @@ export default async function DashboardPage() {
                             <span>Script<span className="text-indigo-400 font-black">GO</span></span>
                         </Link>
                         <div className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
-                            <Link href="#library" className="text-slate-100 italic font-bold">Library</Link>
-                            <Link href="#templates" className="hover:text-slate-100 transition-colors italic">Templates</Link>
-                            <Link href="#analytics" className="hover:text-slate-100 transition-colors italic">Analytics</Link>
+                            <Link href="#library" className="text-slate-100 italic font-bold text-xs uppercase tracking-widest">Library</Link>
+                            <Link href="/calendar" className="hover:text-slate-100 transition-colors italic text-xs uppercase tracking-widest">Calendar</Link>
+                            <Link href="#templates" className="hover:text-slate-100 transition-colors italic text-xs uppercase tracking-widest">Templates</Link>
+                            <Link href="#analytics" className="hover:text-slate-100 transition-colors italic text-xs uppercase tracking-widest">Analytics</Link>
                         </div>
                     </div>
 
