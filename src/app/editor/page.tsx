@@ -61,7 +61,27 @@ function EditorContent() {
         if (data) {
             setTopic(data.title);
             setPlatform(data.platform);
-            setScript(data.content);
+
+            // If it's a calendar, flatten the multiple days into one script list
+            if (data.platform === "Calendar" && Array.isArray(data.content)) {
+                const flattenedScript: ScriptRow[] = [];
+                data.content.forEach((day: any) => {
+                    // Add a separator for the day
+                    flattenedScript.push({
+                        visual: `[ DAY ${day.day} ]`,
+                        audio: day.title.toUpperCase()
+                    });
+                    // Add the day's script segments
+                    if (Array.isArray(day.script)) {
+                        flattenedScript.push(...day.script);
+                    }
+                    // Add empty spacer
+                    flattenedScript.push({ visual: "", audio: "" });
+                });
+                setScript(flattenedScript);
+            } else {
+                setScript(data.content);
+            }
         }
     };
 

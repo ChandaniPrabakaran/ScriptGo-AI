@@ -23,6 +23,7 @@ export default function CalendarPage() {
     const [loading, setLoading] = useState(false);
     const [calendars, setCalendars] = useState<any[]>([]);
     const [selectedCalendar, setSelectedCalendar] = useState<CalendarDay[] | null>(null);
+    const [selectedCalendarId, setSelectedCalendarId] = useState<string | null>(null);
     const [selectedDay, setSelectedDay] = useState<CalendarDay | null>(null);
 
     const router = useRouter();
@@ -54,6 +55,7 @@ export default function CalendarPage() {
                 days
             });
             setSelectedCalendar(result.content);
+            setSelectedCalendarId(result.id);
             fetchCalendars();
         } catch (error) {
             console.error(error);
@@ -175,11 +177,12 @@ export default function CalendarPage() {
                                     key={cal.id}
                                     onClick={() => {
                                         setSelectedCalendar(cal.content);
+                                        setSelectedCalendarId(cal.id);
                                         setSelectedDay(null);
                                     }}
-                                    className={`w-full text-left p-4 rounded-[24px] border transition-all ${selectedCalendar === cal.content ? 'bg-indigo-600 border-indigo-500' : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'}`}
+                                    className={`w-full text-left p-4 rounded-[24px] border transition-all ${selectedCalendarId === cal.id ? 'bg-indigo-600 border-indigo-500' : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'}`}
                                 >
-                                    <p className={`text-[10px] font-black uppercase tracking-widest mb-1 ${selectedCalendar === cal.content ? 'text-indigo-200' : 'text-slate-500'}`}>{cal.title.split(':')[0]}</p>
+                                    <p className={`text-[10px] font-black uppercase tracking-widest mb-1 ${selectedCalendarId === cal.id ? 'text-indigo-200' : 'text-slate-500'}`}>{cal.title.split(':')[0]}</p>
                                     <p className="font-bold italic truncate tracking-tight">{cal.title.split(':')[1] || cal.title}</p>
                                 </button>
                             ))}
@@ -256,8 +259,22 @@ export default function CalendarPage() {
                                         </div>
 
                                         <div className="p-8 border-t border-slate-800 bg-slate-950/40 flex justify-end gap-4">
-                                            <button className="px-6 py-3 rounded-2xl border border-slate-800 text-[10px] font-black uppercase tracking-widest hover:bg-slate-800 transition-all">Copy Script</button>
-                                            <button className="px-8 py-3 rounded-2xl bg-indigo-600 text-[10px] font-black uppercase tracking-widest text-white hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-600/20">Send to Workspace</button>
+                                            <button
+                                                onClick={() => {
+                                                    const text = selectedDay.script.map(s => `VISUAL: ${s.visual}\nAUDIO: ${s.audio}`).join('\n\n');
+                                                    navigator.clipboard.writeText(text);
+                                                    alert("Script copied!");
+                                                }}
+                                                className="px-6 py-3 rounded-2xl border border-slate-800 text-[10px] font-black uppercase tracking-widest hover:bg-slate-800 transition-all"
+                                            >
+                                                Copy Script
+                                            </button>
+                                            <button
+                                                onClick={() => router.push(`/editor?id=${selectedCalendarId}`)}
+                                                className="px-8 py-3 rounded-2xl bg-indigo-600 text-[10px] font-black uppercase tracking-widest text-white hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-600/20"
+                                            >
+                                                Send to Workspace
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
