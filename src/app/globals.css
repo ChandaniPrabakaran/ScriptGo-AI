@@ -17,6 +17,18 @@
 
   --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 30px rgba(180, 219, 192, 0.2);
+
+  --animate-shimmer: shimmer 3s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 0% center;
+    }
+
+    100% {
+      background-position: 200% center;
+    }
+  }
 }
 
 @layer base {
@@ -29,7 +41,7 @@
 
 @layer components {
 
-  /* Fix: Use standard shadow property for custom variables if Tailwind @apply fails to resolve them directly */
+  /* Fix: Manually applying properties that cause @apply resolution issues in certain environments */
   .glass-card {
     @apply bg-white/[0.03] border border-white/[0.05] backdrop-blur-3xl rounded-[32px] transition-all duration-500;
     box-shadow: var(--shadow-premium);
@@ -49,26 +61,13 @@
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-mint via-honeydew to-mint bg-[length:200%_auto] animate-shimmer;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 0% center;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-mint via-honeydew to-mint bg-[length:200%_auto];
+    animation: var(--animate-shimmer);
   }
 
-  100% {
-    background-position: 200% center;
+  .kinetic-text {
+    @apply font-black italic tracking-tighter uppercase leading-none;
   }
-}
-
-.animate-shimmer {
-  animation: shimmer 3s linear infinite;
-}
-
-.kinetic-text {
-  @apply font-black italic tracking-tighter uppercase leading-none;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
