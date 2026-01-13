@@ -44,64 +44,54 @@ body {
   @apply bg-surface/30 border border-honeydew/10 rounded-2xl p-8 transition-all duration-300 hover:border-primary/50 hover:bg-surface/50;
 }
 
-.primary-button {
-  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-primary text-honeydew hover:brightness-110 shadow-lg shadow-primary/20;
-}
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] border border-white/[0.05] backdrop-blur-3xl rounded-[32px] transition-all duration-500 shadow-premium;
+  }
 
-.secondary-button {
-  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-honeydew text-coffee hover:bg-white;
-}
+  .glass-card-hover {
+    @apply hover:bg-white/[0.05] hover:border-mint/20 hover:shadow-glow hover:-translate-y-1;
+  }
 
-.outline-button {
-  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 border border-honeydew/20 text-honeydew hover:bg-honeydew/5;
-}
+  .btn-primary {
+    @apply bg-mint text-coffee px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-[0.2em] transition-all active:scale-95 shadow-lg shadow-mint/10 hover:shadow-mint/20 hover:scale-[1.02];
+  }
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-honeydew to-grape;
-}
-
-.glass-morphism {
-  @apply backdrop-blur-xl bg-midnight/40 border border-honeydew/10;
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-mint via-honeydew to-mint bg-[length:200%_auto] animate-shimmer;
+  }
 }
 
 /* Animations */
-@keyframes type {
-  from {
-    width: 0
+@keyframes shimmer {
+  0% {
+    bg-position: 0% center;
   }
 
-  to {
-    width: 100%
+  100% {
+    bg-position: 200% center;
   }
 }
 
-.animate-type {
-  overflow: hidden;
-  white-space: nowrap;
-  animation: type 2s steps(40, end);
+.animate-shimmer {
+  animation: shimmer 3s linear infinite;
+}
+
+.kinetic-text {
+  @apply font-black italic tracking-tighter uppercase leading-none;
 }
 
 /* Scrollbar Fixes */
-::-webkit-scrollbar {
-  width: 5px;
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(226, 252, 239, 0.1);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(226, 252, 239, 0.2);
-}
-
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(226, 252, 239, 0.1) transparent;
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/5 rounded-full hover:bg-mint/20 transition-colors;
 }
 
 h1,
