@@ -3,53 +3,85 @@
 @import "tailwindcss";
 
 @theme {
-  --color-prussian: #0B132B;
-  --color-space: #1C2541;
-  --color-dusk: #3A506B;
-  --color-teal: #5BC0BE;
-  --color-ice: #6FFFE9;
+  --color-primary: #2E72E7;
+  --color-background: #000000;
+  --color-surface: #0D0D0D;
+  --color-muted: #94A3B8;
+  --color-accent: #2E72E7;
+
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
 
   --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui;
 }
 
 :root {
-  --prussian: #0B132B;
-  --space: #1C2541;
-  --dusk: #3A506B;
-  --teal: #5BC0BE;
-  --ice: #6FFFE9;
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --primary: #2E72E7;
+  --secondary: #94A3B8;
+  --surface: #0D0D0D;
+  --border: rgba(255, 255, 255, 0.1);
 }
 
 body {
-  background-color: var(--prussian);
-  color: #F8FAFC;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
 }
 
-.glass-card {
-  @apply bg-space/30 backdrop-blur-xl border border-dusk/20 shadow-2xl;
+/* Premium Component Styling */
+.bento-card {
+  @apply bg-surface border border-white/5 rounded-2xl p-8 transition-all duration-300 hover:border-primary/30 hover:bg-white/[0.02];
+}
+
+.pill-button {
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95;
+}
+
+.primary-button {
+  @apply pill-button bg-primary text-white hover:bg-[#3B82F6] shadow-[0_0_20px_rgba(46, 114, 231, 0.2)];
+}
+
+.secondary-button {
+  @apply pill-button bg-white text-black hover:bg-slate-100;
+}
+
+.outline-button {
+  @apply pill-button border border-white/10 text-white hover:bg-white/5;
 }
 
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-teal to-ice;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-400;
 }
 
 /* Scrollbar Fixes */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--dusk);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--dusk) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
 }

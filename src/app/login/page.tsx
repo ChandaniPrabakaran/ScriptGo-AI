@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { Layout, Mail, Lock, Loader2, Sparkles, ArrowRight, ShieldCheck, KeyRound } from "lucide-react";
+import { Layout, Mail, Lock, Loader2, Sparkles, ArrowRight, ShieldCheck, KeyRound, SparkleIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -30,7 +31,7 @@ export default function LoginPage() {
                     },
                 });
                 if (error) throw error;
-                alert("Confirmation email sent! Please check your inbox.");
+                alert("Gatekeeper check initiated. Please verify your email.");
             } else {
                 const { error } = await supabase.auth.signInWithPassword({ email, password });
                 if (error) throw error;
@@ -45,64 +46,66 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-prussian text-slate-100 flex items-center justify-center p-6 relative overflow-hidden">
-            {/* Ambient background */}
+        <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-8 relative overflow-hidden font-sans">
+            {/* Ambient Depth */}
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none -z-10">
-                <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-teal/5 blur-[120px] rounded-full" />
-                <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-space/10 blur-[100px] rounded-full" />
+                <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full animate-pulse" />
+                <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full" />
             </div>
 
-            <div className="w-full max-w-[450px] space-y-10">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="w-16 h-16 bg-teal rounded-2xl flex items-center justify-center shadow-xl shadow-teal/10 rotate-3">
-                        <Layout className="w-8 h-8 text-prussian" />
-                    </div>
-                    <div className="text-center">
-                        <h1 className="text-3xl font-bold tracking-tight">Script<span className="text-teal">Go</span></h1>
-                        <p className="text-[10px] font-bold uppercase text-slate-500 tracking-[0.2em] mt-2">Next-Gen Content Foundry</p>
-                    </div>
+            <div className="w-full max-w-[480px] space-y-12">
+                <div className="flex flex-col items-center gap-6">
+                    <Link href="/" className="flex flex-col items-center gap-4 group">
+                        <div className="w-16 h-16 bg-primary rounded-[24px] flex items-center justify-center shadow-2xl shadow-primary/20 transition-transform group-hover:rotate-12">
+                            <SparkleIcon className="w-8 h-8 text-white" />
+                        </div>
+                        <div className="text-center">
+                            <h1 className="text-4xl font-black tracking-tighter uppercase">One<span className="text-primary italic">Auth</span></h1>
+                            <p className="text-[10px] font-bold uppercase text-muted tracking-[0.4em] mt-2">Next-Gen Interface Protocol</p>
+                        </div>
+                    </Link>
                 </div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-10 bg-space/20 border border-dusk/20 rounded-[40px] backdrop-blur-3xl shadow-2xl relative"
+                    className="bento-card border-white/10 bg-white/[0.03] p-12 backdrop-blur-3xl shadow-[0_50px_100px_rgba(0,0,0,0.8)] rounded-[48px]"
                 >
-                    <div className="mb-10">
-                        <h2 className="text-2xl font-bold tracking-tight mb-2">
-                            {isSignUp ? "Create your workspace" : "Welcome back"}
+                    <div className="mb-12">
+                        <h2 className="text-3xl font-black tracking-tight mb-3 uppercase italic">
+                            {isSignUp ? "Initialize Access" : "Secure Entry"}
                         </h2>
-                        <p className="text-slate-400 text-sm font-medium">
-                            {isSignUp ? "Join the next generation of narrative production." : "Authenticate to access your creative reservoir."}
+                        <p className="text-muted text-sm font-medium leading-relaxed">
+                            {isSignUp ? "Join the elite layer of content architects. Create your workspace." : "Authenticate to access your creative reservoir and active engines."}
                         </p>
                     </div>
 
-                    <form onSubmit={handleAuth} className="space-y-6">
-                        <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Account Email</label>
-                            <div className="relative">
-                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
+                    <form onSubmit={handleAuth} className="space-y-8">
+                        <div className="space-y-3">
+                            <label className="text-[10px] font-bold text-muted uppercase tracking-[0.3em] ml-1">Account Email</label>
+                            <div className="relative group">
+                                <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-primary transition-colors" />
                                 <input
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="Enter your email"
-                                    className="w-full bg-prussian/50 border border-dusk/30 rounded-2xl pl-12 pr-4 py-4 text-sm font-medium focus:ring-2 focus:ring-teal/30 outline-none transition-all placeholder:text-slate-700"
+                                    placeholder="yourname@workspace.com"
+                                    className="w-full bg-black/40 border border-white/10 rounded-[20px] pl-14 pr-6 py-5 text-sm font-bold focus:ring-1 focus:ring-primary/50 outline-none transition-all placeholder:text-muted/30"
                                     required
                                 />
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Password</label>
-                            <div className="relative">
-                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
+                        <div className="space-y-3">
+                            <label className="text-[10px] font-bold text-muted uppercase tracking-[0.3em] ml-1">Secure Shield</label>
+                            <div className="relative group">
+                                <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-primary transition-colors" />
                                 <input
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    placeholder="••••••••"
-                                    className="w-full bg-prussian/50 border border-dusk/30 rounded-2xl pl-12 pr-4 py-4 text-sm font-medium focus:ring-2 focus:ring-teal/30 outline-none transition-all placeholder:text-slate-700"
+                                    placeholder="••••••••••••"
+                                    className="w-full bg-black/40 border border-white/10 rounded-[20px] pl-14 pr-6 py-5 text-sm font-bold focus:ring-1 focus:ring-primary/50 outline-none transition-all placeholder:text-muted/30"
                                     required
                                 />
                             </div>
@@ -111,12 +114,12 @@ export default function LoginPage() {
                         <AnimatePresence>
                             {error && (
                                 <motion.div
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: "auto" }}
-                                    exit={{ opacity: 0, height: 0 }}
-                                    className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-500 text-xs font-bold flex items-center gap-3 overflow-hidden"
+                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.9 }}
+                                    className="p-5 bg-red-500/10 border border-red-500/20 rounded-[20px] text-red-500 text-[11px] font-black uppercase tracking-widest flex items-center gap-4"
                                 >
-                                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                                    <ShieldCheck className="w-5 h-5 shrink-0" />
                                     {error}
                                 </motion.div>
                             )}
@@ -125,27 +128,27 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-teal text-prussian font-bold py-4.5 rounded-2xl flex items-center justify-center gap-2 transition-all hover:bg-ice shadow-xl shadow-teal/5 disabled:opacity-50"
+                            className="primary-button w-full flex items-center justify-center gap-3 !py-5 shadow-2xl shadow-primary/20 disabled:opacity-50"
                         >
-                            {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
-                                <>{isSignUp ? "Initialize Account" : "Access Engine"} <ArrowRight className="w-4 h-4" /></>
+                            {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
+                                <>{isSignUp ? "INITIALIZE WORKSPACE" : "ACCESS PLATFORM"} <ArrowRight className="w-5 h-5" /></>
                             )}
                         </button>
                     </form>
 
-                    <div className="mt-10 pt-8 border-t border-dusk/10 text-center">
+                    <div className="mt-12 pt-10 border-t border-white/5 text-center">
                         <button
                             onClick={() => setIsSignUp(!isSignUp)}
-                            className="text-sm font-semibold text-slate-500 hover:text-white transition-colors"
+                            className="text-xs font-bold text-muted hover:text-white transition-colors tracking-widest"
                         >
-                            {isSignUp ? "Already a member? " : "New to the engine? "}
-                            <span className="text-teal font-bold">{isSignUp ? "Sign In" : "Get Started"}</span>
+                            {isSignUp ? "RETURNING ARCHITECT? " : "NEW TO THE ENGINE? "}
+                            <span className="text-primary">{isSignUp ? "SIGN IN" : "INITIALIZE ACCOUNT"}</span>
                         </button>
                     </div>
                 </motion.div>
 
-                <p className="text-center text-[10px] font-bold text-slate-600 uppercase tracking-[0.3em]">
-                    ScriptGo v4.2 // Encrypted Auth Protocol
+                <p className="text-center text-[9px] font-bold text-muted uppercase tracking-[0.5em]">
+                    OneScript Architecture // Protected Segment
                 </p>
             </div>
         </div>
