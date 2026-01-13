@@ -158,13 +158,21 @@ export default function LandingPage() {
           </motion.div>
 
           <h1 className="text-7xl lg:text-[140px] font-black italic tracking-tighter text-white uppercase leading-[0.8] mb-12 relative">
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {"Master".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
-              {"the".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+            <div className="flex flex-wrap justify-center gap-x-16 gap-y-4">
+              <div className="flex">
+                {"Master".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+              </div>
+              <div className="flex">
+                {"the".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+              </div>
             </div>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {"Logic".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
-              {"of".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+            <div className="flex flex-wrap justify-center gap-x-16 gap-y-4">
+              <div className="flex">
+                {"Logic".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+              </div>
+              <div className="flex">
+                {"of".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+              </div>
             </div>
             <div className="h-[140px] flex items-center justify-center mt-4">
               <AnimatePresence mode="wait">
