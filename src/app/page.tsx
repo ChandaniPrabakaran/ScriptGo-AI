@@ -16,7 +16,7 @@ const typewriterWords = [
 ];
 
 // 1. High-end interactive background
-const MeshGradient = () => (
+const MeshGradient = ({ mounted }: { mounted: boolean }) => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
     <motion.div
       animate={{
@@ -39,8 +39,8 @@ const MeshGradient = () => (
     <div className="absolute inset-0 bg-[#120C0D]/20 backdrop-blur-[100px]" />
     <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
 
-    {/* Floating Bits */}
-    {Array.from({ length: 30 }).map((_, i) => (
+    {/* Floating Bits - Gated by mounted state to avoid mismatch */}
+    {mounted && Array.from({ length: 30 }).map((_, i) => (
       <motion.div
         key={i}
         initial={{ opacity: 0, scale: 0 }}
@@ -207,8 +207,10 @@ export default function LandingPage() {
   };
 
   const [activeWordIdx, setActiveWordIdx] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const interval = setInterval(() => {
       setActiveWordIdx((prev) => (prev + 1) % typewriterWords.length);
     }, 2500);
@@ -217,7 +219,7 @@ export default function LandingPage() {
 
   return (
     <div ref={targetRef} className="min-h-screen bg-coffee text-honeydew font-sans selection:bg-mint/30 overflow-x-hidden">
-      <MeshGradient />
+      <MeshGradient mounted={mounted} />
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 border-b border-white/[0.03] bg-[#120C0D]/40 backdrop-blur-xl">
@@ -486,7 +488,7 @@ export default function LandingPage() {
 
               <div className="relative aspect-square bg-[#120C0D] rounded-[48px] border border-white/[0.05] shadow-2xl overflow-hidden group">
                 <div className="absolute inset-0 grid grid-cols-8 gap-px p-px">
-                  {Array.from({ length: 64 }).map((_, i) => (
+                  {mounted && Array.from({ length: 64 }).map((_, i) => (
                     <motion.div
                       key={i}
                       whileHover={{
