@@ -11,8 +11,8 @@ import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 
 const typewriterWords = [
-  "Narratives", "Engagement", "Retention", "ROI", "Attention", "Conversion",
-  "Algorithms", "Engines", "Sovereignty", "Identity"
+  "Creativity", "Engagement", "Retention", "Ideas", "Stories", "Content",
+  "Viral", "Growth", "Identity", "Presence"
 ];
 
 // 1. High-end interactive background
@@ -124,9 +124,9 @@ const MagneticButton = ({ children, className }: { children: React.ReactNode, cl
 // 3. Status Ticker Component
 const StatusTicker = () => {
   const statuses = [
-    "NEURAL_SYNTHESIS_ACTIVE", "LOAD_BALANCER_STABLE", "NARRATIVE_FOUNDRY_V1.5",
-    "ALGORITHM_PROTOCOL_OPTIMIZED", "CONVERSION_MATRICES_READY", "IDENTITY_VAULT_ENCRYPTED",
-    "EPOCH_PLANNER_ONLINE", "RETENTION_ENGINE_CALIBRATED"
+    "SCRIPT_ENGINE_ACTIVE", "READY_TO_CREATE", "SCRIPT_GO_V1.5",
+    "CONTENT_PROTOCOL_OPTIMIZED", "GROWTH_READY", "SECURE_SESSION",
+    "CAMPAIGN_SCANNER_ONLINE", "RETENTION_CALIBRATED"
   ];
 
   return (
@@ -232,11 +232,11 @@ export default function LandingPage() {
             >
               <Rocket className="w-4 h-4 text-coffee" />
             </motion.div>
-            <span className="text-xl font-black tracking-tighter uppercase italic text-white leading-none">Script<span className="text-mint ml-1">Go</span></span>
+            <span className="text-xl font-black tracking-tighter uppercase italic text-white leading-none">script<span className="text-mint ml-1">Go</span></span>
           </Link>
 
           <div className="hidden md:flex items-center gap-12">
-            {["Technology", "Foundry", "Network"].map((item) => (
+            {["Technology", "Creator Hub", "Community"].map((item) => (
               <Link key={item} href="#" className="relative text-[10px] font-black uppercase tracking-[0.3em] text-white/40 hover:text-mint transition-colors italic group overflow-hidden">
                 <span className="inline-block group-hover:-translate-y-full transition-transform duration-300">{item}</span>
                 <span className="absolute top-full left-0 inline-block group-hover:-translate-y-full transition-transform duration-300 text-mint">{item}</span>
@@ -248,7 +248,7 @@ export default function LandingPage() {
             <Link href="/login" className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40 hover:text-white transition-all italic">Access</Link>
             <MagneticButton>
               <Link href="/login" className="bg-white text-coffee px-6 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-mint transition-all shadow-xl italic flex items-center gap-2">
-                Initialize <ArrowRight className="w-3 h-3" />
+                Get Started <ArrowRight className="w-3 h-3" />
               </Link>
             </MagneticButton>
           </div>
@@ -266,7 +266,7 @@ export default function LandingPage() {
             <motion.div animate={{ rotate: 360 }} transition={{ duration: 4, repeat: Infinity, ease: "linear" }}>
               <CpuIcon className="w-3.5 h-3.5" />
             </motion.div>
-            <span className="relative z-10">Neural Synthesis Engine Online</span>
+            <span className="relative z-10">Script Generation Engine Online</span>
             <motion.div
               initial={{ x: "-100%" }}
               animate={{ x: "200%" }}
@@ -309,7 +309,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="max-w-xl text-white/40 text-[11px] font-black uppercase tracking-[0.3em] leading-relaxed mb-16 italic border-l-2 border-mint/20 pl-8">
-            <ScriptFadeText text="SCENARIO_ENGINE_INITIALIZED: DEPLOY ADVANCED NARRATIVE SYNTHESIS TO DOMINATE THE CORE ATTENTION ECONOMY. SUCCESS_ENCRYPTED_IN_LOGIC." />
+            <ScriptFadeText text="SYSTEM_READY: CREATE VIRAL SCRIPTS IN SECONDS. YOUR IDEAS, PERFECTLY WRITTEN FOR SOCIAL MEDIA DOMINATION." />
           </p>
 
           <div className="flex flex-col md:flex-row items-center gap-8">
@@ -317,7 +317,7 @@ export default function LandingPage() {
               <Link href="/login" className="bg-white text-coffee h-24 px-16 rounded-[40px] font-black text-base uppercase tracking-[0.2em] hover:bg-mint transition-all shadow-2xl shadow-mint/10 flex items-center gap-5 italic group relative overflow-hidden">
                 <div className="absolute inset-0 bg-mint/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
                 <span className="relative flex items-center gap-4">
-                  Start Synthesis <ChevronRight className="w-6 h-6 group-hover:translate-x-3 transition-transform duration-500" />
+                  Create Script <ChevronRight className="w-6 h-6 group-hover:translate-x-3 transition-transform duration-500" />
                 </span>
               </Link>
             </MagneticButton>
@@ -330,7 +330,7 @@ export default function LandingPage() {
                 <div className="absolute inset-0 rounded-full bg-mint/5 animate-ping opacity-0 group-hover:opacity-100" />
                 <Play className="w-6 h-6 fill-white/10 group-hover:fill-mint relative z-10" />
               </motion.div>
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] italic">Stream Protocol</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] italic">How it works</span>
             </button>
           </div>
         </motion.div>
@@ -364,9 +364,9 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
-              { icon: <Zap />, title: "Hyper Retention", desc: "ENGINEERED HOOKS THAT DOMINATE INITIAL SCROLL BEHAVIOR." },
-              { icon: <Shield />, title: "Brand Identity", desc: "COHERENT LOGIC SYSTEMS THAT PRESERVE YOUR DIGITAL AUTHORITY." },
-              { icon: <BarChart3 />, title: "ROI Mastery", desc: "NARRATIVES OPTIMIZED FOR CONVERSION AND MARKET SYNTHESIS." }
+              { icon: <Zap />, title: "Viral Hooks", desc: "ENGINEERED SCRIPTS THAT CAPTURE ATTENTION FROM THE FIRST SECOND." },
+              { icon: <Shield />, title: "Brand Voice", desc: "CONSISTENT WRITING THAT PRESERVES YOUR UNIQUE BRAND IDENTITY." },
+              { icon: <BarChart3 />, title: "Real Results", desc: "SCRIPTS OPTIMIZED FOR ENGAGEMENT AND FOLLOWER GROWTH." }
             ].map((feature, i) => (
               <motion.div
                 key={i}
@@ -417,7 +417,7 @@ export default function LandingPage() {
                   <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 2 }}>
                     <Layers className="w-4 h-4" />
                   </motion.span>
-                  Neural Layer Active
+                  Content Layer Active
                 </div>
                 <h2 className="text-5xl font-black italic tracking-tighter text-white uppercase leading-none">
                   <span className="block mb-2 overflow-hidden">
@@ -442,7 +442,7 @@ export default function LandingPage() {
                       className="inline-block"
                     >
                       <span className="flex">
-                        {"WORKFORCE,".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+                        {"CREATION,".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
                       </span>
                     </motion.span>
                   </span>
@@ -454,13 +454,13 @@ export default function LandingPage() {
                       className="inline-block text-gradient"
                     >
                       <span className="flex">
-                        {"AUTOMATED.".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+                        {"SIMPLIFIED.".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
                       </span>
                     </motion.span>
                   </span>
                 </h2>
                 <p className="text-white/20 text-[10px] font-black leading-relaxed italic uppercase tracking-[0.4em]">
-                  <ScriptFadeText text="SCRIPT_GO IS NOT JUST A TOOL; IT IS A PRODUCTION FOUNDRY. FROM EPOCH PLANNING TO FINAL SYNTHESIS, DOMINATED BY ALGORITHM-FIRST LOGIC." />
+                  <ScriptFadeText text="SCRIPT_GO IS YOUR PERSONAL WRITING ASSISTANT. FROM PLANNING THE MONTH TO THE FINAL SCRIPT, WE HELP YOU WIN." />
                 </p>
 
                 <div className="flex flex-wrap gap-8">
@@ -481,7 +481,7 @@ export default function LandingPage() {
 
                 <MagneticButton>
                   <Link href="/login" className="inline-flex items-center gap-4 bg-white/5 border border-white/10 px-8 py-4 rounded-2xl text-white hover:text-mint transition-all text-[11px] font-black uppercase tracking-[0.4em] italic group">
-                    Initialize Foundry <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+                    Try it free <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
                   </Link>
                 </MagneticButton>
               </div>
@@ -546,12 +546,12 @@ export default function LandingPage() {
           {/* New Interactive Call to Action */}
           <section className="text-center py-20 px-10 relative">
             <div className="max-w-4xl mx-auto glass-card p-20 bg-gradient-to-br from-white/[0.05] to-transparent border-mint/10">
-              <h2 className="text-5xl font-black italic tracking-tighter text-white uppercase mb-8">Ready to initiate <br /> the foundry?</h2>
+              <h2 className="text-5xl font-black italic tracking-tighter text-white uppercase mb-8">Ready to start <br /> your journey?</h2>
               <div className="flex flex-col md:flex-row justify-center items-center gap-10">
                 <MagneticButton>
-                  <Link href="/login" className="bg-mint text-coffee px-16 py-6 rounded-[32px] font-black text-sm uppercase tracking-widest hover:scale-110 transition-all shadow-2xl shadow-mint/20 italic">Authorize Access</Link>
+                  <Link href="/login" className="bg-mint text-coffee px-16 py-6 rounded-[32px] font-black text-sm uppercase tracking-widest hover:scale-110 transition-all shadow-2xl shadow-mint/20 italic">Sign Up Now</Link>
                 </MagneticButton>
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.6em] italic">Deploy status: Stable // Encrypted</p>
+                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.6em] italic">System status: Online // Secure</p>
               </div>
             </div>
           </section>
@@ -566,13 +566,13 @@ export default function LandingPage() {
               <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center group-hover:bg-mint group-hover:border-mint transition-all">
                 <Rocket className="w-5 h-5 text-white/40 group-hover:text-coffee" />
               </div>
-              <span className="text-xl font-black text-white uppercase italic tracking-tighter">ScriptGo</span>
+              <span className="text-xl font-black text-white uppercase italic tracking-tighter">scriptGo</span>
             </Link>
-            <p className="text-[9px] font-black text-white/10 uppercase tracking-[0.5em] italic text-center md:text-left">Nexus Production Stable // 2026</p>
+            <p className="text-[9px] font-black text-white/10 uppercase tracking-[0.5em] italic text-center md:text-left">scriptGo Production // 2026</p>
           </div>
 
           <div className="flex items-center gap-12">
-            {["Security", "Access", "Protocols"].map(item => (
+            {["Security", "Privacy", "Terms"].map(item => (
               <Link key={item} href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-white transition-colors italic relative group overflow-hidden">
                 <span className="block group-hover:-translate-y-full transition-transform duration-300">{item}</span>
                 <span className="absolute top-full left-0 block group-hover:-translate-y-full transition-transform duration-300 text-mint">{item}</span>

@@ -32,6 +32,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-coffee text-honeydew font-sans selection:bg-mint/30 selection:text-coffee;
     -webkit-font-smoothing: antialiased;

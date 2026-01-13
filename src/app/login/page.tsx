@@ -14,8 +14,8 @@ import Link from "next/link";
 const quotes = [
     { text: "The first draft is just you telling yourself the story.", author: "Terry Pratchett" },
     { text: "Writing is visual, even if there are no images yet.", author: "Production Code" },
-    { text: "Retention is the only metric that matters.", author: "Neural Engine" },
-    { text: "Every script is a blueprint for a miracle.", author: "Foundry Architect" }
+    { text: "Retention is the only metric that matters.", author: "Growth Engine" },
+    { text: "Every script is a blueprint for a miracle.", author: "Creator Studio" }
 ];
 
 export default function LoginPage() {
@@ -50,7 +50,7 @@ export default function LoginPage() {
                     },
                 });
                 if (error) throw error;
-                alert("Gatekeeper check initiated. Please verify your email.");
+                alert("Verification email sent accurately. Please check your inbox.");
             } else {
                 const { error } = await supabase.auth.signInWithPassword({ email, password });
                 if (error) throw error;
@@ -83,7 +83,7 @@ export default function LoginPage() {
                 <div className="relative z-10 w-full max-w-xl space-y-20">
                     <div className="flex items-center gap-8 group">
                         <div className="w-20 h-0.5 bg-mint group-hover:w-32 transition-all duration-700 shadow-[0_0_15px_#B4DBC0]" />
-                        <span className="text-[11px] font-black uppercase tracking-[0.8em] text-white italic">Gatekeeper Protocol</span>
+                        <span className="text-[11px] font-black uppercase tracking-[0.8em] text-white italic">Secure Access</span>
                     </div>
 
                     <div className="h-[280px] flex items-center text-left">
@@ -111,17 +111,17 @@ export default function LoginPage() {
                     <div className="grid grid-cols-2 gap-12 opacity-20 hover:opacity-100 transition-opacity duration-1000">
                         <div className="space-y-4">
                             <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-mint">
-                                <Terminal className="w-4 h-4" /> System_Access
+                                <Terminal className="w-4 h-4" /> Account_Lock
                             </div>
                             <div className="h-px bg-mint/20 w-full" />
-                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.3em]">Layer: encrypted // aes-256</p>
+                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.3em]">System: Secure // AES-256</p>
                         </div>
                         <div className="space-y-4">
                             <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-white">
-                                <Activity className="w-4 h-4" /> Foundry_Link
+                                <Activity className="w-4 h-4" /> Editor_Link
                             </div>
                             <div className="h-px bg-white/10 w-full" />
-                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.3em]">Status: active // binary_sync</p>
+                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.3em]">Status: Ready // Sync</p>
                         </div>
                     </div>
                 </div>
@@ -152,8 +152,8 @@ export default function LoginPage() {
                                 <Fingerprint className="w-10 h-10 text-mint" />
                             </motion.div>
                             <div className="space-y-3">
-                                <h1 className="text-4xl font-black tracking-tighter uppercase italic text-white leading-none">Access <span className="text-mint">Vault</span></h1>
-                                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">Initialize Neural Connection</p>
+                                <h1 className="text-4xl font-black tracking-tighter uppercase italic text-white leading-none">Sign <span className="text-mint">In</span></h1>
+                                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">Welcome to scriptGo</p>
                             </div>
                         </Link>
                     </div>
@@ -181,7 +181,7 @@ export default function LoginPage() {
                                 </div>
                                 <input
                                     type="password"
-                                    placeholder="Enter your security cipher"
+                                    placeholder="Enter your password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-sm font-medium focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/10 text-white italic"
@@ -206,7 +206,7 @@ export default function LoginPage() {
                                 disabled={loading}
                                 className="w-full bg-white text-coffee h-20 rounded-[28px] font-black text-sm tracking-[0.3em] shadow-2xl shadow-white/5 hover:bg-mint transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 disabled:opacity-50 italic group"
                             >
-                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : isSignUp ? "Initialize identity" : "Authorize session"}
+                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : isSignUp ? "Sign Up Now" : "Sign In"}
                                 {!loading && <MoveRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />}
                             </button>
 
@@ -216,7 +216,7 @@ export default function LoginPage() {
                                 className="w-full text-center text-white/10 hover:text-mint transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
                             >
                                 <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
-                                {isSignUp ? "Existing User // Login" : "New Node // Register"}
+                                {isSignUp ? "Already have an account? Login" : "New here? Register"}
                                 <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
                             </button>
                         </div>
@@ -228,7 +228,7 @@ export default function LoginPage() {
                             <ShieldCheck className="w-4 h-4 text-mint/40" /> SSL SECURE AUTH
                         </div>
                         <div className="flex items-center gap-3">
-                            <Command className="w-3 h-3" /> NEXUS STABLE 3.5
+                            <Command className="w-3 h-3" /> scriptGo v3.5
                         </div>
                     </div>
                 </motion.div>
