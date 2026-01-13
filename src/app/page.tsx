@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 
 const typewriterWords = [
-  "Engagement", "Retention", "ROI", "Attention", "Conversion", "Narratives"
+  "Narratives", "Engagement", "Retention", "ROI", "Attention", "Conversion",
+  "Algorithms", "Engines", "Sovereignty", "Identity"
 ];
 
 // High-end interactive background

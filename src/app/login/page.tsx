@@ -5,7 +5,8 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import {
     Mail, Lock, Loader2, ArrowRight, Quote, PencilLine,
-    Terminal, Activity, ShieldCheck, KeyRound, Sparkles, MoveRight
+    Terminal, Activity, ShieldCheck, KeyRound, Sparkles, MoveRight,
+    Fingerprint, Command, ShieldAlert
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -64,115 +65,126 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-coffee flex flex-col md:flex-row font-sans selection:bg-mint/30">
+        <div className="min-h-screen bg-coffee flex flex-col md:flex-row font-sans selection:bg-mint/30 overflow-hidden">
             {/* Cinematic Left Panel: Narrative Space */}
-            <div className="hidden md:flex md:w-1/2 relative overflow-hidden bg-[#0a0607] items-center justify-center p-20 border-r border-white/[0.03]">
+            <div className="hidden md:flex md:w-1/2 relative overflow-hidden bg-[#070505] items-center justify-center p-20 border-r border-white/5">
                 {/* Visual Textures */}
                 <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-mint)_0%,_transparent_100%)] opacity-[0.03]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-mint)_0%,_transparent_100%)] opacity-[0.05]" />
                     <motion.div
-                        animate={{ opacity: [0.05, 0.1, 0.05] }}
-                        transition={{ duration: 6, repeat: Infinity }}
-                        className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80')] bg-cover bg-center grayscale contrast-200 mix-blend-overlay"
+                        initial={{ scale: 1 }}
+                        animate={{ scale: 1.1 }}
+                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                        className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80')] bg-cover bg-center grayscale contrast-[400%] opacity-[0.07] mix-blend-screen"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-coffee via-transparent to-coffee opacity-90" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-coffee via-transparent to-coffee opacity-100" />
                 </div>
 
-                <div className="relative z-10 w-full max-w-xl space-y-16">
-                    <div className="flex items-center gap-6">
-                        <div className="w-16 h-1 bg-mint rounded-full shadow-[0_0_10px_#B4DBC0]" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.8em] text-white/40 italic">Gatekeeper Protocol</span>
+                <div className="relative z-10 w-full max-w-xl space-y-20">
+                    <div className="flex items-center gap-8 group">
+                        <div className="w-20 h-0.5 bg-mint group-hover:w-32 transition-all duration-700 shadow-[0_0_15px_#B4DBC0]" />
+                        <span className="text-[11px] font-black uppercase tracking-[0.8em] text-white italic">Gatekeeper Protocol</span>
                     </div>
 
-                    <div className="h-[240px] flex items-center">
+                    <div className="h-[280px] flex items-center">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={quoteIndex}
-                                initial={{ x: -20, opacity: 0, filter: "blur(10px)" }}
+                                initial={{ x: -20, opacity: 0, filter: "blur(15px)" }}
                                 animate={{ x: 0, opacity: 1, filter: "blur(0px)" }}
-                                exit={{ x: 20, opacity: 0, filter: "blur(10px)" }}
-                                transition={{ duration: 0.8, ease: "circOut" }}
-                                className="space-y-8"
+                                exit={{ x: 20, opacity: 0, filter: "blur(15px)" }}
+                                transition={{ duration: 1, ease: "circOut" }}
+                                className="space-y-10"
                             >
-                                <Quote className="w-12 h-12 text-mint opacity-20" />
-                                <h2 className="text-4xl lg:text-5xl font-black italic tracking-tighter leading-tight text-white uppercase">
+                                <Quote className="w-16 h-16 text-mint opacity-20" />
+                                <h2 className="text-5xl lg:text-6xl font-black italic tracking-tighter leading-[0.9] text-white uppercase">
                                     &ldquo;{quotes[quoteIndex].text}&rdquo;
                                 </h2>
-                                <p className="text-white/20 text-[10px] uppercase tracking-[0.6em] font-black italic">— {quotes[quoteIndex].author}</p>
+                                <div className="flex items-center gap-4">
+                                    <div className="w-6 h-px bg-white/10" />
+                                    <p className="text-white/20 text-[10px] uppercase tracking-[0.6em] font-black italic">{quotes[quoteIndex].author}</p>
+                                </div>
                             </motion.div>
                         </AnimatePresence>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-10 opacity-20 hover:opacity-100 transition-opacity duration-700">
+                    <div className="grid grid-cols-2 gap-12 opacity-20 hover:opacity-100 transition-opacity duration-1000">
                         <div className="space-y-4">
-                            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-mint">
-                                <Terminal className="w-3 h-3" /> System_Access
+                            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-mint">
+                                <Terminal className="w-4 h-4" /> System_Access
                             </div>
                             <div className="h-px bg-mint/20 w-full" />
-                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.2em]">Layer: encrypted // secure</p>
+                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.3em]">Layer: encrypted // aes-256</p>
                         </div>
                         <div className="space-y-4">
-                            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-white">
-                                <Activity className="w-3 h-3" /> Foundry_Link
+                            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-white">
+                                <Activity className="w-4 h-4" /> Foundry_Link
                             </div>
                             <div className="h-px bg-white/10 w-full" />
-                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.2em]">Status: active // online</p>
+                            <p className="text-[9px] font-bold text-white/40 uppercase tracking-[0.3em]">Status: active // binary_sync</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {/* Functional Right Panel: Re-centered & Refined */}
-            <div className="flex-1 flex items-center justify-center p-8 relative bg-coffee">
-                <div className="absolute top-0 right-0 w-full h-[500px] bg-[radial-gradient(circle_at_top_right,_var(--color-mint)_0%,_transparent_60%)] opacity-[0.03] pointer-events-none" />
+            {/* Functional Right Panel: Balanced & Industrial */}
+            <div className="flex-1 flex items-center justify-center p-12 relative bg-coffee">
+                {/* Background Details to fix "Odd" feeling */}
+                <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+                    <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-mint/5 blur-[100px]" />
+                    <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-grape/5 blur-[100px]" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-[0.5px] border-white/[0.02]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+                </div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="w-full max-w-[480px] space-y-12 relative"
+                    transition={{ duration: 0.8 }}
+                    className="w-full max-w-[500px] relative glass-card bg-[#0f090a]/40 p-12 border-white/[0.05]"
                 >
-                    <div className="flex flex-col items-center gap-8 text-center">
-                        <Link href="/" className="group flex flex-col items-center gap-4">
+                    <div className="flex flex-col items-center gap-10 text-center mb-12">
+                        <Link href="/" className="group flex flex-col items-center gap-6">
                             <motion.div
-                                whileHover={{ scale: 1.1, rotate: 15 }}
-                                className="w-20 h-20 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl rounded-[32px] p-6 flex items-center justify-center shadow-2xl shadow-mint/5"
+                                whileHover={{ scale: 1.1, rotate: 180 }}
+                                transition={{ duration: 0.8 }}
+                                className="w-24 h-24 bg-mint/10 border border-mint/20 rounded-[40px] flex items-center justify-center shadow-2xl shadow-mint/10"
                             >
-                                <Lock className="w-8 h-8 text-mint" />
+                                <Fingerprint className="w-10 h-10 text-mint" />
                             </motion.div>
-                            <div className="space-y-2">
-                                <h1 className="text-3xl font-black tracking-tighter uppercase italic text-white leading-none">Initialize <span className="text-mint">Session</span></h1>
-                                <p className="text-[9px] font-black text-white/20 uppercase tracking-[0.5em] italic">Credentials Required for Nexus</p>
+                            <div className="space-y-3">
+                                <h1 className="text-4xl font-black tracking-tighter uppercase italic text-white leading-none">Access <span className="text-mint">Vault</span></h1>
+                                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">Initialize Neural Connection</p>
                             </div>
                         </Link>
                     </div>
 
-                    <form onSubmit={handleAuth} className="space-y-6">
-                        <div className="space-y-4 relative">
+                    <form onSubmit={handleAuth} className="space-y-8">
+                        <div className="space-y-5">
                             <div className="group relative">
-                                <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center gap-3">
+                                <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center gap-4">
                                     <Mail className="w-4 h-4 text-white/20 group-focus-within:text-mint transition-colors" />
-                                    <div className="h-4 w-px bg-white/10 group-focus-within:bg-mint/30" />
+                                    <div className="h-5 w-px bg-white/10 group-focus-within:bg-mint/30 transition-colors" />
                                 </div>
                                 <input
                                     type="email"
-                                    placeholder="SYNTAX_USER@INPUT.COM"
+                                    placeholder="NEXUS_ID_REQUIRED"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-5 text-[10px] font-black tracking-widest uppercase focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/5 text-white italic"
+                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-[11px] font-black tracking-widest uppercase focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/5 text-white italic"
                                     required
                                 />
                             </div>
                             <div className="group relative">
-                                <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center gap-3">
+                                <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center gap-4">
                                     <KeyRound className="w-4 h-4 text-white/20 group-focus-within:text-mint transition-colors" />
-                                    <div className="h-4 w-px bg-white/10 group-focus-within:bg-mint/30" />
+                                    <div className="h-5 w-px bg-white/10 group-focus-within:bg-mint/30 transition-colors" />
                                 </div>
                                 <input
                                     type="password"
-                                    placeholder="SECURE_CIPHER_CORE"
+                                    placeholder="CIPHER_KEY_INPUT"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-5 text-[10px] font-black tracking-widest uppercase focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/5 text-white italic"
+                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-[11px] font-black tracking-widest uppercase focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/5 text-white italic"
                                     required
                                 />
                             </div>
@@ -182,40 +194,42 @@ export default function LoginPage() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-[10px] font-black text-center uppercase tracking-widest italic"
+                                className="p-5 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-[10px] font-black text-center uppercase tracking-[0.2em] italic flex items-center justify-center gap-3 shadow-xl shadow-red-500/5"
                             >
-                                {error}
+                                <ShieldAlert className="w-4 h-4" /> {error}
                             </motion.div>
                         )}
 
-                        <div className="space-y-6 pt-4">
+                        <div className="space-y-8 pt-4">
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-white text-coffee h-16 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] shadow-xl hover:bg-mint transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-50 italic"
+                                className="w-full bg-white text-coffee h-20 rounded-[28px] font-black text-sm uppercase tracking-[0.3em] shadow-2xl shadow-white/5 hover:bg-mint transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 disabled:opacity-50 italic group"
                             >
-                                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : isSignUp ? "Initialize Identity" : "Authorize Session"}
-                                {!loading && <MoveRight className="w-4 h-4" />}
+                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : isSignUp ? "Initialize Identity" : "Authorize Session"}
+                                {!loading && <MoveRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />}
                             </button>
 
                             <button
                                 type="button"
                                 onClick={() => setIsSignUp(!isSignUp)}
-                                className="w-full text-center text-white/20 hover:text-white transition-colors text-[9px] font-black uppercase tracking-[0.4em] italic flex items-center justify-center gap-3 group"
+                                className="w-full text-center text-white/10 hover:text-mint transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
                             >
-                                <span className="w-8 h-px bg-white/5 group-hover:bg-mint/20 transition-all" />
-                                {isSignUp ? "Exist_User // Login" : "New_Foundry // Register"}
-                                <span className="w-8 h-px bg-white/5 group-hover:bg-mint/20 transition-all" />
+                                <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
+                                {isSignUp ? "Exist_User // Login" : "New_Node // Register"}
+                                <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
                             </button>
                         </div>
                     </form>
 
                     {/* Metadata Footer */}
-                    <div className="flex items-center justify-between text-[8px] font-black text-white/10 uppercase tracking-[0.4em] italic pt-12 border-t border-white/[0.03]">
-                        <div className="flex items-center gap-2">
-                            <ShieldCheck className="w-3 h-3" /> AES-256 Bit Encryption
+                    <div className="flex items-center justify-between text-[8px] font-black text-white/10 uppercase tracking-[0.5em] italic pt-16 mt-4 border-t border-white/[0.03]">
+                        <div className="flex items-center gap-3">
+                            <ShieldCheck className="w-4 h-4 text-mint/40" /> SSL_ENCRYPTED_AUTH
                         </div>
-                        <div>Nexus_Build_3.0</div>
+                        <div className="flex items-center gap-3">
+                            <Command className="w-3 h-3" /> NEXUS_STABLE_3.5
+                        </div>
                     </div>
                 </motion.div>
             </div>
