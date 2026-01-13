@@ -2,11 +2,15 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { generateScript, updateScript } from "@/app/actions/generateScript";
-import { Loader2, Plus, Send, Clipboard, ArrowLeft, Save, LogOut, Zap, Sparkles, Filter, Globe, Users } from "lucide-react";
+import {
+    Loader2, Plus, Send, Clipboard, ArrowLeft, Save, LogOut, Zap,
+    Sparkles, Filter, Globe, Users, Maximize2, Layout, Layers, Command
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { signOut } from "@/app/actions/auth";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface ScriptRow {
     visual: string;
@@ -16,8 +20,11 @@ interface ScriptRow {
 export default function EditorPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+            <div className="min-h-screen bg-prussian flex items-center justify-center">
+                <div className="flex flex-col items-center gap-4">
+                    <Loader2 className="w-10 h-10 animate-spin text-teal" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Syncing Engine...</span>
+                </div>
             </div>
         }>
             <EditorContent />
@@ -61,21 +68,16 @@ function EditorContent() {
         if (data) {
             setTopic(data.title);
             setPlatform(data.platform);
-
-            // If it's a calendar, flatten the multiple days into one script list
             if (data.platform === "Calendar" && Array.isArray(data.content)) {
                 const flattenedScript: ScriptRow[] = [];
                 data.content.forEach((day: any) => {
-                    // Add a separator for the day
                     flattenedScript.push({
                         visual: `[ DAY ${day.day} ]`,
                         audio: day.title.toUpperCase()
                     });
-                    // Add the day's script segments
                     if (Array.isArray(day.script)) {
                         flattenedScript.push(...day.script);
                     }
-                    // Add empty spacer
                     flattenedScript.push({ visual: "", audio: "" });
                 });
                 setScript(flattenedScript);
@@ -89,7 +91,6 @@ function EditorContent() {
         e.preventDefault();
         setLoading(true);
         try {
-            // Pass length and audience in the prompt for more detailed results
             const result = await generateScript({
                 topic,
                 tone,
@@ -102,7 +103,7 @@ function EditorContent() {
             router.push(`/editor?id=${result.id}`);
         } catch (error) {
             console.error(error);
-            alert("Failed to generate script. Please check your OpenRouter quota.");
+            alert("Generation failed. Check API quota.");
         } finally {
             setLoading(false);
         }
@@ -113,9 +114,9 @@ function EditorContent() {
         setSaveLoading(true);
         try {
             await updateScript(scriptId, script);
-            alert("Saved successfully!");
+            // Optionally add toast notification here
         } catch (error) {
-            alert("Failed to save changes.");
+            alert("Failed to sync.");
         } finally {
             setSaveLoading(false);
         }
@@ -128,259 +129,178 @@ function EditorContent() {
     };
 
     const copyToClipboard = () => {
-        const text = script
-            .map((row) => `VISUAL: ${row.visual}\nAUDIO: ${row.audio}`)
-            .join("\n\n");
+        const text = script.map((row) => `VISUAL: ${row.visual}\nAUDIO: ${row.audio}`).join("\n\n");
         navigator.clipboard.writeText(text);
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col md:flex-row font-sans">
-            {/* Sidebar - Advanced Settings */}
-            <div className="w-full md:w-[380px] border-b md:border-b-0 md:border-r border-slate-800 flex flex-col h-screen bg-slate-900/20 backdrop-blur-xl z-20">
-                <div className="p-6 border-b border-slate-800 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <Link href="/dashboard" className="p-2 hover:bg-slate-800 rounded-xl transition-all border border-transparent hover:border-slate-700">
-                            <ArrowLeft className="w-5 h-5 text-slate-400" />
+        <div className="h-screen bg-prussian text-slate-100 flex overflow-hidden font-sans selection:bg-teal/30">
+            {/* Sidebar Controls - High Density SaaS UI */}
+            <aside className="w-[400px] border-r border-dusk/20 bg-space/10 backdrop-blur-3xl flex flex-col z-40">
+                <div className="p-8 border-b border-dusk/10 flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                        <Link href="/dashboard" className="w-10 h-10 bg-space border border-dusk/30 rounded-xl flex items-center justify-center hover:border-teal/50 transition-all shadow-lg">
+                            <ArrowLeft className="w-5 h-5 text-slate-400 group-hover:text-teal" />
                         </Link>
-                        <span className="font-black tracking-tighter text-lg italic">
-                            Script<span className="text-indigo-400">Gen</span>
+                        <span className="text-xl font-black tracking-tighter uppercase italic">
+                            Script<span className="text-teal">Go</span>
                         </span>
                     </div>
-                    <form action={signOut}>
-                        <button className="p-2 text-slate-500 hover:text-red-400 transition-colors">
-                            <LogOut className="w-5 h-5" />
-                        </button>
-                    </form>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-6 custom-scrollbar space-y-8 pb-10">
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-indigo-400 mb-2">
-                            <Zap className="w-4 h-4" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Primary Input</span>
+                <div className="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-10">
+                    <section className="space-y-4">
+                        <div className="flex items-center gap-2 text-teal">
+                            <Zap className="w-3.5 h-3.5" />
+                            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Campaign Core</span>
                         </div>
-                        <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-slate-500 uppercase ml-1">Topic / Core Idea</label>
-                            <textarea
-                                value={topic}
-                                onChange={(e) => setTopic(e.target.value)}
-                                placeholder="What's the video about?"
-                                className="w-full bg-slate-900/50 border border-slate-800 rounded-2xl px-4 py-4 text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none min-h-[140px] resize-none transition-all placeholder:text-slate-700 font-medium leading-relaxed shadow-inner"
-                                required
-                            />
-                        </div>
-                    </div>
+                        <textarea
+                            value={topic}
+                            onChange={(e) => setTopic(e.target.value)}
+                            placeholder="Describe the viral hook or narrative arc..."
+                            className="w-full bg-space/20 border border-dusk/20 rounded-[24px] p-6 text-sm font-medium focus:ring-2 focus:ring-teal/30 outline-none min-h-[160px] resize-none transition-all placeholder:text-slate-600 leading-relaxed shadow-inner focus:border-teal/50"
+                        />
+                    </section>
 
-                    <div className="space-y-6">
-                        <div className="flex items-center gap-2 text-emerald-400 mb-2">
-                            <Filter className="w-4 h-4" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Contextual Controls</span>
+                    <section className="space-y-6">
+                        <div className="flex items-center gap-2 text-ice">
+                            <Layers className="w-3.5 h-3.5" />
+                            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Engine Parameters</span>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-5">
-                            <div className="space-y-2">
-                                <label className="text-[11px] font-bold text-slate-500 uppercase ml-1">Platform</label>
-                                <div className="grid grid-cols-2 gap-2">
-                                    {["YouTube", "TikTok", "Shorts", "LinkedIn"].map((p) => (
-                                        <button
-                                            key={p}
-                                            type="button"
-                                            onClick={() => setPlatform(p)}
-                                            className={`px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider border transition-all ${platform === p
-                                                ? "bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-600/20"
-                                                : "bg-slate-900/50 border-slate-800 text-slate-500 hover:border-slate-600"
-                                                }`}
-                                        >
-                                            {p}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
-                                    <Sparkles className="w-3 h-3" /> Creative Tone
-                                </label>
-                                <select
-                                    value={tone}
-                                    onChange={(e) => setTone(e.target.value)}
-                                    className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all font-medium appearance-none cursor-pointer"
-                                >
-                                    {["Professional", "Funny", "Epic", "Storytelling", "Educational", "Angry"].map(t => (
-                                        <option key={t} className="bg-slate-900">{t}</option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
-                                        Length
-                                    </label>
+                        <div className="grid grid-cols-2 gap-4">
+                            {[
+                                { label: "Format", value: platform, options: ["YouTube", "TikTok", "Shorts", "LinkedIn"], setter: setPlatform },
+                                { label: "Archetype", value: tone, options: ["Professional", "Funny", "Epic", "Storytelling", "Educational"], setter: setTone },
+                                { label: "Intensity", value: length, options: ["Bite-sized", "Standard", "In-depth"], setter: setLength },
+                                { label: "Target", value: audience, options: ["General", "Experts", "Beginners"], setter: setAudience },
+                                { label: "Locale", value: language, options: ["English", "Tamil", "Hindi", "Spanish", "French"], setter: setLanguage },
+                                { label: "Structure", value: framework, options: ["None", "AIDA", "PAS", "Storytelling"], setter: setFramework },
+                            ].map((item) => (
+                                <div key={item.label} className="space-y-2">
+                                    <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">{item.label}</label>
                                     <select
-                                        value={length}
-                                        onChange={(e) => setLength(e.target.value)}
-                                        className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-2.5 text-[10px] font-bold focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                                        value={item.value}
+                                        onChange={(e) => item.setter(e.target.value)}
+                                        className="w-full bg-space/20 border border-dusk/20 rounded-xl px-4 py-2.5 text-[11px] font-bold focus:ring-1 focus:ring-teal/30 focus:border-teal/50 outline-none transition-all appearance-none cursor-pointer"
                                     >
-                                        <option>Bite-sized</option>
-                                        <option>Standard</option>
-                                        <option>In-depth</option>
+                                        {item.options.map(opt => <option key={opt} className="bg-prussian">{opt}</option>)}
                                     </select>
                                 </div>
-                                <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
-                                        Audience
-                                    </label>
-                                    <select
-                                        value={audience}
-                                        onChange={(e) => setAudience(e.target.value)}
-                                        className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-2.5 text-[10px] font-bold focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
-                                    >
-                                        <option>General</option>
-                                        <option>Experts</option>
-                                        <option>Beginners</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
-                                        <Globe className="w-3 h-3" /> Language
-                                    </label>
-                                    <select
-                                        value={language}
-                                        onChange={(e) => setLanguage(e.target.value)}
-                                        className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-2.5 text-[10px] font-bold focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
-                                    >
-                                        {["English", "Tamil", "Hindi", "Spanish", "French", "German"].map(l => (
-                                            <option key={l}>{l}</option>
-                                        ))}
-                                    </select>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase ml-1 flex items-center gap-1">
-                                        <Filter className="w-3 h-3" /> Framework
-                                    </label>
-                                    <select
-                                        value={framework}
-                                        onChange={(e) => setFramework(e.target.value)}
-                                        className="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-2.5 text-[10px] font-bold focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
-                                    >
-                                        <option>None</option>
-                                        <option>AIDA (Attention, Interest, Desire, Action)</option>
-                                        <option>PAS (Problem, Agitation, Solution)</option>
-                                        <option>Storytelling</option>
-                                    </select>
-                                </div>
-                            </div>
+                            ))}
                         </div>
-                    </div>
+                    </section>
                 </div>
 
-                <div className="p-6 border-t border-slate-800 bg-slate-950/20 backdrop-blur-md">
+                <div className="p-8 border-t border-dusk/10 bg-prussian/40 backdrop-blur-md">
                     <button
                         onClick={handleGenerate}
                         disabled={loading}
-                        className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black uppercase tracking-[0.1em] text-xs py-4 px-6 rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] disabled:opacity-50 shadow-xl shadow-indigo-600/20 group"
+                        className="w-full bg-teal text-prussian font-black uppercase tracking-widest text-xs py-5 rounded-[24px] flex items-center justify-center gap-3 transition-all hover:bg-ice active:scale-95 disabled:opacity-50 shadow-2xl shadow-teal/10 group"
                     >
-                        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Send className="w-4 h-4 group-hover:rotate-12 transition-transform" /> Craft High-Quality Script</>}
+                        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Command className="w-4 h-4" /> Initialize Generation</>}
                     </button>
+                    <p className="text-[9px] text-center mt-4 font-bold text-slate-600 uppercase tracking-widest italic">Powered by Gemini 2.0 Ultra-Flash pipeline</p>
                 </div>
-            </div>
+            </aside>
 
-            {/* Main Content - Editor */}
-            <div className="flex-1 flex flex-col h-screen overflow-hidden bg-slate-950">
-                <div className="border-b border-slate-800 p-5 px-10 flex justify-between items-center bg-slate-950/40 backdrop-blur-2xl z-10 shadow-sm">
-                    <div className="flex items-center gap-3">
-                        <div className="w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.6)]" />
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Editor Workspace</h2>
+            {/* Editor Surface - High Context Work Mode */}
+            <main className="flex-1 flex flex-col min-w-0 bg-[#070b19]">
+                <header className="h-20 border-b border-dusk/10 px-10 flex justify-between items-center bg-prussian/30 backdrop-blur-2xl z-10 sticky top-0">
+                    <div className="flex items-center gap-4">
+                        <div className="w-2.5 h-2.5 rounded-full bg-teal shadow-[0_0_12px_#5BC0BE]" />
+                        <h2 className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400 italic">Project Stage: Narrative Development</h2>
                     </div>
-                    <div className="flex gap-3">
+                    <div className="flex gap-4">
                         <button
                             onClick={copyToClipboard}
-                            className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2 transition-all active:scale-95"
-                            disabled={script.length === 0}
+                            className="px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-dusk/30 text-slate-400 hover:text-white hover:border-teal/50 transition-all flex items-center gap-2 group"
                         >
-                            <Clipboard className="w-3.5 h-3.5" /> Copy Text
+                            <Clipboard className="w-4 h-4 group-hover:text-teal" /> Export Plaintext
                         </button>
                         <button
                             onClick={handleSave}
-                            className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white text-slate-950 hover:bg-slate-200 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 shadow-xl shadow-white/5"
-                            disabled={script.length === 0 || saveLoading}
+                            className="px-8 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white text-prussian hover:bg-teal transition-all shadow-xl shadow-white/5 disabled:opacity-50 flex items-center gap-2"
                         >
-                            {saveLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-                            {saveLoading ? "Syncing..." : "Commit Changes"}
+                            {saveLoading ? <Loader2 className="w-4 h-4 animate-spin text-prussian" /> : <Save className="w-4 h-4" />}
+                            Sync to Cloud
                         </button>
                     </div>
-                </div>
+                </header>
 
-                <div className="flex-1 overflow-y-auto p-10 custom-scrollbar">
-                    <div className="max-w-5xl mx-auto h-full">
-                        {script.length > 0 ? (
-                            <div className="grid grid-cols-1 divide-y divide-slate-800 border border-slate-800 rounded-[40px] overflow-hidden bg-slate-900/20 backdrop-blur-md shadow-2xl relative">
-                                {/* Decorative glow */}
-                                <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-600/5 blur-[100px] pointer-events-none rounded-full" />
-                                <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-600/5 blur-[100px] pointer-events-none rounded-full" />
+                <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
+                    <div className="max-w-6xl mx-auto">
+                        <AnimatePresence mode="wait">
+                            {script.length > 0 ? (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="grid grid-cols-1 divide-y divide-dusk/10 border border-dusk/10 rounded-[48px] overflow-hidden bg-space/5 shadow-[0_24px_80px_rgba(0,0,0,0.4)] relative border-collapse"
+                                >
+                                    {/* Grid Header */}
+                                    <div className="grid grid-cols-2 bg-space/30 font-black text-slate-500 text-[10px] uppercase tracking-[0.3em] backdrop-blur-xl sticky top-0 z-10 border-b border-dusk/10">
+                                        <div className="p-8 flex items-center gap-3">
+                                            <div className="w-6 h-6 bg-teal/10 rounded-lg flex items-center justify-center text-teal border border-teal/20 italic">A</div>
+                                            Visual Framework
+                                        </div>
+                                        <div className="p-8 border-l border-dusk/10 flex items-center gap-3">
+                                            <div className="w-6 h-6 bg-ice/10 rounded-lg flex items-center justify-center text-ice border border-ice/20 italic">B</div>
+                                            Audio Blueprint
+                                        </div>
+                                    </div>
 
-                                <div className="grid grid-cols-2 bg-slate-900/40 font-black text-slate-500 text-[10px] uppercase tracking-[0.2em] p-6 border-b border-slate-800 backdrop-blur-md sticky top-0 z-10">
-                                    <div className="flex items-center gap-2">
-                                        <span className="w-5 h-5 bg-slate-800 rounded flex items-center justify-center text-indigo-400">1</span>
-                                        Visual Composition
+                                    {script.map((row, i) => (
+                                        <div key={i} className="grid grid-cols-2 group hover:bg-teal/[0.02] transition-colors relative">
+                                            <textarea
+                                                value={row.visual}
+                                                onChange={(e) => handleEdit(i, "visual", e.target.value)}
+                                                className="w-full bg-transparent p-10 text-[13px] text-slate-400 focus:text-slate-200 focus:bg-teal/[0.03] outline-none resize-none min-h-[220px] border-r border-dusk/10 transition-all font-medium leading-relaxed italic border-0 focus:ring-0"
+                                                placeholder="Visual direction..."
+                                            />
+                                            <textarea
+                                                value={row.audio}
+                                                onChange={(e) => handleEdit(i, "audio", e.target.value)}
+                                                className="w-full bg-transparent p-10 text-[13px] text-white focus:bg-teal/[0.03] outline-none resize-none min-h-[220px] transition-all font-bold leading-relaxed border-0 focus:ring-0"
+                                                placeholder="Audio narrative..."
+                                            />
+                                            {/* Focal Ring Indicator */}
+                                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-teal opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        </div>
+                                    ))}
+
+                                    <div className="p-8 bg-prussian/20">
+                                        <button
+                                            onClick={() => setScript([...script, { visual: "", audio: "" }])}
+                                            className="w-full py-6 rounded-3xl border border-dashed border-dusk/30 text-slate-500 hover:text-teal hover:border-teal/50 hover:bg-teal/5 transition-all flex items-center justify-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] italic"
+                                        >
+                                            <Plus className="w-4 h-4" /> Expand Narrative Flow
+                                        </button>
                                     </div>
-                                    <div className="pl-6 border-l border-slate-800 flex items-center gap-2">
-                                        <span className="w-5 h-5 bg-slate-800 rounded flex items-center justify-center text-emerald-400">2</span>
-                                        Audio & Dialogue
+                                </motion.div>
+                            ) : (
+                                <motion.div
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    className="h-full flex flex-col items-center justify-center text-center space-y-12"
+                                >
+                                    <div className="relative">
+                                        <div className="absolute inset-0 bg-teal/10 blur-[120px] rounded-full scale-150 animate-pulse" />
+                                        <div className="w-40 h-40 rounded-[64px] bg-space/20 border border-dusk/20 flex items-center justify-center shadow-2xl relative z-10">
+                                            <Maximize2 className="w-16 h-16 text-teal/40 animate-pulse" />
+                                        </div>
                                     </div>
-                                </div>
-                                {script.map((row, i) => (
-                                    <div key={i} className="grid grid-cols-2 group hover:bg-indigo-500/[0.02] transition-colors relative">
-                                        <div className="absolute left-0 top-0 bottom-0 w-0 group-hover:w-1 bg-indigo-500 transition-all" />
-                                        <textarea
-                                            value={row.visual}
-                                            onChange={(e) => handleEdit(i, "visual", e.target.value)}
-                                            className="w-full bg-transparent p-8 text-sm text-slate-400 focus:text-slate-200 focus:bg-indigo-900/10 outline-none resize-none min-h-[160px] border-r border-slate-800 transition-all font-medium leading-relaxed italic"
-                                            placeholder="What do we see?"
-                                        />
-                                        <textarea
-                                            value={row.audio}
-                                            onChange={(e) => handleEdit(i, "audio", e.target.value)}
-                                            className="w-full bg-transparent p-8 text-sm text-slate-100 focus:bg-emerald-900/10 outline-none resize-none min-h-[160px] transition-all font-semibold leading-relaxed"
-                                            placeholder="What do we hear?"
-                                        />
+                                    <div className="space-y-6 max-w-lg">
+                                        <h3 className="text-4xl font-black italic tracking-tighter text-white">System: <span className="text-teal">IDLE</span></h3>
+                                        <p className="text-slate-500 text-lg italic font-medium leading-relaxed">
+                                            The editor workspace is waiting for primary input parameters. Initialize the engine from the sidebar to begin.
+                                        </p>
                                     </div>
-                                ))}
-                                <div className="p-4 bg-slate-900/20">
-                                    <button
-                                        onClick={() => setScript([...script, { visual: "", audio: "" }])}
-                                        className="w-full py-4 rounded-2xl border border-dashed border-slate-700 text-slate-500 hover:text-indigo-400 hover:border-indigo-500/50 hover:bg-slate-800/20 transition-all flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-widest italic"
-                                    >
-                                        <Plus className="w-4 h-4" /> Insert New Scene Segment
-                                    </button>
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="h-full flex flex-col items-center justify-center text-center space-y-10 group">
-                                <div className="relative">
-                                    <div className="absolute inset-0 bg-indigo-500/10 blur-[100px] animate-pulse" />
-                                    <div className="w-32 h-32 rounded-[48px] bg-slate-900/50 border border-slate-800 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 shadow-2xl">
-                                        <Sparkles className="w-12 h-12 text-indigo-500 animate-pulse" />
-                                    </div>
-                                </div>
-                                <div className="space-y-4">
-                                    <h3 className="text-3xl font-black italic tracking-tighter bg-gradient-to-r from-white via-indigo-200 to-slate-400 bg-clip-text text-transparent">
-                                        Awaiting Inspiration
-                                    </h3>
-                                    <p className="text-slate-500 text-lg max-w-[420px] mx-auto italic font-medium leading-relaxed">
-                                        Define your viral potential on the left sidebar and watch our engine craft your masterpiece.
-                                    </p>
-                                </div>
-                            </div>
-                        )}
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     );
 }

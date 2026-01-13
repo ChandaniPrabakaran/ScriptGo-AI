@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "ScriptGo | AI Scriptwriter",
-  description: "Generate professional video scripts in seconds with AI.",
+  title: "ScriptGo | Premium AI Scriptwriting Engine",
+  description: "Advanced AI-powered scriptwriting for modern content creators.",
 };
 
 export default function RootLayout({
@@ -25,10 +27,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${jakarta.variable} ${inter.variable} antialiased font-sans bg-prussian`}
         suppressHydrationWarning
       >
-        {children}
+        <div className="fixed inset-0 bg-grid pointer-events-none z-0 opacity-20" />
+        <div className="relative z-10">
+          {children}
+        </div>
       </body>
     </html>
   );

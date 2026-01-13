@@ -1,48 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
 @import "tailwindcss";
 
+@theme {
+  --color-prussian: #0B132B;
+  --color-space: #1C2541;
+  --color-dusk: #3A506B;
+  --color-teal: #5BC0BE;
+  --color-ice: #6FFFE9;
+}
+
 :root {
-  --background: #020617;
-  /* Deep midnight blue */
-  --foreground: #f8fafc;
-  --card: #0f172a;
-  --border: #1e293b;
-  --primary: #3b82f6;
-  --accent: #6366f1;
+  --background: #0B132B;
+  --foreground: #F8FAFC;
+
+  --prussian: #0B132B;
+  --space: #1C2541;
+  --dusk: #3A506B;
+  --teal: #5BC0BE;
+  --ice: #6FFFE9;
+
+  --card-bg: rgba(28, 37, 65, 0.4);
+  --border-color: rgba(58, 80, 107, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background-image:
-    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Glassmorphism utility */
-.glass {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+/* Typography Scale */
+h1 {
+  @apply text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.1];
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
+h2 {
+  @apply text-3xl md:text-5xl font-bold tracking-tight;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+h3 {
+  @apply text-xl md:text-2xl font-semibold tracking-tight;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #334155;
+/* Premium Layout Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #F8FAFC 0%, var(--teal) 50%, var(--ice) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--prussian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--space);
   border-radius: 10px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dusk);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--space) transparent;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Dynamic Grid Background */
+.bg-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(58, 80, 107, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 80, 107, 0.1) 1px, transparent 1px);
 }

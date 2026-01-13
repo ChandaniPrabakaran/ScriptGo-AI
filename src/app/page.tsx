@@ -1,162 +1,305 @@
 "use client";
 
+import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { Layout, Sparkles, Send, Shield, Zap, ArrowRight, Play, Globe, Calendar as CalendarIcon } from "lucide-react";
+import { Layout, Sparkles, Send, Shield, Zap, ArrowRight, Play, Globe, Calendar as CalendarIcon, MousePointer2 } from "lucide-react";
+import { useState } from "react";
+
+const FeatureCard = ({ f, i }: { f: any, i: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: i * 0.1 }}
+    whileHover={{ y: -5, scale: 1.02 }}
+    className="p-8 glass-panel rounded-[32px] text-left space-y-4 hover:border-teal/50 transition-all relative overflow-hidden group border border-dusk/30"
+  >
+    <div className="w-12 h-12 rounded-2xl bg-space border border-dusk/50 flex items-center justify-center mb-4 group-hover:bg-teal group-hover:text-prussian transition-colors duration-500 shadow-xl shadow-teal/5">
+      {f.icon}
+    </div>
+    <h3 className="text-xl font-bold tracking-tight text-slate-100">{f.title}</h3>
+    <p className="text-slate-400 text-sm font-medium leading-relaxed">{f.desc}</p>
+  </motion.div>
+);
+
+const InteractiveWord = ({ children }: { children: string }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.span
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      animate={{
+        y: isHovered ? -5 : 0,
+        color: isHovered ? "#6FFFE9" : "#F8FAFC",
+      }}
+      className="inline-block cursor-default transition-colors duration-300"
+    >
+      {children}
+    </motion.span>
+  );
+};
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500/30">
-      {/* Decorative Blur Backgrounds */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-600/10 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-900/10 blur-[120px] rounded-full" />
-      </div>
+  const { scrollYProgress } = useScroll();
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
 
-      {/* Nav */}
-      <nav className="border-b border-slate-800/50 bg-slate-950/50 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2 group cursor-pointer">
-            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform shadow-lg shadow-indigo-600/20">
-              <Layout className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-2xl font-black tracking-tighter italic">Script<span className="text-indigo-400">GO</span></span>
-          </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-bold text-slate-400 uppercase tracking-widest italic">
-            <Link href="#features" className="hover:text-indigo-400 transition-colors">Features</Link>
-            <Link href="/login" className="px-6 py-2.5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-full transition-all text-slate-200">Access Engine</Link>
+  return (
+    <div className="min-h-screen bg-prussian text-slate-100 selection:bg-teal/30">
+      {/* Premium Navigation */}
+      <nav className="border-b border-dusk/20 bg-prussian/80 backdrop-blur-2xl sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3 group">
+            <motion.div
+              whileHover={{ rotate: 180 }}
+              className="w-10 h-10 bg-teal rounded-xl flex items-center justify-center shadow-lg shadow-teal/20"
+            >
+              <Layout className="w-5 h-5 text-prussian" />
+            </motion.div>
+            <span className="text-2xl font-black tracking-tighter uppercase">Script<span className="text-teal">Go</span></span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-10">
+            {["Features", "Showcase", "Pricing"].map((item) => (
+              <Link key={item} href={`#${item.toLowerCase()}`} className="text-sm font-semibold text-slate-400 hover:text-white transition-colors tracking-wide">
+                {item}
+              </Link>
+            ))}
+            <Link href="/login" className="px-6 py-2.5 bg-space border border-dusk/50 hover:border-teal rounded-full transition-all text-sm font-bold tracking-tight shadow-lg shadow-black/20">
+              Access Engine
+            </Link>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-6 pt-24 pb-32 text-center space-y-12">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-black uppercase tracking-[0.2em] animate-fade-in shadow-[0_0_20px_rgba(99,102,241,0.1)]">
-            <Zap className="w-3 h-3 fill-indigo-400" /> Powered by Gemini 2.0 Flash
-          </div>
-          <h1 className="text-6xl md:text-8xl font-black tracking-tighter italic leading-[0.9] bg-gradient-to-b from-white via-white to-slate-500 bg-clip-text text-transparent">
-            CRAFT YOUR NEXT <br /> <span className="text-indigo-500 italic drop-shadow-[0_0_30px_rgba(99,102,241,0.3)]">VIRAL MASTERPIECE.</span>
-          </h1>
-          <p className="text-slate-500 text-xl md:text-2xl max-w-3xl mx-auto italic font-medium leading-relaxed">
-            Stop staring at a blank screen. Generate studio-quality scripts for YouTube, TikTok, and LinkedIn in seconds.
-          </p>
+      <main className="relative overflow-hidden">
+        {/* Animated Background Orbs */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] pointer-events-none -z-10">
+          <div className="absolute top-20 left-1/4 w-[400px] h-[400px] bg-teal/10 blur-[120px] rounded-full animate-pulse" />
+          <div className="absolute top-40 right-1/4 w-[300px] h-[300px] bg-space blur-[120px] rounded-full animate-pulse delay-700" />
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
-          <Link
-            href="/login"
-            className="w-full sm:w-auto px-10 py-5 bg-indigo-600 hover:bg-indigo-500 text-white font-black uppercase tracking-widest text-sm rounded-[24px] shadow-2xl shadow-indigo-600/40 transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 group italic"
+        <section className="max-w-7xl mx-auto px-8 pt-32 pb-40 text-center relative">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-10"
           >
-            Start Creating Free <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <button
-            onClick={() => alert("Demo coming soon! Sign in to try the live editor.")}
-            className="w-full sm:w-auto px-10 py-5 bg-slate-900/50 border border-slate-800 hover:border-slate-700 text-slate-300 font-bold uppercase tracking-widest text-xs rounded-[24px] transition-all flex items-center justify-center gap-3 italic"
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-teal/20 bg-teal/5 text-teal text-[11px] font-bold uppercase tracking-[0.2em] shadow-[0_0_30px_rgba(91,192,190,0.1)]">
+              <Sparkles className="w-4 h-4" /> The future of content is script-first
+            </div>
+
+            <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] max-w-5xl mx-auto">
+              {"CRAFT YOUR NEXT VIRAL STRATEGY.".split(" ").map((word, i) => (
+                <InteractiveWord key={i}>{word + " "}</InteractiveWord>
+              ))}
+            </h1>
+
+            <p className="text-slate-400 text-xl md:text-2xl max-w-3xl mx-auto font-medium leading-relaxed">
+              Ditch the writer&apos;s block. ScriptGo engineers studio-grade narratives for the digital age in milliseconds.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-10">
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Link
+                  href="/login"
+                  className="px-12 py-5 bg-teal text-prussian font-black uppercase tracking-widest text-sm rounded-full shadow-2xl shadow-teal/30 flex items-center gap-3 transition-colors hover:bg-ice"
+                >
+                  Start Creating <ArrowRight className="w-5 h-5" />
+                </Link>
+              </motion.div>
+              <Link
+                href="/demo"
+                className="px-12 py-5 border border-dusk/50 hover:bg-space rounded-full text-slate-200 font-bold uppercase tracking-widest text-xs flex items-center gap-3 transition-all"
+              >
+                <MousePointer2 className="w-4 h-4" /> Live Playground
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Interface Teaser */}
+          <motion.div
+            style={{ opacity, scale }}
+            className="mt-32 relative max-w-6xl mx-auto"
           >
-            <Play className="w-4 h-4 fill-slate-300 text-slate-300" /> Watch Demo
-          </button>
-        </div>
-
-        {/* Dashboard Preview */}
-        <div className="pt-20 relative group px-4">
-          <div className="absolute inset-0 bg-indigo-600/20 blur-[120px] rounded-full scale-75 group-hover:scale-100 transition-transform duration-1000" />
-
-          <div className="relative glass border border-slate-800/80 rounded-[40px] p-2 shadow-2xl overflow-hidden max-w-5xl mx-auto transform hover:-rotate-1 transition-transform duration-500">
-            <div className="bg-slate-950/90 w-full rounded-[32px] border border-slate-800/50 overflow-hidden flex flex-col h-[500px]">
-              {/* Mock Editor Header */}
-              <div className="h-14 border-b border-slate-800 px-6 flex items-center justify-between bg-slate-900/40">
-                <div className="flex gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-red-500/50" />
-                  <div className="w-2 h-2 rounded-full bg-amber-500/50" />
-                  <div className="w-2 h-2 rounded-full bg-emerald-500/50" />
-                </div>
-                <div className="px-4 py-1 rounded-full bg-slate-800/50 border border-slate-700 text-[9px] font-bold text-slate-500 uppercase tracking-widest">
-                  Editor / viral_hook_v2.mp4
-                </div>
-                <div className="w-12 h-6 bg-indigo-600/20 rounded-lg" />
-              </div>
-
-              {/* Mock Editor Body */}
-              <div className="flex-1 flex overflow-hidden">
-                {/* Left Panel */}
-                <div className="w-1/3 border-r border-slate-800 p-6 space-y-6 bg-slate-900/20">
-                  <div className="space-y-2">
-                    <div className="h-2 w-12 bg-slate-800 rounded" />
-                    <div className="h-20 w-full bg-slate-800/40 rounded-xl" />
+            <div className="absolute -inset-1 bg-gradient-to-r from-teal/20 via-transparent to-ice/20 blur-2xl rounded-[48px]" />
+            <div className="relative glass-panel rounded-[40px] p-4 border border-dusk/50 overflow-hidden shadow-2xl">
+              <div className="bg-prussian rounded-[32px] h-[600px] overflow-hidden flex flex-col border border-dusk/30">
+                {/* Mock UI Header */}
+                <div className="h-16 border-b border-dusk/20 px-8 flex items-center justify-between bg-space/20">
+                  <div className="flex gap-2">
+                    <div className="w-3 h-3 rounded-full bg-dusk/30" />
+                    <div className="w-3 h-3 rounded-full bg-dusk/30" />
+                    <div className="w-3 h-3 rounded-full bg-dusk/30" />
                   </div>
-                  <div className="space-y-2 pt-4">
-                    <div className="h-2 w-16 bg-slate-800 rounded" />
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="h-8 bg-indigo-600 rounded-lg" />
-                      <div className="h-8 bg-slate-800 rounded-lg" />
+                  <div className="h-8 w-48 bg-space/40 rounded-full border border-dusk/20" />
+                  <div className="w-20 h-8 bg-teal/20 rounded-lg border border-teal/30" />
+                </div>
+                {/* Mock UI Content */}
+                <div className="flex-1 flex">
+                  <div className="w-64 border-r border-dusk/20 p-6 space-y-6">
+                    <div className="h-4 w-full bg-space/40 rounded shadow-inner" />
+                    <div className="space-y-3">
+                      <div className="h-3 w-3/4 bg-space/20 rounded" />
+                      <div className="h-3 w-1/2 bg-space/20 rounded" />
+                    </div>
+                    <div className="pt-10 space-y-4">
+                      <div className="h-10 w-full bg-teal/5 rounded-xl border border-teal/10" />
+                      <div className="h-10 w-full bg-space/10 rounded-xl border border-dusk/10" />
+                    </div>
+                  </div>
+                  <div className="flex-1 p-10">
+                    <div className="grid grid-cols-2 gap-8 h-full">
+                      <div className="space-y-4">
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          whileInView={{ opacity: 1 }}
+                          transition={{ duration: 1, repeat: Infinity, repeatType: "reverse" }}
+                          className="h-4 w-1/4 bg-teal/20 rounded" />
+                        <div className="h-full bg-space/10 rounded-3xl border border-dusk/10 p-8 space-y-4">
+                          <div className="h-3 w-full bg-slate-700/20 rounded" />
+                          <div className="h-3 w-5/6 bg-slate-700/20 rounded" />
+                        </div>
+                      </div>
+                      <div className="space-y-4">
+                        <div className="h-4 w-1/4 bg-ice/20 rounded ml-auto" />
+                        <div className="h-full bg-space/30 rounded-3xl border border-dusk/20 p-8">
+                          <div className="flex flex-col gap-4">
+                            <div className="h-3 w-full bg-slate-600/20 rounded" />
+                            <div className="h-3 w-full bg-slate-600/20 rounded" />
+                            <div className="h-3 w-2/3 bg-slate-600/20 rounded" />
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-                {/* Right Editor */}
-                <div className="flex-1 p-0 overflow-y-auto">
-                  <div className="grid grid-cols-2 bg-slate-900/60 p-4 border-b border-slate-800">
-                    <div className="h-2 w-20 bg-indigo-400/50 rounded" />
-                    <div className="h-2 w-20 bg-emerald-400/50 rounded ml-4" />
-                  </div>
-                  {[
-                    { v: "Cinematic close-up of neon city lights", a: "Deep atmospheric synth music starts playing" },
-                    { v: "Fast glitch transition to high-speed drone shot", a: "Voiceover: In a world where AI defines the future..." },
-                    { v: "Text overlay 'THE REVOLUTION' with fire glow", a: "Bass drop hits with mechanical sound effects" }
-                  ].map((row, i) => (
-                    <div key={i} className="grid grid-cols-2 group border-b border-slate-800/50">
-                      <div className="p-6 text-[11px] text-slate-500 italic font-medium leading-relaxed border-r border-slate-800/30">
-                        {row.v}
-                      </div>
-                      <div className="p-6 text-[11px] text-slate-300 font-bold leading-relaxed">
-                        {row.a}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
+          </motion.div>
+        </section>
 
-            {/* Float Tag */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-4 pointer-events-none group-hover:opacity-0 transition-opacity">
-              <div className="w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center shadow-2xl shadow-indigo-600 animate-bounce">
-                <Play className="w-6 h-6 text-white fill-white ml-1" />
+        {/* Features Grid */}
+        <section id="features" className="max-w-7xl mx-auto px-8 py-40 border-t border-dusk/10">
+          <div className="mb-20 space-y-4">
+            <h2 className="text-gradient font-black uppercase tracking-tighter italic">Engineered Excellence</h2>
+            <p className="text-slate-500 max-w-xl text-lg font-medium italic">Every pixel purpose-built for high-retention content creation.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { icon: <Zap className="w-5 h-5" />, title: "Quantum Speed", desc: "Script batches in 1.4s with our low-latency Gemini pipeline." },
+              { icon: <Sparkles className="w-5 h-5" />, title: "Dual Engine", desc: "Simultaneous visual cues and audio scripts tailored for engagement." },
+              { icon: <CalendarIcon className="w-5 h-5" />, title: "Content Maps", desc: "Predictive 30-day strategy generation for long-term growth." },
+              { icon: <Shield className="text-ice w-5 h-5" />, title: "Encrypted Library", desc: "Enterprise-grade security for your proprietary content ideas." }
+            ].map((f, i) => (
+              <FeatureCard key={i} f={f} i={i} />
+            ))}
+          </div>
+        </section>
+
+        {/* Dynamic Script Animation Section */}
+        <section className="bg-space/20 py-40 relative">
+          <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div className="space-y-8">
+              <h2 className="text-5xl font-black tracking-tighter leading-none">
+                THE ART OF <br /> <span className="text-teal underline decoration-ice/30 decoration-8 underline-offset-8 italic">AUTOMATION.</span>
+              </h2>
+              <p className="text-slate-400 text-lg leading-relaxed italic">
+                ScriptGo doesn&apos;t just generate text; it analyzes viral patterns, audience sentiment, and platform algorithms to output scripts that demand attention.
+              </p>
+              <ul className="space-y-4">
+                {["Neuro-Semantic Hooks", "Platform-Specific Pacing", "Call-to-Action Optimization"].map((item, idx) => (
+                  <motion.li
+                    key={idx}
+                    initial={{ x: -20, opacity: 0 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    transition={{ delay: idx * 0.2 }}
+                    className="flex items-center gap-4 text-slate-100 font-bold tracking-tight"
+                  >
+                    <div className="w-2 h-2 rounded-full bg-ice shadow-[0_0_10px_#6FFFE9]" /> {item}
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative group">
+              <div className="absolute -inset-10 bg-teal/5 blur-3xl rounded-full" />
+              <div className="relative glass-panel rounded-[48px] p-10 border-dusk/30 transform hover:rotate-2 transition-transform duration-500">
+                <motion.div
+                  className="space-y-6 font-mono text-sm leading-relaxed"
+                >
+                  <div className="flex gap-4">
+                    <span className="text-teal opacity-50">01</span>
+                    <span className="text-ice">INIT script_engine --platform youtube</span>
+                  </div>
+                  <div className="flex gap-4">
+                    <span className="text-teal opacity-50">02</span>
+                    <span className="text-slate-400">ANALYZING audience_data...</span>
+                  </div>
+                  <motion.div
+                    initial={{ opacity: 0, x: 10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    className="flex gap-4 bg-teal/5 p-4 rounded-xl border border-teal/20"
+                  >
+                    <span className="text-teal opacity-50">03</span>
+                    <span className="text-slate-200 italic">HOOK: Did you know that 80% of creators fail because...</span>
+                  </motion.div>
+                  <div className="flex gap-4">
+                    <span className="text-teal opacity-50">04</span>
+                    <span className="text-slate-400 font-bold">READY for production.</span>
+                  </div>
+                </motion.div>
               </div>
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">Live Interactive Demo</span>
             </div>
           </div>
-        </div>
-
-        {/* Features */}
-        <div id="features" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-40">
-          {[
-            { icon: <Zap className="text-indigo-400" />, title: "Hyper-Speed", desc: "Generate multi-scene scripts in under 3 seconds with Gemini 2.0." },
-            { icon: <Sparkles className="text-emerald-400" />, title: "Dual-Stream", desc: "Sync your visuals and audio perfectly with our split-screen editor." },
-            { icon: <CalendarIcon className="text-amber-400" />, title: "Auto-Calendar", desc: "Plan 7 or 30 days of consecutive content in one single click." },
-            { icon: <Shield className="text-blue-400" />, title: "Cloud Sync", desc: "Save your creations to Supabase and access them anywhere, anytime." }
-          ].map((f, i) => (
-            <div key={i} className="p-8 glass border border-slate-800 rounded-[40px] text-left space-y-4 hover:border-indigo-500/50 transition-all hover:bg-slate-900/40 relative overflow-hidden group">
-              <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/5">
-                {f.icon}
-              </div>
-              <h3 className="text-xl font-black italic tracking-tighter text-slate-100">{f.title}</h3>
-              <p className="text-slate-500 text-sm font-medium leading-relaxed italic">{f.desc}</p>
-            </div>
-          ))}
-        </div>
+        </section>
       </main>
 
-      <footer className="border-t border-slate-800/50 py-20 bg-slate-950/30">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <Layout className="w-4 h-4 text-white" />
+      {/* Modern Footer */}
+      <footer className="border-t border-dusk/20 py-24 bg-prussian">
+        <div className="max-w-7xl mx-auto px-8 flex flex-col lg:flex-row justify-between items-start gap-20">
+          <div className="space-y-6 max-w-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-teal rounded-lg" />
+              <span className="text-2xl font-black tracking-tighter italic">Script<span className="text-teal">Go</span></span>
             </div>
-            <span className="text-xl font-black tracking-tighter italic">Script<span className="text-indigo-400 font-black">GO</span></span>
+            <p className="text-slate-500 font-medium leading-relaxed italic">The infrastructure for digital storytellers. Venture-backed by algorithmic excellence.</p>
           </div>
-          <p className="text-slate-600 text-sm font-medium italic">© 2026 ScriptGO AI. Built for the next generation of creators.</p>
-          <div className="flex items-center gap-6">
-            <Link href="#" className="text-slate-500 hover:text-white transition-colors"><Globe className="w-5 h-5" /></Link>
-            <Link href="#" className="text-slate-500 hover:text-white transition-colors"><Shield className="w-5 h-5" /></Link>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-20">
+            <div className="space-y-6">
+              <h4 className="text-[10px] uppercase font-black tracking-[0.3em] text-slate-600">Product</h4>
+              <ul className="space-y-4 text-sm font-bold text-slate-400 tracking-tight italic">
+                <li><Link href="#" className="hover:text-teal transition-colors">Workspace</Link></li>
+                <li><Link href="#" className="hover:text-teal transition-colors">Templates</Link></li>
+                <li><Link href="#" className="hover:text-teal transition-colors">API</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-6">
+              <h4 className="text-[10px] uppercase font-black tracking-[0.3em] text-slate-600">Company</h4>
+              <ul className="space-y-4 text-sm font-bold text-slate-400 tracking-tight italic">
+                <li><Link href="#" className="hover:text-teal transition-colors">About</Link></li>
+                <li><Link href="#" className="hover:text-teal transition-colors">Blog</Link></li>
+                <li><Link href="#" className="hover:text-teal transition-colors">Careers</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-6">
+              <h4 className="text-[10px] uppercase font-black tracking-[0.3em] text-slate-600">Social</h4>
+              <div className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-space border border-dusk/20 flex items-center justify-center hover:border-teal transition-all cursor-pointer"><Globe className="w-4 h-4" /></div>
+                <div className="w-10 h-10 rounded-xl bg-space border border-dusk/20 flex items-center justify-center hover:border-teal transition-all cursor-pointer"><Shield className="w-4 h-4" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-8 pt-24 mt-24 border-t border-dusk/10 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-widest text-slate-600 italic">
+          <p>© 2026 ScriptGo Systems Inc. All rights reserved.</p>
+          <div className="flex gap-10 mt-6 md:mt-0">
+            <Link href="#">Privacy Policy</Link>
+            <Link href="#">Terms of Service</Link>
+            <Link href="#">Cookie Settings</Link>
           </div>
         </div>
       </footer>
