@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
 import {
   Rocket, Wand2, BarChart3, Clock, ArrowRight, Sparkles,
   ChevronRight, Play, Zap, Shield, Globe, Cpu, Layers,
