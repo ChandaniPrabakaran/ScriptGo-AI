@@ -40,28 +40,29 @@ const MeshGradient = () => (
     <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
 
     {/* Floating Bits */}
-    {Array.from({ length: 15 }).map((_, i) => (
+    {Array.from({ length: 30 }).map((_, i) => (
       <motion.div
         key={i}
         initial={{ opacity: 0, scale: 0 }}
         animate={{
-          opacity: [0, 0.2, 0],
-          scale: [0.5, 1, 0.5],
-          y: [0, -100, 0],
-          x: [0, Math.random() * 50 - 25, 0]
+          opacity: [0, 0.4, 0],
+          scale: [0.5, 1.2, 0.5],
+          y: [0, -200, 0],
+          x: [0, Math.random() * 100 - 50, 0],
+          rotate: [0, 180, 360]
         }}
         transition={{
-          duration: Math.random() * 10 + 10,
+          duration: Math.random() * 10 + 5,
           repeat: Infinity,
           delay: Math.random() * 10
         }}
-        className="absolute text-mint/20 text-[8px] font-mono pointer-events-none"
+        className="absolute text-mint/30 text-[9px] font-mono pointer-events-none"
         style={{
           left: `${Math.random() * 100}%`,
           top: `${Math.random() * 100}%`
         }}
       >
-        {Math.random() > 0.5 ? '01' : '<script>'}
+        {Math.random() > 0.7 ? '01' : (Math.random() > 0.4 ? '<script>' : 'NEURAL')}
       </motion.div>
     ))}
   </div>
@@ -154,10 +155,9 @@ const HoverWord = ({ children, className }: { children: string, className?: stri
       whileHover={{
         y: -10,
         scale: 1.2,
-        rotate: [0, -5, 5, 0],
-        color: "#B4DBC0",
-        transition: { type: "spring", stiffness: 300, damping: 10 }
+        color: "#B4DBC0"
       }}
+      transition={{ type: "spring", stiffness: 400, damping: 10 }}
     >
       {children}
     </motion.span>
@@ -294,11 +294,11 @@ export default function LandingPage() {
               <AnimatePresence mode="wait">
                 <motion.span
                   key={activeWordIdx}
-                  initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 1.2, filter: "blur(20px)" }}
+                  initial={{ opacity: 0, y: 30, filter: "blur(20px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -30, filter: "blur(20px)" }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-gradient block"
+                  className="text-gradient block drop-shadow-[0_0_20px_rgba(180,219,192,0.3)]"
                 >
                   {typewriterWords[activeWordIdx]}
                 </motion.span>
@@ -306,8 +306,8 @@ export default function LandingPage() {
             </div>
           </h1>
 
-          <p className="max-w-xl text-white/40 text-[11px] font-black tracking-[0.3em] leading-relaxed mb-16 italic border-l-2 border-mint/20 pl-8">
-            <ScriptFadeText text="Scenario_Engine_Initialized: Deploy advanced narrative synthesis to dominate the core attention economy. Success_Encrypted_in_Logic." />
+          <p className="max-w-xl text-white/40 text-[11px] font-black uppercase tracking-[0.3em] leading-relaxed mb-16 italic border-l-2 border-mint/20 pl-8">
+            <ScriptFadeText text="SCENARIO_ENGINE_INITIALIZED: DEPLOY ADVANCED NARRATIVE SYNTHESIS TO DOMINATE THE CORE ATTENTION ECONOMY. SUCCESS_ENCRYPTED_IN_LOGIC." />
           </p>
 
           <div className="flex flex-col md:flex-row items-center gap-8">
@@ -362,9 +362,9 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
-              { icon: <Zap />, title: "Hyper Retention", desc: "Engineered hooks that dominate initial scroll behavior." },
-              { icon: <Shield />, title: "Brand Identity", desc: "Coherent logic systems that preserve your digital authority." },
-              { icon: <BarChart3 />, title: "ROI Mastery", desc: "Narratives optimized for conversion and market synthesis." }
+              { icon: <Zap />, title: "Hyper Retention", desc: "ENGINEERED HOOKS THAT DOMINATE INITIAL SCROLL BEHAVIOR." },
+              { icon: <Shield />, title: "Brand Identity", desc: "COHERENT LOGIC SYSTEMS THAT PRESERVE YOUR DIGITAL AUTHORITY." },
+              { icon: <BarChart3 />, title: "ROI Mastery", desc: "NARRATIVES OPTIMIZED FOR CONVERSION AND MARKET SYNTHESIS." }
             ].map((feature, i) => (
               <motion.div
                 key={i}
@@ -385,7 +385,7 @@ export default function LandingPage() {
                       <span key={idx} className="inline-block hover:text-mint transition-colors">{word}</span>
                     ))}
                   </h3>
-                  <p className="text-[10px] font-black text-white/20 italic leading-relaxed tracking-widest">{feature.desc}</p>
+                  <p className="text-[10px] font-black text-white/20 italic leading-relaxed uppercase tracking-widest">{feature.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -425,7 +425,11 @@ export default function LandingPage() {
                       transition={{ duration: 0.8, ease: "circOut" }}
                       className="inline-block"
                     >
-                      YOUR CREATIVE
+                      <span className="flex">
+                        {"YOUR".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+                        <span className="inline-block w-4" />
+                        {"CREATIVE".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+                      </span>
                     </motion.span>
                   </span>
                   <span className="block mb-2 overflow-hidden">
@@ -435,7 +439,9 @@ export default function LandingPage() {
                       transition={{ duration: 0.8, delay: 0.1, ease: "circOut" }}
                       className="inline-block"
                     >
-                      WORKFORCE,
+                      <span className="flex">
+                        {"WORKFORCE,".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+                      </span>
                     </motion.span>
                   </span>
                   <span className="block overflow-hidden">
@@ -445,12 +451,14 @@ export default function LandingPage() {
                       transition={{ duration: 0.8, delay: 0.2, ease: "circOut" }}
                       className="inline-block text-gradient"
                     >
-                      AUTOMATED.
+                      <span className="flex">
+                        {"AUTOMATED.".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+                      </span>
                     </motion.span>
                   </span>
                 </h2>
-                <p className="text-white/20 text-[10px] font-black leading-relaxed italic tracking-[0.4em]">
-                  <ScriptFadeText text="ScriptGo is not just a tool; it is a production foundry. From epoch planning to final synthesis, dominated by algorithm-first logic." />
+                <p className="text-white/20 text-[10px] font-black leading-relaxed italic uppercase tracking-[0.4em]">
+                  <ScriptFadeText text="SCRIPT_GO IS NOT JUST A TOOL; IT IS A PRODUCTION FOUNDRY. FROM EPOCH PLANNING TO FINAL SYNTHESIS, DOMINATED BY ALGORITHM-FIRST LOGIC." />
                 </p>
 
                 <div className="flex flex-wrap gap-8">
@@ -476,29 +484,26 @@ export default function LandingPage() {
                 </MagneticButton>
               </div>
 
-              <div className="relative aspect-square bg-[#120C0D] rounded-[48px] border border-white/[0.05] shadow-2xl overflow-hidden group pointer-events-none">
+              <div className="relative aspect-square bg-[#120C0D] rounded-[48px] border border-white/[0.05] shadow-2xl overflow-hidden group">
                 <div className="absolute inset-0 grid grid-cols-8 gap-px p-px">
-                  {Array.from({ length: 64 }).map((_, i) => {
-                    const row = Math.floor(i / 8);
-                    const col = i % 8;
-                    return (
-                      <motion.div
-                        key={i}
-                        style={{
-                          backgroundColor: "rgba(180, 219, 192, 0)",
-                        }}
-                        animate={{
-                          backgroundColor: [
-                            "rgba(180, 219, 192, 0)",
-                            Math.random() > 0.95 ? "rgba(180, 219, 192, 0.08)" : "rgba(180, 219, 192, 0)",
-                            "rgba(180, 219, 192, 0)"
-                          ]
-                        }}
-                        transition={{ duration: 3, repeat: Infinity, delay: Math.random() * 2 }}
-                        className="bg-coffee/50 border border-white/[0.01]"
-                      />
-                    );
-                  })}
+                  {Array.from({ length: 64 }).map((_, i) => (
+                    <motion.div
+                      key={i}
+                      whileHover={{
+                        backgroundColor: "rgba(180, 219, 192, 0.15)",
+                        transition: { duration: 0.2 }
+                      }}
+                      animate={{
+                        backgroundColor: [
+                          "rgba(180, 219, 192, 0)",
+                          Math.random() > 0.95 ? "rgba(180, 219, 192, 0.08)" : "rgba(180, 219, 192, 0)",
+                          "rgba(180, 219, 192, 0)"
+                        ]
+                      }}
+                      transition={{ duration: 3, repeat: Infinity, delay: Math.random() * 2 }}
+                      className="bg-coffee/50 border border-white/[0.01] cursor-crosshair"
+                    />
+                  ))}
                 </div>
 
                 {/* Interactive Nodes inside Grid */}
