@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { Plus, Layout, FileText, Calendar, LogOut, Search, Sparkles, Zap, Globe, Clock, ChevronRight, User, Settings, CreditCard, Layers } from "lucide-react";
+import { Plus, Layout, FileText, Calendar, LogOut, Search, Sparkles, Zap, Globe, Clock, ChevronRight, User, Settings, CreditCard, Layers, PencilLine } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/actions/auth";
@@ -18,149 +18,155 @@ export default async function DashboardPage() {
         .order("created_at", { ascending: false });
 
     return (
-        <div className="min-h-screen bg-black text-white flex font-sans">
+        <div className="min-h-screen bg-coffee text-honeydew flex font-sans">
             {/* Minimalist Sidebar */}
-            <aside className="w-72 border-r border-white/5 bg-[#050505] flex flex-col fixed inset-y-0 hidden lg:flex">
+            <aside className="w-72 border-r border-honeydew/5 bg-coffee flex flex-col fixed inset-y-0 hidden lg:flex">
                 <div className="p-10">
                     <Link href="/dashboard" className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                            <Sparkles className="w-5 h-5 text-white" />
+                        <div className="w-10 h-10 bg-grape rounded-xl flex items-center justify-center">
+                            <PencilLine className="w-6 h-6 text-honeydew" />
                         </div>
-                        <span className="text-xl font-black tracking-tighter">One<span className="text-primary">Script</span></span>
+                        <span className="text-2xl font-black tracking-tighter uppercase italic">Script<span className="text-grape">Go</span></span>
                     </Link>
                 </div>
 
-                <nav className="flex-1 px-6 space-y-2 mt-4">
-                    <p className="px-4 text-[10px] font-bold text-muted uppercase tracking-[0.2em] mb-6">Control Center</p>
+                <nav className="flex-1 px-8 space-y-4 mt-8">
+                    <p className="px-4 text-[10px] font-black text-honeydew/20 uppercase tracking-[0.4em] mb-8">Creative Operations</p>
                     {[
-                        { icon: <Layers className="w-5 h-5" />, label: "Library", href: "#library" },
-                        { icon: <Calendar className="w-5 h-5" />, label: "Strategy", href: "/calendar" },
+                        { icon: <Layers className="w-5 h-5" />, label: "Repository", href: "#library" },
+                        { icon: <Calendar className="w-5 h-5" />, label: "The Timeline", href: "/calendar" },
                         { icon: <Zap className="w-5 h-5" />, label: "Engine Ads", href: "#ads" },
-                        { icon: <Settings className="w-5 h-5" />, label: "Preferences", href: "#settings" },
+                        { icon: <Settings className="w-5 h-5" />, label: "Foundry Prefs", href: "#settings" },
                     ].map((item) => (
                         <Link
                             key={item.label}
                             href={item.href}
-                            className="flex items-center gap-4 px-4 py-3 rounded-2xl border border-transparent hover:border-white/5 hover:bg-white/[0.03] transition-all font-semibold text-sm text-muted hover:text-white group"
+                            className="flex items-center gap-4 px-6 py-4 rounded-[20px] border border-transparent hover:border-honeydew/10 hover:bg-honeydew/[0.03] transition-all font-bold text-sm text-honeydew/40 hover:text-white group"
                         >
-                            <span className="group-hover:text-primary transition-colors">{item.icon}</span>
+                            <span className="group-hover:text-grape transition-colors">{item.icon}</span>
                             {item.label}
                         </Link>
                     ))}
                 </nav>
 
-                <div className="p-8">
-                    <div className="bg-white/5 border border-white/10 rounded-3xl p-6 space-y-6">
-                        <div className="space-y-2 text-center">
-                            <p className="text-xs font-bold text-white">Full-Scale Access</p>
-                            <p className="text-[10px] text-muted font-medium leading-relaxed">Unlock the multi-scene proprietary engine.</p>
+                <div className="p-10">
+                    <div className="bg-midnight/40 border border-honeydew/10 rounded-[32px] p-8 space-y-6">
+                        <div className="space-y-3">
+                            <p className="text-xs font-black text-white uppercase italic">Neural Access</p>
+                            <p className="text-[10px] text-honeydew/40 font-medium leading-relaxed italic">Unlock proprietary multi-node synthesis engine.</p>
                         </div>
-                        <button className="w-full py-3 bg-white text-black text-xs font-bold rounded-full hover:bg-slate-200 transition-all shadow-xl shadow-white/5">Upgrade Now</button>
+                        <button className="w-full py-4 bg-grape text-honeydew text-[10px] font-black uppercase tracking-widest rounded-full hover:brightness-110 transition-all shadow-xl shadow-grape/20">Upgrade Operations</button>
                     </div>
                 </div>
             </aside>
 
             {/* Main Surface */}
-            <main className="flex-1 lg:ml-72 flex flex-col">
+            <main className="flex-1 lg:ml-72 flex flex-col min-h-screen">
                 {/* Global Header */}
-                <header className="h-24 sticky top-0 z-40 flex items-center justify-between px-12 bg-black/50 backdrop-blur-xl border-b border-white/5">
-                    <div className="flex items-center gap-6">
-                        <h2 className="text-sm font-bold tracking-tight text-white">Project Archive</h2>
-                        <div className="h-4 w-px bg-white/10" />
-                        <div className="flex items-center gap-2 text-muted">
+                <header className="h-24 sticky top-0 z-40 flex items-center justify-between px-16 bg-coffee/80 backdrop-blur-xl border-b border-honeydew/5">
+                    <div className="flex items-center gap-8">
+                        <h2 className="text-sm font-black tracking-widest text-white uppercase italic">Project Archive</h2>
+                        <div className="h-4 w-px bg-honeydew/10" />
+                        <div className="flex items-center gap-3 text-honeydew/20 truncate">
                             <Clock className="w-3.5 h-3.5" />
-                            <span className="text-xs font-bold uppercase tracking-widest">Last Synced 2m ago</span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Core Synchronization Active</span>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-8">
                         <div className="hidden md:flex relative group">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted group-focus-within:text-primary transition-colors" />
+                            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-honeydew/20 group-focus-within:text-grape transition-colors" />
                             <input
                                 type="text"
-                                placeholder="Find project..."
-                                className="bg-white/5 border border-white/10 rounded-full pl-11 pr-5 py-2 text-xs font-bold focus:ring-1 focus:ring-primary/50 outline-none w-48 transition-all"
+                                placeholder="Locate Project..."
+                                className="bg-midnight/40 border border-honeydew/10 rounded-full pl-14 pr-6 py-3 text-xs font-bold focus:ring-1 focus:ring-grape/50 outline-none w-64 transition-all"
                             />
                         </div>
-                        <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-white/10 bg-white/5">
-                            <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-                                <User className="w-3 h-3 text-primary" />
+                        <div className="flex items-center gap-4 px-6 py-2.5 rounded-full border border-honeydew/10 bg-midnight/30">
+                            <div className="w-8 h-8 rounded-full bg-grape/20 flex items-center justify-center border border-grape/30">
+                                <User className="w-4 h-4 text-grape" />
                             </div>
-                            <span className="text-xs font-bold text-slate-300 truncate max-w-[120px]">{user.email?.split('@')[0]}</span>
+                            <span className="text-xs font-black text-honeydew/60 truncate max-w-[150px] italic">{user.email?.split('@')[0]}</span>
                         </div>
                         <form action={signOut}>
-                            <button className="p-2.5 rounded-full border border-white/10 bg-white/5 text-muted hover:text-red-500 transition-all">
-                                <LogOut className="w-4.5 h-4.5" />
+                            <button className="p-3 rounded-full border border-honeydew/10 bg-midnight/30 text-honeydew/20 hover:text-grape hover:border-grape/30 transition-all">
+                                <LogOut className="w-5 h-5" />
                             </button>
                         </form>
                     </div>
                 </header>
 
-                <div className="p-12 space-y-16 max-w-7xl w-full mx-auto">
-                    {/* Welcome Section */}
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-8 py-16 px-12 bento-card border-none bg-gradient-to-br from-white/10 to-transparent relative overflow-hidden">
+                <div className="p-16 space-y-24 max-w-7xl w-full mx-auto">
+                    {/* Welcome Bento Card */}
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-12 py-20 px-16 bento-card border-none bg-gradient-to-br from-grape/10 to-transparent relative overflow-hidden group">
                         {/* Glow effect */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2" />
+                        <div className="absolute top-0 right-0 w-96 h-96 bg-grape/10 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-grape/20 transition-all" />
 
-                        <div className="space-y-4 text-center md:text-left">
-                            <h1 className="text-5xl font-extrabold tracking-tighter">Your Workspace.</h1>
-                            <p className="text-muted text-xl font-medium">Continue architecting your next high-retention campaign.</p>
+                        <div className="space-y-6 text-center md:text-left relative z-10">
+                            <h1 className="text-6xl font-black tracking-tighter italic uppercase text-white">Your Foundry.</h1>
+                            <p className="text-honeydew/60 text-xl font-medium max-w-lg leading-relaxed">Expand your narrative reservoir. The current epoch requires 10x output.</p>
                         </div>
                         <Link
                             href="/editor"
-                            className="primary-button text-lg !px-10 !py-5 shadow-2xl shadow-primary/20 flex items-center gap-3"
+                            className="primary-button text-xl !px-12 !py-6 shadow-2xl shadow-grape/30 flex items-center gap-4 hover:scale-105 transition-transform group"
                         >
-                            <Plus className="w-5 h-5" />
-                            Initialize Project
+                            <Plus className="w-6 h-6 group-hover:rotate-90 transition-transform" />
+                            New Script
                         </Link>
                     </div>
 
-                    {/* Content Archive */}
-                    <section id="library" className="space-y-10">
+                    {/* Repository Grid */}
+                    <section id="library" className="space-y-12">
                         <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4">
-                                <div className="w-2 h-8 bg-primary rounded-full shadow-[0_0_15px_rgba(46,114,231,0.5)]" />
-                                <h2 className="text-4xl font-extrabold tracking-tight">Reservoir</h2>
+                            <div className="flex items-center gap-6">
+                                <div className="w-2 h-10 bg-grape rounded-full shadow-[0_0_20px_rgba(155,40,123,0.6)]" />
+                                <h2 className="text-4xl font-black tracking-tighter uppercase italic">The Reservoir</h2>
                             </div>
-                            <button className="text-xs font-bold text-muted hover:text-primary transition-colors underline decoration-primary/20 hover:decoration-primary underline-offset-8">Browse All Archives</button>
+                            <button className="text-[10px] font-black text-honeydew/20 hover:text-grape transition-all underline decoration-grape/20 hover:decoration-grape underline-offset-8 tracking-[0.4em] uppercase">Browse Archives</button>
                         </div>
 
                         {scripts && scripts.length > 0 ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                                 {scripts.map((script: any) => (
                                     <Link
                                         key={script.id}
                                         href={`/editor?id=${script.id}`}
-                                        className="group bento-card flex flex-col justify-between min-h-[220px] hover:-translate-y-2"
+                                        className="group bento-card bg-midnight/20 flex flex-col justify-between min-h-[280px] hover:-translate-y-3 hover:shadow-2xl hover:shadow-black/50"
                                     >
-                                        <div className="space-y-6">
+                                        <div className="space-y-8">
                                             <div className="flex items-center justify-between">
-                                                <span className="px-4 py-1.5 bg-black border border-white/10 text-primary text-[10px] font-black uppercase tracking-widest rounded-full">
+                                                <span className="px-5 py-2 bg-coffee border border-honeydew/10 text-grape text-[10px] font-black uppercase tracking-[0.3em] rounded-full italic">
                                                     {script.platform}
                                                 </span>
-                                                <div className="w-2 h-2 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
+                                                <div className="w-2.5 h-2.5 rounded-full bg-grape/20 group-hover:bg-grape transition-colors shadow-[0_0_10px_rgba(155,40,123,0)] group-hover:shadow-[0_0_15px_rgba(155,40,123,0.8)]" />
                                             </div>
-                                            <h3 className="text-xl font-bold tracking-tight text-white group-hover:text-primary transition-colors line-clamp-2 leading-tight">
+                                            <h3 className="text-2xl font-black tracking-tighter text-white group-hover:text-grape transition-colors line-clamp-2 leading-tight uppercase italic duration-300">
                                                 {script.title}
                                             </h3>
                                         </div>
-                                        <div className="pt-8 mt-8 border-t border-white/5 flex items-center justify-between">
-                                            <div className="flex items-center gap-2 text-muted text-[10px] font-bold uppercase tracking-widest">
-                                                <Clock className="w-3 h-3" />
+                                        <div className="pt-10 mt-10 border-t border-honeydew/5 flex items-center justify-between">
+                                            <div className="flex items-center gap-3 text-honeydew/20 text-[10px] font-black uppercase tracking-[0.3em] italic">
+                                                <Clock className="w-3.5 h-3.5" />
                                                 {new Date(script.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                                             </div>
-                                            <ChevronRight className="w-5 h-5 text-muted group-hover:text-white transition-all transform group-hover:translate-x-1" />
+                                            <ChevronRight className="w-6 h-6 text-honeydew/20 group-hover:text-white transition-all transform group-hover:translate-x-2" />
                                         </div>
                                     </Link>
                                 ))}
                             </div>
                         ) : (
-                            <div className="py-40 bento-card bg-transparent border-dashed border-2 border-white/10 text-center flex flex-col items-center justify-center">
-                                <div className="w-20 h-20 bg-white/5 rounded-[24px] flex items-center justify-center mb-8 border border-white/5">
-                                    <FileText className="w-10 h-10 text-muted opacity-20" />
+                            <div className="py-56 bento-card bg-transparent border-dashed border-2 border-honeydew/10 text-center flex flex-col items-center justify-center space-y-8">
+                                <div className="w-32 h-32 bg-midnight rounded-[48px] flex items-center justify-center border border-honeydew/10 relative overflow-hidden group">
+                                    <FileText className="w-14 h-14 text-honeydew/10 group-hover:text-grape transition-colors" />
+                                    <div className="absolute inset-0 bg-grape/5 animate-pulse" />
                                 </div>
-                                <h3 className="text-2xl font-bold mb-3">Reservoir Empty</h3>
-                                <p className="text-muted max-w-sm font-medium">Your creative repository is ready for its first high-retention narrative. Start by initializing a new project.</p>
+                                <div className="space-y-4">
+                                    <h3 className="text-3xl font-black uppercase italic tracking-tighter">Reservoir Offline</h3>
+                                    <p className="text-honeydew/40 max-w-sm font-medium italic leading-relaxed">No data detected in the current sector. Initialize a new production sequence to populate the foundry.</p>
+                                </div>
+                                <Link href="/editor" className="outline-button !px-10 !py-4 text-xs font-black uppercase tracking-widest italic border-grape/40 text-grape hover:bg-grape hover:text-honeydew">
+                                    Start First Sequence
+                                </Link>
                             </div>
                         )}
                     </section>

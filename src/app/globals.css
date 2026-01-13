@@ -3,27 +3,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2E72E7;
-  --color-background: #000000;
-  --color-surface: #0D0D0D;
+  --color-honeydew: #E2FCEF;
+  --color-grape: #9B287B;
+  --color-deep-purple: #5C164E;
+  --color-midnight: #402039;
+  --color-coffee: #170F11;
+
+  --color-primary: #9B287B;
+  --color-secondary: #E2FCEF;
+  --color-background: #170F11;
+  --color-surface: #402039;
   --color-muted: #94A3B8;
-  --color-accent: #2E72E7;
 
   --radius-xl: 24px;
   --radius-2xl: 32px;
 
   --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui;
-
-  --shadow-primary-glow: 0 0 20px rgba(46, 114, 231, 0.2);
 }
 
 :root {
-  --background: #000000;
-  --foreground: #FFFFFF;
-  --primary: #2E72E7;
-  --secondary: #94A3B8;
-  --surface: #0D0D0D;
-  --border: rgba(255, 255, 255, 0.1);
+  --background: #170F11;
+  --foreground: #E2FCEF;
+  --primary: #9B287B;
+  --secondary: #E2FCEF;
+  --surface: #402039;
+  --border: rgba(226, 252, 239, 0.1);
 }
 
 body {
@@ -36,25 +40,44 @@ body {
 
 /* Premium Component Styling */
 .bento-card {
-  @apply bg-surface border border-white/5 rounded-2xl p-8 transition-all duration-300 hover:border-primary/30 hover:bg-white/[0.02];
+  @apply bg-surface/30 border border-honeydew/10 rounded-2xl p-8 transition-all duration-300 hover:border-primary/50 hover:bg-surface/50;
 }
 
-/* Button Classes using standard CSS for complex properties to avoid Tailwind v4 apply parser issues */
 .primary-button {
-  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-primary text-white hover:bg-[#3B82F6];
-  box-shadow: 0 0 20px rgba(46, 114, 231, 0.2);
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-primary text-honeydew hover:brightness-110 shadow-lg shadow-primary/20;
 }
 
 .secondary-button {
-  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-white text-black hover:bg-slate-100;
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-honeydew text-coffee hover:bg-white;
 }
 
 .outline-button {
-  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 border border-white/10 text-white hover:bg-white/5;
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 border border-honeydew/20 text-honeydew hover:bg-honeydew/5;
 }
 
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-400;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-honeydew to-grape;
+}
+
+.glass-morphism {
+  @apply backdrop-blur-xl bg-midnight/40 border border-honeydew/10;
+}
+
+/* Animations */
+@keyframes type {
+  from {
+    width: 0
+  }
+
+  to {
+    width: 100%
+  }
+}
+
+.animate-type {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: type 2s steps(40, end);
 }
 
 /* Scrollbar Fixes */
@@ -67,17 +90,17 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(226, 252, 239, 0.1);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(226, 252, 239, 0.2);
 }
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  scrollbar-color: rgba(226, 252, 239, 0.1) transparent;
 }
 
 h1,
