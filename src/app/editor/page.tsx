@@ -6,7 +6,7 @@ import {
     Loader2, Plus, Send, ArrowLeft, Save, LogOut, Zap,
     Sparkles, Filter, Globe, Users, Layers, ChevronLeft,
     Settings, PencilLine, Terminal, BookOpen, Activity, Cpu,
-    Rocket, Wand2, Boxes, Palette, Layout
+    Rocket, Wand2, Boxes, Palette, Layout, Command, Shield
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -73,7 +73,7 @@ function EditorContent() {
             if (data.platform === "Calendar" && Array.isArray(data.content)) {
                 const flattened: ScriptRow[] = [];
                 data.content.forEach((day: any) => {
-                    flattened.push({ visual: `[ NODE ${day.day} // ${day.title.toUpperCase()} ]`, audio: "SEQUENCE INITIALIZED" });
+                    flattened.push({ visual: `[ Node ${day.day} // ${day.title} ]`, audio: "Sequence Initialized" });
                     if (Array.isArray(day.script)) flattened.push(...day.script);
                     flattened.push({ visual: "", audio: "" });
                 });
@@ -121,17 +121,17 @@ function EditorContent() {
     return (
         <div className="min-h-screen bg-coffee text-honeydew flex overflow-hidden font-sans selection:bg-mint/30">
             {/* Sidebar: Industrial Workspace */}
-            <aside className="w-[360px] border-r border-white/[0.03] bg-[#0a0607] flex flex-col shrink-0 overflow-y-auto custom-scrollbar">
+            <aside className="w-[380px] border-r border-white/[0.03] bg-[#0a0607] flex flex-col shrink-0 relative">
                 <div className="p-8 border-b border-white/[0.03] flex items-center justify-between">
                     <Link href="/dashboard" className="flex items-center gap-4 group">
                         <div className="w-9 h-9 bg-white/[0.03] border border-white/[0.08] rounded-xl flex items-center justify-center group-hover:bg-mint transition-all shadow-xl">
                             <ChevronLeft className="w-5 h-5 text-mint group-hover:text-coffee" />
                         </div>
-                        <span className="text-xl font-black tracking-tighter uppercase italic text-white">Editor<span className="text-mint ml-1">Go</span></span>
+                        <span className="text-xl font-black tracking-tighter uppercase italic text-white leading-none">Editor<span className="text-mint ml-1">Go</span></span>
                     </Link>
                 </div>
 
-                <div className="p-10 space-y-12 flex-1">
+                <div className="flex-1 overflow-y-auto custom-scrollbar p-10 space-y-12 pb-40">
                     <section className="space-y-6">
                         <div className="flex items-center gap-4 text-mint">
                             <div className="w-8 h-8 rounded-lg bg-mint/10 flex items-center justify-center">
@@ -144,8 +144,8 @@ function EditorContent() {
                             <textarea
                                 value={topic}
                                 onChange={(e) => setTopic(e.target.value)}
-                                placeholder="ENTER CONCEPT COORDINATES..."
-                                className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-xs font-bold focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 leading-relaxed italic text-white"
+                                placeholder="Enter your script concept here..."
+                                className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-medium focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 leading-relaxed text-white italic"
                             />
                         </div>
                     </section>
@@ -187,13 +187,14 @@ function EditorContent() {
                     </section>
                 </div>
 
-                <div className="p-10 border-t border-white/[0.03]">
+                {/* Fitted Generate Button: Sticky at bottom of sidebar */}
+                <div className="absolute bottom-0 left-0 right-0 p-8 pt-4 bg-gradient-to-t from-[#0a0607] via-[#0a0607] to-transparent z-10">
                     <button
                         onClick={handleGenerate}
                         disabled={loading}
-                        className="w-full bg-mint text-coffee h-16 rounded-[24px] shadow-2xl shadow-mint/10 hover:shadow-mint/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-4 font-black text-[11px] uppercase tracking-[0.3em] italic"
+                        className="w-full bg-mint text-coffee h-16 rounded-[24px] shadow-2xl shadow-mint/20 hover:shadow-mint/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-4 font-black text-[11px] uppercase tracking-[0.3em] italic group"
                     >
-                        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Wand2 className="w-5 h-5" /> Synthesis</>}
+                        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Wand2 className="w-5 h-5 group-hover:rotate-12 transition-transform" /> Start Synthesis</>}
                     </button>
                 </div>
             </aside>
@@ -202,10 +203,11 @@ function EditorContent() {
             <main className="flex-1 flex flex-col bg-coffee overflow-hidden relative">
                 <header className="h-20 sticky top-0 z-40 flex items-center justify-between px-10 bg-coffee/80 backdrop-blur-3xl border-b border-white/[0.03]">
                     <div className="flex items-center gap-4">
-                        <div className="w-2 h-2 rounded-full bg-mint animate-pulse" />
+                        <div className="w-2 h-2 rounded-full bg-mint animate-pulse shadow-[0_0_10px_#B4DBC0]" />
                         <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-mint italic">Foundry_Core // Production_Ready</h2>
                     </div>
                     <div className="flex items-center gap-6">
+                        <div className="h-8 w-px bg-white/5" />
                         <button
                             onClick={handleSave}
                             disabled={saveLoading}
@@ -223,7 +225,7 @@ function EditorContent() {
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.98 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                className="glass-card overflow-hidden bg-[#0f090a]/40"
+                                className="glass-card overflow-hidden bg-[#0f090a]/40 border-white/[0.05]"
                             >
                                 <div className="grid grid-cols-2 bg-white/[0.02] border-b border-white/[0.05] text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">
                                     <div className="p-8 border-r border-white/5 flex items-center gap-3">
@@ -239,12 +241,14 @@ function EditorContent() {
                                         <textarea
                                             value={row.visual}
                                             onChange={(e) => handleEdit(i, "visual", e.target.value)}
-                                            className="w-full bg-transparent p-10 text-[11px] text-white/40 focus:text-white focus:bg-white/[0.02] outline-none resize-none h-full border-r border-white/[0.03] transition-all italic leading-relaxed font-bold uppercase tracking-tight"
+                                            className="w-full bg-transparent p-10 text-sm text-white/40 focus:text-white focus:bg-white/[0.02] outline-none resize-none h-full border-r border-white/[0.03] transition-all leading-relaxed font-medium italic"
+                                            placeholder="..."
                                         />
                                         <textarea
                                             value={row.audio}
                                             onChange={(e) => handleEdit(i, "audio", e.target.value)}
-                                            className="w-full bg-transparent p-10 text-xs text-white focus:bg-mint/[0.03] outline-none resize-none h-full transition-all font-black leading-relaxed italic"
+                                            className="w-full bg-transparent p-10 text-sm text-white focus:bg-mint/[0.03] outline-none resize-none h-full transition-all font-semibold leading-relaxed italic"
+                                            placeholder="..."
                                         />
                                     </div>
                                 ))}
@@ -265,11 +269,19 @@ function EditorContent() {
                                     <Rocket className="w-12 h-12 text-mint opacity-20 group-hover:opacity-100 transition-all group-hover:scale-125" />
                                 </div>
                                 <div className="space-y-4">
-                                    <h3 className="text-3xl font-black italic text-white uppercase tracking-tighter">Engine Primed.</h3>
-                                    <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.6em] italic">Deploy coordinates on the left to initialize synthesis.</p>
+                                    <h3 className="text-3xl font-black italic text-white uppercase tracking-tighter">Foundry Ready.</h3>
+                                    <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.6em] italic">Define parameters on the left to start synthesis.</p>
                                 </div>
                             </div>
                         )}
+                    </div>
+                </div>
+
+                {/* Footer Metadata */}
+                <div className="h-12 border-t border-white/[0.03] flex items-center justify-between px-10 bg-[#0a0607]/50">
+                    <div className="flex items-center gap-6 text-[8px] font-black text-white/10 uppercase tracking-[0.4em] italic">
+                        <span className="flex items-center gap-2"><Command className="w-2.5 h-2.5" /> Core Stable</span>
+                        <span className="flex items-center gap-2"><Shield className="w-2.5 h-2.5" /> Output Encrypted</span>
                     </div>
                 </div>
             </main>

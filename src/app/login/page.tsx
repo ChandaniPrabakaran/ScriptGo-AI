@@ -86,7 +86,7 @@ export default function LoginPage() {
                         <span className="text-[11px] font-black uppercase tracking-[0.8em] text-white italic">Gatekeeper Protocol</span>
                     </div>
 
-                    <div className="h-[280px] flex items-center">
+                    <div className="h-[280px] flex items-center text-left">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={quoteIndex}
@@ -102,7 +102,7 @@ export default function LoginPage() {
                                 </h2>
                                 <div className="flex items-center gap-4">
                                     <div className="w-6 h-px bg-white/10" />
-                                    <p className="text-white/20 text-[10px] uppercase tracking-[0.6em] font-black italic">{quotes[quoteIndex].author}</p>
+                                    <p className="text-white/20 text-[10px] uppercase tracking-[0.6em] font-black italic">— {quotes[quoteIndex].author}</p>
                                 </div>
                             </motion.div>
                         </AnimatePresence>
@@ -129,7 +129,7 @@ export default function LoginPage() {
 
             {/* Functional Right Panel: Balanced & Industrial */}
             <div className="flex-1 flex items-center justify-center p-12 relative bg-coffee">
-                {/* Background Details to fix "Odd" feeling */}
+                {/* Background Details */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
                     <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-mint/5 blur-[100px]" />
                     <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-grape/5 blur-[100px]" />
@@ -160,31 +160,31 @@ export default function LoginPage() {
 
                     <form onSubmit={handleAuth} className="space-y-8">
                         <div className="space-y-5">
-                            <div className="group relative">
+                            <div className="group relative text-left">
                                 <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center gap-4">
                                     <Mail className="w-4 h-4 text-white/20 group-focus-within:text-mint transition-colors" />
                                     <div className="h-5 w-px bg-white/10 group-focus-within:bg-mint/30 transition-colors" />
                                 </div>
                                 <input
                                     type="email"
-                                    placeholder="NEXUS_ID_REQUIRED"
+                                    placeholder="Enter your email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-[11px] font-black tracking-widest uppercase focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/5 text-white italic"
+                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-sm font-medium focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/10 text-white italic"
                                     required
                                 />
                             </div>
-                            <div className="group relative">
+                            <div className="group relative text-left">
                                 <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center gap-4">
                                     <KeyRound className="w-4 h-4 text-white/20 group-focus-within:text-mint transition-colors" />
                                     <div className="h-5 w-px bg-white/10 group-focus-within:bg-mint/30 transition-colors" />
                                 </div>
                                 <input
                                     type="password"
-                                    placeholder="CIPHER_KEY_INPUT"
+                                    placeholder="Enter your security cipher"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-[11px] font-black tracking-widest uppercase focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/5 text-white italic"
+                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl pl-20 pr-8 py-6 text-sm font-medium focus:border-mint/50 focus:ring-1 focus:ring-mint/20 outline-none transition-all placeholder:text-white/10 text-white italic"
                                     required
                                 />
                             </div>
@@ -216,7 +216,7 @@ export default function LoginPage() {
                                 className="w-full text-center text-white/10 hover:text-mint transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
                             >
                                 <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
-                                {isSignUp ? "Exist_User // Login" : "New_Node // Register"}
+                                {isSignUp ? "Existing User // Login" : "New Node // Register"}
                                 <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
                             </button>
                         </div>
@@ -225,10 +225,10 @@ export default function LoginPage() {
                     {/* Metadata Footer */}
                     <div className="flex items-center justify-between text-[8px] font-black text-white/10 uppercase tracking-[0.5em] italic pt-16 mt-4 border-t border-white/[0.03]">
                         <div className="flex items-center gap-3">
-                            <ShieldCheck className="w-4 h-4 text-mint/40" /> SSL_ENCRYPTED_AUTH
+                            <ShieldCheck className="w-4 h-4 text-mint/40" /> SSL SECURE AUTH
                         </div>
                         <div className="flex items-center gap-3">
-                            <Command className="w-3 h-3" /> NEXUS_STABLE_3.5
+                            <Command className="w-3 h-3" /> NEXUS STABLE 3.5
                         </div>
                     </div>
                 </motion.div>

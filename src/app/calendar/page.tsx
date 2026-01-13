@@ -6,7 +6,7 @@ import {
     Loader2, Plus, Calendar as CalendarIcon, ArrowLeft, Send, Sparkles,
     Globe, Layout, ChevronRight, ChevronLeft, Command, Clock, Search, X, Layers,
     Target, Zap, PencilLine, Terminal, BookOpen, Activity, Rocket, Cpu, Map,
-    Boxes, Shield
+    Boxes, Shield, Film, Hash, Briefcase, Star, MessageSquare
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,16 @@ interface CalendarDay {
     title: string;
     script: { visual: string; audio: string }[];
 }
+
+const dayIcons = [
+    <Film key="1" className="w-5 h-5" />,
+    <Star key="2" className="w-5 h-5" />,
+    <Zap key="3" className="w-5 h-5" />,
+    <MessageSquare key="4" className="w-5 h-5" />,
+    <Activity key="5" className="w-5 h-5" />,
+    <Target key="6" className="w-5 h-5" />,
+    <Cpu key="7" className="w-5 h-5" />
+];
 
 export default function CalendarPage() {
     const [topic, setTopic] = useState("");
@@ -67,7 +77,7 @@ export default function CalendarPage() {
     return (
         <div className="min-h-screen bg-coffee text-honeydew flex overflow-hidden font-sans selection:bg-mint/30">
             {/* Sidebar: Epoch Planner */}
-            <aside className="w-[360px] border-r border-white/[0.03] bg-[#0a0607] flex flex-col shrink-0 overflow-y-auto custom-scrollbar">
+            <aside className="w-[380px] border-r border-white/[0.03] bg-[#0a0607] flex flex-col shrink-0 relative">
                 <div className="p-8 border-b border-white/[0.03] flex items-center justify-between">
                     <Link href="/dashboard" className="flex items-center gap-4 group">
                         <div className="w-9 h-9 bg-white/[0.03] border border-white/[0.08] rounded-xl flex items-center justify-center group-hover:bg-mint transition-all shadow-xl">
@@ -77,7 +87,7 @@ export default function CalendarPage() {
                     </Link>
                 </div>
 
-                <div className="p-10 space-y-12 flex-1">
+                <div className="flex-1 overflow-y-auto custom-scrollbar p-10 space-y-12 pb-40">
                     <section className="space-y-6">
                         <div className="flex items-center gap-4 text-mint">
                             <div className="w-8 h-8 rounded-lg bg-mint/10 flex items-center justify-center">
@@ -91,8 +101,8 @@ export default function CalendarPage() {
                                 <textarea
                                     value={topic}
                                     onChange={(e) => setTopic(e.target.value)}
-                                    placeholder="ARCHITECT YOUR REIGN..."
-                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-bold focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 italic text-white"
+                                    placeholder="Enter campaign concept..."
+                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-medium focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 italic text-white"
                                     required
                                 />
                             </div>
@@ -103,11 +113,11 @@ export default function CalendarPage() {
                                     <select
                                         value={days}
                                         onChange={(e) => setDays(Number(e.target.value))}
-                                        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-6 py-4 text-[10px] font-black uppercase tracking-[0.3em] italic outline-none appearance-none cursor-pointer text-white"
+                                        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 py-4 text-[10px] font-black uppercase tracking-[0.3em] italic outline-none appearance-none cursor-pointer text-white"
                                     >
-                                        <option value={7}>07 DAYS</option>
-                                        <option value={14}>14 DAYS</option>
-                                        <option value={30}>30 DAYS</option>
+                                        <option value={7}>07 Days</option>
+                                        <option value={14}>14 Days</option>
+                                        <option value={30}>30 Days</option>
                                     </select>
                                 </div>
                                 <div className="space-y-3">
@@ -115,20 +125,12 @@ export default function CalendarPage() {
                                     <select
                                         value={tone}
                                         onChange={(e) => setTone(e.target.value)}
-                                        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-6 py-4 text-[10px] font-black uppercase tracking-[0.3em] italic outline-none appearance-none cursor-pointer text-white"
+                                        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 py-4 text-[10px] font-black uppercase tracking-[0.3em] italic outline-none appearance-none cursor-pointer text-white"
                                     >
                                         {["Professional", "Epic", "Funny"].map(t => <option key={t} className="bg-coffee text-white">{t.toUpperCase()}</option>)}
                                     </select>
                                 </div>
                             </div>
-
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className="w-full bg-mint text-coffee h-16 rounded-[24px] shadow-2xl shadow-mint/10 hover:shadow-mint/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-4 font-black text-[11px] uppercase tracking-[0.3em] italic"
-                            >
-                                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Sparkles className="w-5 h-5" /> Initialize Epoch</>}
-                            </button>
                         </form>
                     </section>
 
@@ -154,9 +156,19 @@ export default function CalendarPage() {
                         </div>
                     </section>
                 </div>
+
+                <div className="absolute bottom-0 left-0 right-0 p-8 pt-4 bg-gradient-to-t from-[#0a0607] via-[#0a0607] to-transparent z-10">
+                    <button
+                        onClick={handleGenerate}
+                        disabled={loading}
+                        className="w-full bg-mint text-coffee h-16 rounded-[24px] shadow-2xl shadow-mint/20 hover:shadow-mint/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-4 font-black text-[11px] uppercase tracking-[0.3em] italic group"
+                    >
+                        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Sparkles className="w-5 h-5 group-hover:rotate-12 transition-transform" /> Initialize Epoch</>}
+                    </button>
+                </div>
             </aside>
 
-            {/* Strategy Surface */}
+            {/* Strategy Surface: Calendar Grid */}
             <main className="flex-1 flex flex-col bg-coffee overflow-hidden relative">
                 <header className="h-20 sticky top-0 z-40 flex items-center justify-between px-10 bg-coffee/80 backdrop-blur-3xl border-b border-white/[0.03]">
                     <div className="flex items-center gap-4">
@@ -172,32 +184,38 @@ export default function CalendarPage() {
                             animate={{ opacity: 1 }}
                             className="max-w-7xl mx-auto space-y-16 pb-40"
                         >
-                            <div className="glass-card bg-[#0f090a]/40 p-12 flex justify-between items-center group overflow-hidden relative">
+                            <div className="glass-card bg-[#0f090a]/40 p-12 flex justify-between items-center group overflow-hidden relative border-white/[0.05]">
                                 <div className="absolute top-0 right-0 w-96 h-96 bg-mint/5 blur-[100px] -z-10 group-hover:bg-mint/10 transition-all" />
                                 <div className="space-y-3">
-                                    <h3 className="text-4xl font-black tracking-tighter text-white uppercase italic leading-none">{selectedCalendar.length} NODE SEQUENCE</h3>
-                                    <p className="text-white/20 text-[10px] font-black italic uppercase tracking-[0.6em] border-l-2 border-mint/20 pl-4 ml-1">Sovereign campaign protocol active</p>
+                                    <h3 className="text-4xl font-black tracking-tighter text-white uppercase italic leading-none">{selectedCalendar.length} Phase Blueprint</h3>
+                                    <p className="text-white/20 text-[10px] font-black italic uppercase tracking-[0.6em] border-l-2 border-mint/20 pl-4 ml-1">Calibration: 100% // Production High</p>
                                 </div>
                                 <div className="flex items-center gap-6">
-                                    <div className="w-16 h-16 rounded-[20px] bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-mint">
-                                        <Cpu className="w-8 h-8 animate-pulse" />
+                                    <div className="w-16 h-16 rounded-[20px] bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-mint shadow-xl">
+                                        <CalendarIcon className="w-8 h-8" />
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                            {/* True Calendar Representation */}
+                            <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-6">
                                 {selectedCalendar.map((day, idx) => (
                                     <motion.button
                                         key={idx}
-                                        whileHover={{ y: -5, scale: 1.02 }}
+                                        whileHover={{ y: -8, scale: 1.02 }}
                                         onClick={() => setSelectedDay(day)}
-                                        className={`p-6 aspect-[3/4.5] rounded-[32px] border transition-all flex flex-col items-center justify-center text-center gap-6 ${selectedDay?.day === day.day ? 'bg-mint border-mint shadow-2xl shadow-mint/20' : 'bg-white/[0.03] border-white/[0.08] hover:border-mint/40 group'}`}
+                                        className={`p-8 aspect-[4/5] rounded-[32px] border transition-all flex flex-col items-center justify-between text-center gap-4 relative overflow-hidden group ${selectedDay?.day === day.day ? 'bg-mint border-mint shadow-2xl shadow-mint/20' : 'bg-white/[0.03] border-white/[0.05] hover:border-mint/40'}`}
                                     >
-                                        <div className={`text-[9px] font-black uppercase tracking-[0.4em] ${selectedDay?.day === day.day ? 'text-coffee opacity-40' : 'text-white/10 group-hover:text-mint'}`}>NODE_0{day.day}</div>
-                                        <div className={`font-black italic text-[11px] leading-snug line-clamp-4 uppercase tracking-tighter ${selectedDay?.day === day.day ? 'text-coffee' : 'text-white'}`}>
+                                        <div className={`text-[10px] font-black uppercase tracking-[0.4em] ${selectedDay?.day === day.day ? 'text-coffee opacity-40' : 'text-white/10 group-hover:text-mint'}`}>Phase_0{day.day}</div>
+
+                                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all ${selectedDay?.day === day.day ? 'bg-coffee/10 text-coffee' : 'bg-white/5 text-mint group-hover:scale-110 shadow-lg'}`}>
+                                            {dayIcons[idx % dayIcons.length]}
+                                        </div>
+
+                                        <div className={`font-black italic text-[12px] leading-snug line-clamp-3 uppercase tracking-tighter ${selectedDay?.day === day.day ? 'text-coffee' : 'text-white'}`}>
                                             {day.title}
                                         </div>
-                                        <div className={`w-1 h-1 rounded-full ${selectedDay?.day === day.day ? 'bg-coffee opacity-20' : 'bg-white/5 group-hover:bg-mint'}`} />
+                                        <div className={`w-2 h-2 rounded-full ${selectedDay?.day === day.day ? 'bg-coffee/20' : 'bg-mint/20 group-hover:bg-mint'}`} />
                                     </motion.button>
                                 ))}
                             </div>
@@ -213,7 +231,7 @@ export default function CalendarPage() {
                                         <motion.div
                                             initial={{ scale: 0.95, opacity: 0 }}
                                             animate={{ scale: 1, opacity: 1 }}
-                                            className="glass-card w-full max-w-5xl h-[75vh] overflow-hidden flex flex-col bg-[#0a0607]"
+                                            className="glass-card w-full max-w-5xl h-[80vh] overflow-hidden flex flex-col bg-[#0a0607] border-white/[0.1] shadow-[0_0_100px_rgba(0,0,0,0.8)]"
                                         >
                                             <div className="p-10 border-b border-white/[0.05] flex items-center justify-between bg-white/[0.01]">
                                                 <div className="flex items-center gap-8">
@@ -222,7 +240,7 @@ export default function CalendarPage() {
                                                     </div>
                                                     <div className="space-y-2">
                                                         <h4 className="text-3xl font-black italic uppercase text-white tracking-tighter leading-none">{selectedDay.title}</h4>
-                                                        <p className="text-[10px] font-black uppercase tracking-[0.6em] text-white/20 italic">Nexus Directive Active</p>
+                                                        <p className="text-[10px] font-black uppercase tracking-[0.6em] text-white/20 italic">Tactical Phase Data</p>
                                                     </div>
                                                 </div>
                                                 <button onClick={() => setSelectedDay(null)} className="w-12 h-12 bg-white/5 hover:bg-mint rounded-full transition-all flex items-center justify-center group shadow-xl">
@@ -231,28 +249,28 @@ export default function CalendarPage() {
                                             </div>
 
                                             <div className="flex-1 overflow-y-auto p-10 space-y-10 custom-scrollbar">
-                                                <div className="grid grid-cols-2 gap-8 border border-white/[0.05] rounded-[40px] overflow-hidden bg-white/[0.01]">
-                                                    <div className="p-10 space-y-8">
-                                                        <div className="flex items-center gap-4 text-[10px] font-black text-mint uppercase tracking-[0.5em] italic border-b border-mint/10 pb-5">
-                                                            <Boxes className="w-4 h-4" /> Visual Directive
+                                                <div className="grid grid-cols-2 gap-8 border border-white/[0.05] rounded-[48px] overflow-hidden bg-white/[0.01]">
+                                                    <div className="p-12 space-y-10">
+                                                        <div className="flex items-center gap-4 text-[10px] font-black text-mint uppercase tracking-[0.5em] italic border-b border-mint/10 pb-6">
+                                                            <Boxes className="w-4 h-4" /> Visual Direction
                                                         </div>
-                                                        <div className="space-y-6">
-                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-[13px] text-white/40 leading-relaxed italic font-bold uppercase tracking-tight">{s.visual}</p>)}
+                                                        <div className="space-y-8">
+                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-sm text-white/40 leading-relaxed italic font-medium">{s.visual}</p>)}
                                                         </div>
                                                     </div>
-                                                    <div className="p-10 space-y-8 bg-white/[0.01] border-l border-white/[0.05]">
-                                                        <div className="flex items-center gap-4 text-[10px] font-black text-white uppercase tracking-[0.5em] italic border-b border-white/10 pb-5">
+                                                    <div className="p-12 space-y-10 bg-white/[0.01] border-l border-white/[0.05]">
+                                                        <div className="flex items-center gap-4 text-[10px] font-black text-white uppercase tracking-[0.5em] italic border-b border-white/10 pb-6">
                                                             <Zap className="w-4 h-4" /> Narrative Synthesis
                                                         </div>
-                                                        <div className="space-y-6">
-                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-[13px] text-white font-black leading-relaxed italic uppercase tracking-tighter">{s.audio}</p>)}
+                                                        <div className="space-y-8">
+                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-sm text-white font-semibold leading-relaxed italic">{s.audio}</p>)}
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <div className="p-10 border-t border-white/[0.05] flex justify-end">
-                                                <button onClick={() => router.push(`/editor?id=${selectedCalendarId}`)} className="bg-white text-coffee h-14 px-12 rounded-full font-black text-[10px] uppercase tracking-[0.4em] hover:bg-mint hover:scale-105 transition-all shadow-2xl shadow-mint/10 italic">Launch Workspace</button>
+                                            <div className="p-10 border-t border-white/[0.05] flex justify-end gap-6 bg-white/[0.02]">
+                                                <button onClick={() => router.push(`/editor?id=${selectedCalendarId}`)} className="bg-white text-coffee h-14 px-12 rounded-full font-black text-[10px] uppercase tracking-[0.4em] hover:bg-mint hover:scale-105 transition-all shadow-2xl shadow-mint/10 italic">Launch Foundry</button>
                                             </div>
                                         </motion.div>
                                     </motion.div>
@@ -263,11 +281,11 @@ export default function CalendarPage() {
                         <div className="h-[70vh] flex flex-col items-center justify-center text-center space-y-10">
                             <div className="w-32 h-32 rounded-[40px] bg-white/[0.02] border border-white/[0.05] flex items-center justify-center relative group">
                                 <div className="absolute inset-0 bg-mint/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <CalendarIcon className="w-12 h-12 text-mint opacity-10 group-hover:opacity-100 transition-all group-hover:scale-125" />
+                                <CalendarIcon className="w-12 h-12 text-mint opacity-10 group-hover:opacity-100 transition-all group-hover:scale-125 shadow-2xl" />
                             </div>
                             <div className="space-y-4">
-                                <h3 className="text-3xl font-black italic text-white uppercase tracking-tighter">Strategizing the Epoch.</h3>
-                                <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.6em] italic">Architect your timeline by selecting a blueprint on the left.</p>
+                                <h3 className="text-3xl font-black italic text-white uppercase tracking-tighter">Epoch Awaiting.</h3>
+                                <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.6em] italic">Select a strategy from the tactical archives to map your reign.</p>
                             </div>
                         </div>
                     )}
