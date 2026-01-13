@@ -158,7 +158,7 @@ export default function LandingPage() {
           </motion.div>
 
           <h1 className="text-7xl lg:text-[140px] font-black italic tracking-tighter text-white uppercase leading-[0.8] mb-12 relative">
-            <div className="flex flex-wrap justify-center gap-x-16 gap-y-4">
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
               <div className="flex">
                 {"Master".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
               </div>
@@ -166,7 +166,7 @@ export default function LandingPage() {
                 {"the".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
               </div>
             </div>
-            <div className="flex flex-wrap justify-center gap-x-16 gap-y-4">
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
               <div className="flex">
                 {"Logic".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
               </div>
