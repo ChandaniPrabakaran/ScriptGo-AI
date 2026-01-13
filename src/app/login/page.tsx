@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { Layout, Mail, Lock, Loader2, Sparkles, ArrowRight, ShieldCheck, KeyRound, SparkleIcon, Quote, Play, Film, PencilLine } from "lucide-react";
+import {
+    Layout, Mail, Lock, Loader2, Sparkles, ArrowRight, ShieldCheck,
+    KeyRound, Quote, Play, PencilLine, Terminal, Activity, Cpu
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
 const quotes = [
     { text: "The first draft is just you telling yourself the story.", author: "Terry Pratchett" },
     { text: "Writing is visual, even if there are no images yet.", author: "Production Code" },
-    { text: "Retention is the only metric that matters.", author: "Neural Engine" }
+    { text: "Retention is the only metric that matters in the attention economy.", author: "Neural Engine" },
+    { text: "The camera is an instrument that teaches people how to see without a camera.", author: "Dorothea Lange" },
+    { text: "Content is king, but engagement is the queen, and she rules the house.", author: "Mari Smith" },
+    { text: "Every script is a blueprint for a miracle.", author: "Foundry Architect" }
 ];
 
 export default function LoginPage() {
@@ -19,8 +25,16 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
     const [isSignUp, setIsSignUp] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [quoteIndex, setQuoteIndex] = useState(0);
     const router = useRouter();
     const supabase = createClient();
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setQuoteIndex((prev) => (prev + 1) % quotes.length);
+        }, 5000);
+        return () => clearInterval(timer);
+    }, []);
 
     const handleAuth = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -52,152 +66,141 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-coffee text-honeydew flex font-sans overflow-hidden">
-            {/* Left Side: Cinematic Narrative (Split Screen) */}
-            <div className="hidden lg:flex w-1/2 relative overflow-hidden bg-midnight">
-                {/* Background Simulation of "Video" */}
-                <motion.div
-                    initial={{ scale: 1.1, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 0.4 }}
-                    transition={{ duration: 2, ease: "easeOut" }}
-                    className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1492044715545-15ddca607d72?auto=format&fit=crop&q=80')] bg-cover bg-center grayscale brightness-50"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-coffee z-10" />
-
-                <div className="relative z-20 p-20 flex flex-col justify-between w-full">
-                    <Link href="/" className="flex items-center gap-4 group">
-                        <div className="w-12 h-12 bg-grape rounded-[20px] flex items-center justify-center shadow-2xl shadow-grape/40 transition-transform group-hover:rotate-12">
-                            <PencilLine className="w-6 h-6 text-honeydew" />
-                        </div>
-                        <span className="text-3xl font-black tracking-tighter uppercase italic">Script<span className="text-grape">Go</span></span>
-                    </Link>
-
+        <div className="min-h-screen bg-coffee flex flex-col md:flex-row font-sans selection:bg-cyan/30">
+            {/* Cinematic Left Panel */}
+            <div className="hidden md:flex md:w-1/2 relative overflow-hidden bg-[#0a0607] items-center justify-center p-20 border-r border-honeydew/5">
+                {/* Background Simulation */}
+                <div className="absolute inset-0 z-0">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-midnight)_0%,_transparent_100%)] opacity-30" />
                     <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.5, duration: 1 }}
-                        className="space-y-12 max-w-lg"
-                    >
-                        <Quote className="w-16 h-16 text-grape opacity-40" />
-                        <div className="space-y-6">
-                            <p className="text-5xl font-black leading-[1.1] tracking-tighter italic text-white">
-                                &ldquo;{quotes[0].text}&rdquo;
-                            </p>
-                            <div className="flex items-center gap-4">
-                                <div className="h-0.5 w-12 bg-grape rounded-full" />
-                                <span className="text-xs font-black uppercase tracking-[0.4em] text-honeydew/40">{quotes[0].author}</span>
-                            </div>
-                        </div>
-                    </motion.div>
+                        animate={{ opacity: [0.1, 0.2, 0.1] }}
+                        transition={{ duration: 4, repeat: Infinity }}
+                        className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80')] bg-cover bg-center grayscale contrast-150 mix-blend-overlay"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-coffee via-transparent to-coffee opacity-90" />
+                </div>
 
+                <div className="relative z-10 w-full max-w-xl space-y-16">
                     <div className="flex items-center gap-6">
-                        <div className="w-10 h-10 rounded-full border border-honeydew/10 flex items-center justify-center animate-pulse">
-                            <Film className="w-4 h-4 text-grape" />
+                        <div className="w-16 h-1 bg-cyan rounded-full" />
+                        <span className="text-[10px] font-black uppercase tracking-[1em] text-cyan/60 italic">Production Vault</span>
+                    </div>
+
+                    <div className="h-[200px] flex items-center">
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={quoteIndex}
+                                initial={{ x: -20, opacity: 0, filter: "blur(10px)" }}
+                                animate={{ x: 0, opacity: 1, filter: "blur(0px)" }}
+                                exit={{ x: 20, opacity: 0, filter: "blur(10px)" }}
+                                transition={{ duration: 0.8, ease: "circOut" }}
+                                className="space-y-8"
+                            >
+                                <Quote className="w-12 h-12 text-cyan opacity-20" />
+                                <h2 className="text-4xl lg:text-5xl font-black italic tracking-tighter leading-tight text-white uppercase">
+                                    &ldquo;{quotes[quoteIndex].text}&rdquo;
+                                </h2>
+                                <p className="text-honeydew/30 text-[10px] uppercase tracking-[0.6em] font-black italic">— {quotes[quoteIndex].author}</p>
+                            </motion.div>
+                        </AnimatePresence>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-10 opacity-20 hover:opacity-100 transition-opacity duration-700">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-cyan">
+                                <Terminal className="w-3 h-3" /> System_Access
+                            </div>
+                            <div className="h-px bg-cyan/20 w-full" />
+                            <p className="text-[9px] font-bold text-honeydew/40 uppercase tracking-[0.2em]">Layer: encrypted // secure</p>
                         </div>
-                        <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-honeydew/20">Scene 17 // Narrative Production Sequence</span>
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-white">
+                                <Activity className="w-3 h-3" /> Live_Telemetry
+                            </div>
+                            <div className="h-px bg-white/10 w-full" />
+                            <p className="text-[9px] font-bold text-honeydew/40 uppercase tracking-[0.2em]">Foundry: active // online</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            {/* Right Side: Authentication Vault */}
-            <div className="w-full lg:w-1/2 flex items-center justify-center p-8 relative">
-                <div className="absolute top-0 right-0 w-full h-full pointer-events-none -z-10 opacity-20">
-                    <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-grape/20 blur-[150px] rounded-full" />
-                </div>
+            {/* Auth Right Panel */}
+            <div className="flex-1 flex items-center justify-center p-8 relative">
+                <div className="absolute top-0 right-0 w-full h-[500px] bg-[radial-gradient(circle_at_top_right,_var(--color-grape)_0%,_transparent_60%)] opacity-10 pointer-events-none" />
 
-                <div className="w-full max-w-[480px] space-y-10">
-                    <div className="lg:hidden flex flex-col items-center gap-6 mb-12">
-                        <div className="w-14 h-14 bg-grape rounded-2xl flex items-center justify-center shadow-xl shadow-grape/20">
-                            <PencilLine className="w-8 h-8 text-honeydew" />
-                        </div>
-                        <h1 className="text-3xl font-black tracking-tighter uppercase">Script<span className="text-grape italic">Go</span></h1>
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="w-full max-w-[540px] space-y-12"
+                >
+                    <div className="flex flex-col items-center gap-8">
+                        <Link href="/" className="flex flex-col items-center gap-4 group">
+                            <div className="w-20 h-20 bg-midnight/40 rounded-[32px] border border-honeydew/5 p-4 flex items-center justify-center transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-2xl">
+                                <PencilLine className="w-10 h-10 text-cyan" />
+                            </div>
+                            <div className="text-center">
+                                <h1 className="text-3xl font-black tracking-tighter uppercase italic text-white leading-none">Access <span className="text-cyan">Foundry</span></h1>
+                                <p className="text-[9px] font-black text-honeydew/30 uppercase tracking-[0.5em] mt-2 italic">Credentials Required</p>
+                            </div>
+                        </Link>
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="bento-card border-honeydew/10 bg-midnight/20 p-12 backdrop-blur-3xl shadow-[0_50px_100px_rgba(0,0,0,0.8)] rounded-[48px]"
-                    >
-                        <div className="mb-12">
-                            <h2 className="text-3xl font-black tracking-tight mb-3 uppercase italic">
-                                {isSignUp ? "INITIALIZE ENGINE" : "SECURE ENTRY"}
-                            </h2>
-                            <p className="text-honeydew/60 text-sm font-medium leading-relaxed">
-                                {isSignUp ? "Create your workspace to start architecting high-retention content." : "Authenticate to access your creative reservoir."}
-                            </p>
+                    <form onSubmit={handleAuth} className="space-y-8 bg-midnight/10 border border-honeydew/5 rounded-[48px] p-12 backdrop-blur-3xl shadow-3xl">
+                        <div className="space-y-4">
+                            <div className="relative group">
+                                <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-honeydew/20 group-focus-within:text-cyan transition-colors" />
+                                <input
+                                    type="email"
+                                    placeholder="SYNTAX@INPUT.COM"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="w-full bg-coffee/50 border border-honeydew/5 rounded-[24px] px-16 py-5 text-xs font-black tracking-widest uppercase focus:border-cyan/50 focus:ring-1 focus:ring-cyan/20 outline-none transition-all placeholder:text-honeydew/10 text-white italic"
+                                    required
+                                />
+                            </div>
+                            <div className="relative group">
+                                <Lock className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-honeydew/20 group-focus-within:text-cyan transition-colors" />
+                                <input
+                                    type="password"
+                                    placeholder="SECURE_CIPHER"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="w-full bg-coffee/50 border border-honeydew/5 rounded-[24px] px-16 py-5 text-xs font-black tracking-widest uppercase focus:border-cyan/50 focus:ring-1 focus:ring-cyan/20 outline-none transition-all placeholder:text-honeydew/10 text-white italic"
+                                    required
+                                />
+                            </div>
                         </div>
 
-                        <form onSubmit={handleAuth} className="space-y-8">
-                            <div className="space-y-3">
-                                <label className="text-[10px] font-black text-honeydew/40 uppercase tracking-[0.3em] ml-1">Account Entity</label>
-                                <div className="relative group">
-                                    <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-honeydew/20 group-focus-within:text-grape transition-colors" />
-                                    <input
-                                        type="email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        placeholder="architect@foundry.io"
-                                        className="w-full bg-coffee/50 border border-honeydew/10 rounded-[24px] pl-14 pr-6 py-5 text-sm font-bold focus:ring-1 focus:ring-grape/50 outline-none transition-all placeholder:text-honeydew/10"
-                                        required
-                                    />
-                                </div>
-                            </div>
+                        {error && (
+                            <motion.div
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="p-5 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-[10px] font-black text-center uppercase tracking-widest italic"
+                            >
+                                {error}
+                            </motion.div>
+                        )}
 
-                            <div className="space-y-3">
-                                <label className="text-[10px] font-black text-honeydew/40 uppercase tracking-[0.3em] ml-1">Shield Code</label>
-                                <div className="relative group">
-                                    <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-honeydew/20 group-focus-within:text-grape transition-colors" />
-                                    <input
-                                        type="password"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        placeholder="••••••••••••"
-                                        className="w-full bg-coffee/50 border border-honeydew/10 rounded-[24px] pl-14 pr-6 py-5 text-sm font-bold focus:ring-1 focus:ring-grape/50 outline-none transition-all placeholder:text-honeydew/10"
-                                        required
-                                    />
-                                </div>
-                            </div>
-
-                            <AnimatePresence>
-                                {error && (
-                                    <motion.div
-                                        initial={{ opacity: 0, scale: 0.9 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={{ opacity: 0, scale: 0.9 }}
-                                        className="p-5 bg-grape/10 border border-grape/20 rounded-[24px] text-grape text-[11px] font-black uppercase tracking-widest flex items-center gap-4"
-                                    >
-                                        <ShieldCheck className="w-5 h-5 shrink-0" />
-                                        {error}
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-
+                        <div className="space-y-6">
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="primary-button w-full flex items-center justify-center gap-3 !py-5 shadow-2xl shadow-grape/20 disabled:opacity-50 !rounded-[24px]"
+                                className="w-full bg-honeydew text-coffee py-6 rounded-[24px] font-black text-xs uppercase tracking-widest shadow-2xl hover:bg-cyan transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-50 italic"
                             >
-                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
-                                    <>{isSignUp ? "INITIALIZE" : "ACCESS PLATFORM"} <ArrowRight className="w-5 h-5" /></>
-                                )}
+                                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : isSignUp ? "Initialize Protocol" : "Authorize Access"}
+                                {!loading && <ArrowRight className="w-4 h-4" />}
                             </button>
-                        </form>
 
-                        <div className="mt-12 pt-10 border-t border-honeydew/5 text-center">
                             <button
+                                type="button"
                                 onClick={() => setIsSignUp(!isSignUp)}
-                                className="text-xs font-black text-honeydew/40 hover:text-white transition-colors tracking-[0.2em] uppercase"
+                                className="w-full text-center text-honeydew/30 hover:text-cyan transition-colors text-[9px] font-black uppercase tracking-[0.4em] italic"
                             >
-                                {isSignUp ? "Returning Architect? " : "New to the foundry? "}
-                                <span className="text-grape italic">{isSignUp ? "SIGN IN" : "CREATE WORKSPACE"}</span>
+                                {isSignUp ? "Existing User? Enter Vault" : "New Architect? Register Protocol"}
                             </button>
                         </div>
-                    </motion.div>
-
-                    <p className="text-center text-[9px] font-bold text-honeydew/20 uppercase tracking-[0.6em] italic">
-                        ScriptGo v4.2 // Deep Layer Operations
-                    </p>
-                </div>
+                    </form>
+                </motion.div>
             </div>
         </div>
     );
