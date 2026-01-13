@@ -5,7 +5,8 @@ import { generateCalendar } from "@/app/actions/generateScript";
 import {
     Loader2, Plus, Calendar as CalendarIcon, ArrowLeft, Send, Sparkles,
     Globe, Layout, ChevronRight, ChevronLeft, Command, Clock, Search, X, Layers,
-    Target, Zap, PencilLine, Terminal, BookOpen, Activity
+    Target, Zap, PencilLine, Terminal, BookOpen, Activity, Rocket, Cpu, Map,
+    Boxes, Shield
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,18 +18,6 @@ interface CalendarDay {
     title: string;
     script: { visual: string; audio: string }[];
 }
-
-const LanguagesIcon = ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-        <path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
-    </svg>
-);
-
-const FilmStripIcon = ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-        <rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M17 3v18" /><path d="M3 7h4" /><path d="M3 12h4" /><path d="M3 17h4" /><path d="M17 7h4" /><path d="M17 12h4" /><path d="M17 17h4" />
-    </svg>
-);
 
 export default function CalendarPage() {
     const [topic, setTopic] = useState("");
@@ -69,7 +58,7 @@ export default function CalendarPage() {
             setSelectedCalendarId(result.id);
             fetchCalendars();
         } catch (error) {
-            alert("Error.");
+            console.error(error);
         } finally {
             setLoading(false);
         }
@@ -77,56 +66,58 @@ export default function CalendarPage() {
 
     return (
         <div className="min-h-screen bg-coffee text-honeydew flex overflow-hidden font-sans selection:bg-mint/30">
-            {/* Sidebar (Slimmed) */}
-            <aside className="w-[340px] border-r border-white/5 bg-[#0a0607] flex flex-col shrink-0 overflow-y-auto custom-scrollbar">
-                <div className="p-6 border-b border-white/5 flex items-center justify-between">
-                    <Link href="/dashboard" className="flex items-center gap-3 group">
-                        <div className="w-7 h-7 bg-grape/10 border border-grape/20 rounded-lg flex items-center justify-center group-hover:bg-mint transition-colors">
-                            <ChevronLeft className="w-4 h-4 text-grape group-hover:text-coffee" />
+            {/* Sidebar: Epoch Planner */}
+            <aside className="w-[360px] border-r border-white/[0.03] bg-[#0a0607] flex flex-col shrink-0 overflow-y-auto custom-scrollbar">
+                <div className="p-8 border-b border-white/[0.03] flex items-center justify-between">
+                    <Link href="/dashboard" className="flex items-center gap-4 group">
+                        <div className="w-9 h-9 bg-white/[0.03] border border-white/[0.08] rounded-xl flex items-center justify-center group-hover:bg-mint transition-all shadow-xl">
+                            <ChevronLeft className="w-5 h-5 text-mint group-hover:text-coffee" />
                         </div>
-                        <span className="text-base font-bold tracking-tight uppercase italic text-white leading-none">Timeline<span className="text-mint ml-1">Go</span></span>
+                        <span className="text-xl font-black tracking-tighter uppercase italic text-white leading-none">Epoch<span className="text-mint ml-1">Go</span></span>
                     </Link>
                 </div>
 
-                <div className="p-6 space-y-8 flex-1">
-                    <section className="space-y-4">
-                        <div className="flex items-center gap-2 text-mint">
-                            <Terminal className="w-4 h-4" />
-                            <span className="text-[10px] font-bold uppercase tracking-widest">Strategy</span>
+                <div className="p-10 space-y-12 flex-1">
+                    <section className="space-y-6">
+                        <div className="flex items-center gap-4 text-mint">
+                            <div className="w-8 h-8 rounded-lg bg-mint/10 flex items-center justify-center">
+                                <Map className="w-4 h-4" />
+                            </div>
+                            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Strategy Core</span>
                         </div>
-                        <form onSubmit={handleGenerate} className="space-y-6">
-                            <div className="space-y-2">
-                                <label className="text-[9px] font-bold text-white/20 uppercase tracking-widest ml-1">Theme</label>
+                        <form onSubmit={handleGenerate} className="space-y-8">
+                            <div className="space-y-3">
+                                <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Campaign Theme</label>
                                 <textarea
                                     value={topic}
                                     onChange={(e) => setTopic(e.target.value)}
-                                    placeholder="Enter campaign..."
-                                    className="w-full bg-[#1c1214] border border-white/5 rounded-xl p-5 text-sm font-medium focus:ring-1 focus:ring-mint/30 outline-none min-h-[100px] resize-none transition-all placeholder:text-white/5 italic"
+                                    placeholder="ARCHITECT YOUR REIGN..."
+                                    className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-bold focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 italic text-white"
                                     required
                                 />
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                    <label className="text-[9px] font-bold text-white/20 uppercase tracking-widest ml-1">Days</label>
+                            <div className="grid grid-cols-2 gap-6">
+                                <div className="space-y-3">
+                                    <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Duration</label>
                                     <select
                                         value={days}
                                         onChange={(e) => setDays(Number(e.target.value))}
-                                        className="w-full bg-[#1c1214] border border-white/5 rounded-xl px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest italic outline-none appearance-none cursor-pointer"
+                                        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-6 py-4 text-[10px] font-black uppercase tracking-[0.3em] italic outline-none appearance-none cursor-pointer text-white"
                                     >
-                                        <option value={7}>07</option>
-                                        <option value={14}>14</option>
-                                        <option value={30}>30</option>
+                                        <option value={7}>07 DAYS</option>
+                                        <option value={14}>14 DAYS</option>
+                                        <option value={30}>30 DAYS</option>
                                     </select>
                                 </div>
-                                <div className="space-y-2">
-                                    <label className="text-[9px] font-bold text-white/20 uppercase tracking-widest ml-1">Vibe</label>
+                                <div className="space-y-3">
+                                    <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Vibe</label>
                                     <select
                                         value={tone}
                                         onChange={(e) => setTone(e.target.value)}
-                                        className="w-full bg-[#1c1214] border border-white/5 rounded-xl px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest italic outline-none appearance-none cursor-pointer"
+                                        className="w-full bg-white/[0.02] border border-white/[0.08] rounded-xl px-6 py-4 text-[10px] font-black uppercase tracking-[0.3em] italic outline-none appearance-none cursor-pointer text-white"
                                     >
-                                        {["Professional", "Epic", "Funny"].map(t => <option key={t} className="bg-coffee text-white">{t}</option>)}
+                                        {["Professional", "Epic", "Funny"].map(t => <option key={t} className="bg-coffee text-white">{t.toUpperCase()}</option>)}
                                     </select>
                                 </div>
                             </div>
@@ -134,27 +125,30 @@ export default function CalendarPage() {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-grape text-white flex items-center justify-center gap-3 py-3.5 rounded-xl hover:bg-mint hover:text-coffee transition-all font-bold text-[10px] uppercase tracking-widest italic"
+                                className="w-full bg-mint text-coffee h-16 rounded-[24px] shadow-2xl shadow-mint/10 hover:shadow-mint/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-4 font-black text-[11px] uppercase tracking-[0.3em] italic"
                             >
-                                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Sparkles className="w-4 h-4" /> Start</>}
+                                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Sparkles className="w-5 h-5" /> Initialize Epoch</>}
                             </button>
                         </form>
                     </section>
 
-                    <section className="space-y-4 pt-6 border-t border-white/5">
-                        <div className="flex items-center gap-2 text-white/40">
+                    <section className="space-y-8 pt-10 border-t border-white/[0.03]">
+                        <div className="flex items-center gap-4 text-white/20">
                             <Layers className="w-4 h-4" />
-                            <label className="text-[10px] font-bold uppercase tracking-widest">Archives</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.4em]">Tactical Archives</label>
                         </div>
-                        <div className="space-y-2">
+                        <div className="space-y-4">
                             {calendars.slice(0, 5).map((cal) => (
                                 <button
                                     key={cal.id}
                                     onClick={() => { setSelectedCalendar(cal.content); setSelectedCalendarId(cal.id); setSelectedDay(null); }}
-                                    className={`w-full text-left p-4 rounded-xl border transition-all ${selectedCalendarId === cal.id ? 'bg-mint/5 border-mint/20' : 'bg-white/[0.02] border-white/5 hover:border-white/10'}`}
+                                    className={`w-full text-left p-6 rounded-2xl border transition-all ${selectedCalendarId === cal.id ? 'bg-mint/5 border-mint/20' : 'bg-white/[0.02] border-white/5 hover:border-white/20'}`}
                                 >
-                                    <p className="font-bold text-[11px] truncate text-white uppercase italic tracking-tight">{cal.title.split(':')[1] || cal.title}</p>
-                                    <p className="text-[8px] font-bold uppercase tracking-widest text-white/20 mt-2">{new Date(cal.created_at).toLocaleDateString()}</p>
+                                    <p className="font-black text-[11px] truncate text-white uppercase italic tracking-tighter">{cal.title.split(':')[1] || cal.title}</p>
+                                    <div className="flex items-center justify-between mt-4">
+                                        <span className="text-[8px] font-black uppercase tracking-[0.5em] text-white/10 italic">{new Date(cal.created_at).toLocaleDateString()}</span>
+                                        <div className="w-1 h-1 rounded-full bg-mint/40" />
+                                    </div>
                                 </button>
                             ))}
                         </div>
@@ -164,41 +158,47 @@ export default function CalendarPage() {
 
             {/* Strategy Surface */}
             <main className="flex-1 flex flex-col bg-coffee overflow-hidden relative">
-                <div className="absolute inset-x-0 top-0 h-[200px] bg-gradient-to-b from-midnight/20 to-transparent -z-10" />
-
-                <header className="h-16 sticky top-0 z-40 flex items-center justify-between px-10 bg-coffee/80 backdrop-blur-3xl border-b border-white/5">
+                <header className="h-20 sticky top-0 z-40 flex items-center justify-between px-10 bg-coffee/80 backdrop-blur-3xl border-b border-white/[0.03]">
                     <div className="flex items-center gap-4">
-                        <div className="w-2 h-2 rounded-full bg-mint shadow-[0_0_10px_rgba(180,219,192,0.4)]" />
-                        <h2 className="text-[9px] font-bold uppercase tracking-widest text-mint italic text-nowrap">Tactical Roadmap _ V1.0</h2>
+                        <div className="w-2 h-2 rounded-full bg-mint shadow-[0_0_15px_rgba(180,219,192,0.6)]" />
+                        <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-mint italic">Roadmap_Nexus // Strategy_Online</h2>
                     </div>
                 </header>
 
-                <div className="flex-1 overflow-y-auto p-10 custom-scrollbar">
+                <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
                     {selectedCalendar ? (
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="max-w-6xl mx-auto space-y-10 pb-40"
+                            className="max-w-7xl mx-auto space-y-16 pb-40"
                         >
-                            <div className="bg-white/5 border border-white/5 p-8 rounded-[32px] flex justify-between items-center">
-                                <div className="space-y-1">
-                                    <h3 className="text-2xl font-bold tracking-tight text-white uppercase italic">{selectedCalendar.length} NODE SEQUENCE</h3>
-                                    <p className="text-white/20 text-[10px] font-bold italic uppercase tracking-widest">Campaign initialized</p>
+                            <div className="glass-card bg-[#0f090a]/40 p-12 flex justify-between items-center group overflow-hidden relative">
+                                <div className="absolute top-0 right-0 w-96 h-96 bg-mint/5 blur-[100px] -z-10 group-hover:bg-mint/10 transition-all" />
+                                <div className="space-y-3">
+                                    <h3 className="text-4xl font-black tracking-tighter text-white uppercase italic leading-none">{selectedCalendar.length} NODE SEQUENCE</h3>
+                                    <p className="text-white/20 text-[10px] font-black italic uppercase tracking-[0.6em] border-l-2 border-mint/20 pl-4 ml-1">Sovereign campaign protocol active</p>
+                                </div>
+                                <div className="flex items-center gap-6">
+                                    <div className="w-16 h-16 rounded-[20px] bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-mint">
+                                        <Cpu className="w-8 h-8 animate-pulse" />
+                                    </div>
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                                 {selectedCalendar.map((day, idx) => (
-                                    <button
+                                    <motion.button
                                         key={idx}
+                                        whileHover={{ y: -5, scale: 1.02 }}
                                         onClick={() => setSelectedDay(day)}
-                                        className={`p-5 aspect-[3/4] rounded-2xl border transition-all flex flex-col items-center justify-center text-center gap-4 ${selectedDay?.day === day.day ? 'bg-white border-white' : 'bg-white/5 border-white/5 hover:border-mint/40 hover:bg-white/[0.08]'}`}
+                                        className={`p-6 aspect-[3/4.5] rounded-[32px] border transition-all flex flex-col items-center justify-center text-center gap-6 ${selectedDay?.day === day.day ? 'bg-mint border-mint shadow-2xl shadow-mint/20' : 'bg-white/[0.03] border-white/[0.08] hover:border-mint/40 group'}`}
                                     >
-                                        <div className={`text-[8px] font-bold uppercase tracking-widest ${selectedDay?.day === day.day ? 'text-coffee' : 'text-white/20'}`}>Node {String(day.day).padStart(2, '0')}</div>
-                                        <div className={`font-bold italic text-[9px] leading-snug line-clamp-3 uppercase tracking-tight ${selectedDay?.day === day.day ? 'text-coffee' : 'text-white'}`}>
+                                        <div className={`text-[9px] font-black uppercase tracking-[0.4em] ${selectedDay?.day === day.day ? 'text-coffee opacity-40' : 'text-white/10 group-hover:text-mint'}`}>NODE_0{day.day}</div>
+                                        <div className={`font-black italic text-[11px] leading-snug line-clamp-4 uppercase tracking-tighter ${selectedDay?.day === day.day ? 'text-coffee' : 'text-white'}`}>
                                             {day.title}
                                         </div>
-                                    </button>
+                                        <div className={`w-1 h-1 rounded-full ${selectedDay?.day === day.day ? 'bg-coffee opacity-20' : 'bg-white/5 group-hover:bg-mint'}`} />
+                                    </motion.button>
                                 ))}
                             </div>
 
@@ -208,50 +208,51 @@ export default function CalendarPage() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="fixed inset-0 z-[100] flex items-center justify-center p-8 bg-coffee/90 backdrop-blur-md"
+                                        className="fixed inset-0 z-[100] flex items-center justify-center p-8 bg-coffee/80 backdrop-blur-xl"
                                     >
                                         <motion.div
-                                            initial={{ scale: 0.98, y: 10 }}
-                                            animate={{ scale: 1, y: 0 }}
-                                            className="border border-white/10 w-full max-w-4xl h-[70vh] overflow-hidden rounded-[32px] shadow-2xl flex flex-col bg-[#0a0607]"
+                                            initial={{ scale: 0.95, opacity: 0 }}
+                                            animate={{ scale: 1, opacity: 1 }}
+                                            className="glass-card w-full max-w-5xl h-[75vh] overflow-hidden flex flex-col bg-[#0a0607]"
                                         >
-                                            <div className="p-8 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
-                                                <div className="flex items-center gap-6">
-                                                    <div className="w-12 h-12 bg-grape rounded-xl flex items-center justify-center text-white font-bold italic text-xl">
+                                            <div className="p-10 border-b border-white/[0.05] flex items-center justify-between bg-white/[0.01]">
+                                                <div className="flex items-center gap-8">
+                                                    <div className="w-16 h-16 bg-mint rounded-[24px] shadow-2xl shadow-mint/20 flex items-center justify-center text-coffee font-black italic text-2xl">
                                                         {selectedDay.day}
                                                     </div>
-                                                    <div className="space-y-1">
-                                                        <h4 className="text-xl font-bold italic uppercase text-white leading-none">{selectedDay.title}</h4>
+                                                    <div className="space-y-2">
+                                                        <h4 className="text-3xl font-black italic uppercase text-white tracking-tighter leading-none">{selectedDay.title}</h4>
+                                                        <p className="text-[10px] font-black uppercase tracking-[0.6em] text-white/20 italic">Nexus Directive Active</p>
                                                     </div>
                                                 </div>
-                                                <button onClick={() => setSelectedDay(null)} className="w-10 h-10 bg-white/5 hover:bg-mint rounded-full transition-all flex items-center justify-center group">
-                                                    <X className="w-4 h-4 text-white group-hover:text-coffee transition-transform group-hover:rotate-90" />
+                                                <button onClick={() => setSelectedDay(null)} className="w-12 h-12 bg-white/5 hover:bg-mint rounded-full transition-all flex items-center justify-center group shadow-xl">
+                                                    <X className="w-5 h-5 text-white group-hover:text-coffee transition-all group-hover:rotate-90" />
                                                 </button>
                                             </div>
 
-                                            <div className="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar">
-                                                <div className="grid grid-cols-2 gap-4 border border-white/5 rounded-2xl overflow-hidden bg-coffee/40">
-                                                    <div className="p-8 space-y-4">
-                                                        <div className="flex items-center gap-2 text-[9px] font-bold text-mint uppercase tracking-widest italic border-b border-mint/10 pb-3">
-                                                            Visual Directives
+                                            <div className="flex-1 overflow-y-auto p-10 space-y-10 custom-scrollbar">
+                                                <div className="grid grid-cols-2 gap-8 border border-white/[0.05] rounded-[40px] overflow-hidden bg-white/[0.01]">
+                                                    <div className="p-10 space-y-8">
+                                                        <div className="flex items-center gap-4 text-[10px] font-black text-mint uppercase tracking-[0.5em] italic border-b border-mint/10 pb-5">
+                                                            <Boxes className="w-4 h-4" /> Visual Directive
                                                         </div>
-                                                        <div className="space-y-4">
-                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-[11px] text-white/40 leading-relaxed italic font-medium">{s.visual}</p>)}
+                                                        <div className="space-y-6">
+                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-[13px] text-white/40 leading-relaxed italic font-bold uppercase tracking-tight">{s.visual}</p>)}
                                                         </div>
                                                     </div>
-                                                    <div className="p-8 space-y-4 bg-white/[0.01] border-l border-white/5">
-                                                        <div className="flex items-center gap-2 text-[9px] font-bold text-white uppercase tracking-widest italic border-b border-white/10 pb-3">
-                                                            Narrative
+                                                    <div className="p-10 space-y-8 bg-white/[0.01] border-l border-white/[0.05]">
+                                                        <div className="flex items-center gap-4 text-[10px] font-black text-white uppercase tracking-[0.5em] italic border-b border-white/10 pb-5">
+                                                            <Zap className="w-4 h-4" /> Narrative Synthesis
                                                         </div>
-                                                        <div className="space-y-4">
-                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-[11px] text-white font-bold leading-relaxed italic">{s.audio}</p>)}
+                                                        <div className="space-y-6">
+                                                            {selectedDay.script.map((s, i) => <p key={i} className="text-[13px] text-white font-black leading-relaxed italic uppercase tracking-tighter">{s.audio}</p>)}
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <div className="p-8 border-t border-white/5 flex justify-end gap-4">
-                                                <button onClick={() => router.push(`/editor?id=${selectedCalendarId}`)} className="bg-white text-coffee px-8 py-3 rounded-full font-bold text-[10px] uppercase tracking-widest hover:bg-mint transition-all">Workspace</button>
+                                            <div className="p-10 border-t border-white/[0.05] flex justify-end">
+                                                <button onClick={() => router.push(`/editor?id=${selectedCalendarId}`)} className="bg-white text-coffee h-14 px-12 rounded-full font-black text-[10px] uppercase tracking-[0.4em] hover:bg-mint hover:scale-105 transition-all shadow-2xl shadow-mint/10 italic">Launch Workspace</button>
                                             </div>
                                         </motion.div>
                                     </motion.div>
@@ -259,13 +260,14 @@ export default function CalendarPage() {
                             </AnimatePresence>
                         </motion.div>
                     ) : (
-                        <div className="h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
-                            <div className="w-24 h-24 rounded-3xl bg-white/[0.02] border border-white/5 flex items-center justify-center">
-                                <CalendarIcon className="w-12 h-12 text-mint opacity-10" />
+                        <div className="h-[70vh] flex flex-col items-center justify-center text-center space-y-10">
+                            <div className="w-32 h-32 rounded-[40px] bg-white/[0.02] border border-white/[0.05] flex items-center justify-center relative group">
+                                <div className="absolute inset-0 bg-mint/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <CalendarIcon className="w-12 h-12 text-mint opacity-10 group-hover:opacity-100 transition-all group-hover:scale-125" />
                             </div>
-                            <div className="space-y-2">
-                                <h3 className="text-xl font-bold italic text-white uppercase tracking-widest">No Selection</h3>
-                                <p className="text-white/20 text-[10px] font-bold uppercase tracking-widest italic">Choose a project on the left.</p>
+                            <div className="space-y-4">
+                                <h3 className="text-3xl font-black italic text-white uppercase tracking-tighter">Strategizing the Epoch.</h3>
+                                <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.6em] italic">Architect your timeline by selecting a blueprint on the left.</p>
                             </div>
                         </div>
                     )}
