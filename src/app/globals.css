@@ -5,15 +5,15 @@
 @theme {
   --color-honeydew: #E2FCEF;
   --color-grape: #9B287B;
-  --color-cyan: #00F5FF;
+  --color-mint: #B4DBC0;
   --color-deep-purple: #5C164E;
   --color-midnight: #402039;
   --color-coffee: #170F11;
 
-  --color-primary: #9B287B;
+  --color-primary: var(--color-grape);
   --color-secondary: #E2FCEF;
   --color-background: #170F11;
-  --color-surface: #402039;
+  --color-surface: #1a1415;
   --color-muted: #94A3B8;
 
   --radius-xl: 24px;
