@@ -37,20 +37,21 @@ body {
   @apply bg-surface border border-white/5 rounded-2xl p-8 transition-all duration-300 hover:border-primary/30 hover:bg-white/[0.02];
 }
 
-.pill-button {
+/* Base Pill Button styles without nested apply to fix build error */
+.pill-button-base {
   @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95;
 }
 
 .primary-button {
-  @apply pill-button bg-primary text-white hover:bg-[#3B82F6] shadow-[0_0_20px_rgba(46, 114, 231, 0.2)];
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-primary text-white hover:bg-[#3B82F6] shadow-[0_0_20px_rgba(46, 114, 231, 0.2)];
 }
 
 .secondary-button {
-  @apply pill-button bg-white text-black hover:bg-slate-100;
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 bg-white text-black hover:bg-slate-100;
 }
 
 .outline-button {
-  @apply pill-button border border-white/10 text-white hover:bg-white/5;
+  @apply rounded-full px-8 py-4 font-bold transition-all duration-300 active:scale-95 border border-white/10 text-white hover:bg-white/5;
 }
 
 .text-gradient {
