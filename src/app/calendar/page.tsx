@@ -218,6 +218,12 @@ export default function CalendarPage() {
                                     <h3 className="text-3xl font-black italic uppercase tracking-tighter text-white">{selectedCalendar.length} Day Sequence</h3>
                                     <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/20 italic">Timeline View</p>
                                 </div>
+                                <button
+                                    onClick={() => router.push(`/editor?id=${selectedCalendarId}`)}
+                                    className="px-8 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em] text-white hover:bg-mint hover:text-coffee transition-all italic flex items-center gap-3"
+                                >
+                                    <PencilLine className="w-4 h-4" /> Open in Full Editor
+                                </button>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7 gap-8">
