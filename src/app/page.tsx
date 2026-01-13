@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Sparkles, Send, Zap, ArrowRight, Play, Globe, Calendar as CalendarIcon, CheckCircle2, Star, Target, Zap as ZapIcon, PencilLine, Terminal, Layers } from "lucide-react";
+import { Sparkles, Send, Zap, ArrowRight, Play, Globe, Calendar as CalendarIcon, CheckCircle2, Star, Target, Zap as ZapIcon, PencilLine, Terminal, Layers, Shield } from "lucide-react";
 
 const typewriterWords = ["Algorithms", "Viewers", "Retention", "ROI", "Attention"];
 
