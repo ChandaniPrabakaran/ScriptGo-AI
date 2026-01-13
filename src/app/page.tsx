@@ -91,6 +91,9 @@ export default function LandingPage() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
+  const smoothX = useSpring(mouseX, { damping: 50, stiffness: 400 });
+  const smoothY = useSpring(mouseY, { damping: 50, stiffness: 400 });
+
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
@@ -159,6 +162,10 @@ export default function LandingPage() {
               {"Master".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
               {"the".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
             </div>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {"Logic".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+              {"of".split("").map((c, i) => <HoverWord key={i}>{c}</HoverWord>)}
+            </div>
             <div className="h-[140px] flex items-center justify-center mt-4">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -175,8 +182,8 @@ export default function LandingPage() {
             </div>
           </h1>
 
-          <p className="max-w-xl text-white/40 text-[11px] font-black uppercase tracking-[0.3em] leading-relaxed mb-16 italic border-l-2 border-mint/20 pl-8">
-            <ScriptFadeText text="SCENARIO_ENGINE_INITIALIZED: DEPLOY ADVANCED NARRATIVE SYNTHESIS TO DOMINATE THE CORE ATTENTION ECONOMY. SUCCESS_ENCRYPTED_IN_LOGIC." />
+          <p className="max-w-xl text-white/40 text-[11px] font-black tracking-[0.3em] leading-relaxed mb-16 italic border-l-2 border-mint/20 pl-8">
+            <ScriptFadeText text="Scenario_Engine_Initialized: Deploy advanced narrative synthesis to dominate the core attention economy. Success_Encrypted_in_Logic." />
           </p>
 
           <div className="flex flex-col md:flex-row items-center gap-8">
@@ -198,9 +205,9 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto space-y-32">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
-              { icon: <Zap />, title: "Hyper Retention", desc: "ENGINEERED HOOKS THAT DOMINATE INITIAL SCROLL BEHAVIOR." },
-              { icon: <Shield />, title: "Brand Identity", desc: "COHERENT LOGIC SYSTEMS THAT PRESERVE YOUR DIGITAL AUTHORITY." },
-              { icon: <BarChart3 />, title: "ROI Mastery", desc: "NARRATIVES OPTIMIZED FOR CONVERSION AND MARKET SYNTHESIS." }
+              { icon: <Zap />, title: "Hyper Retention", desc: "Engineered hooks that dominate initial scroll behavior." },
+              { icon: <Shield />, title: "Brand Identity", desc: "Coherent logic systems that preserve your digital authority." },
+              { icon: <BarChart3 />, title: "ROI Mastery", desc: "Narratives optimized for conversion and market synthesis." }
             ].map((feature, i) => (
               <motion.div
                 key={i}
@@ -220,7 +227,7 @@ export default function LandingPage() {
                       <span key={idx} className="inline-block hover:text-mint transition-colors">{word}</span>
                     ))}
                   </h3>
-                  <p className="text-[10px] font-black text-white/20 italic leading-relaxed uppercase tracking-widest">{feature.desc}</p>
+                  <p className="text-[10px] font-black text-white/20 italic leading-relaxed tracking-widest">{feature.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -237,8 +244,8 @@ export default function LandingPage() {
             <motion.div
               className="absolute w-80 h-80 bg-mint/10 blur-[100px] rounded-full pointer-events-none -z-10"
               style={{
-                left: mouseX,
-                top: mouseY,
+                left: smoothX,
+                top: smoothY,
                 x: "-50%",
                 y: "-50%"
               }}
@@ -284,8 +291,8 @@ export default function LandingPage() {
                     </motion.span>
                   </span>
                 </h2>
-                <p className="text-white/20 text-[10px] font-black leading-relaxed italic uppercase tracking-[0.4em]">
-                  <ScriptFadeText text="SCRIPT_GO IS NOT JUST A TOOL; IT IS A PRODUCTION FOUNDRY. FROM EPOCH PLANNING TO FINAL SYNTHESIS, DOMINATED BY ALGORITHM-FIRST LOGIC." />
+                <p className="text-white/20 text-[10px] font-black leading-relaxed italic tracking-[0.4em]">
+                  <ScriptFadeText text="ScriptGo is not just a tool; it is a production foundry. From epoch planning to final synthesis, dominated by algorithm-first logic." />
                 </p>
                 <Link href="/login" className="inline-flex items-center gap-4 text-white hover:text-mint transition-all text-[11px] font-black uppercase tracking-[0.4em] italic group">
                   Initialize Foundry <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />

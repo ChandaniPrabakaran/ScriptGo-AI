@@ -57,7 +57,7 @@
   }
 
   .btn-primary {
-    @apply bg-mint text-coffee px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-[0.2em] transition-all active:scale-95 shadow-lg shadow-mint/10 hover:shadow-mint/20 hover:scale-[1.02];
+    @apply bg-mint text-coffee px-8 py-4 rounded-2xl font-black text-xs tracking-[0.2em] transition-all active:scale-95 shadow-lg shadow-mint/10 hover:shadow-mint/20 hover:scale-[1.02];
   }
 
   .text-gradient {

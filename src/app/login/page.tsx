@@ -204,9 +204,9 @@ export default function LoginPage() {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-white text-coffee h-20 rounded-[28px] font-black text-sm uppercase tracking-[0.3em] shadow-2xl shadow-white/5 hover:bg-mint transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 disabled:opacity-50 italic group"
+                                className="w-full bg-white text-coffee h-20 rounded-[28px] font-black text-sm tracking-[0.3em] shadow-2xl shadow-white/5 hover:bg-mint transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 disabled:opacity-50 italic group"
                             >
-                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : isSignUp ? "Initialize Identity" : "Authorize Session"}
+                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : isSignUp ? "Initialize identity" : "Authorize session"}
                                 {!loading && <MoveRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />}
                             </button>
 
