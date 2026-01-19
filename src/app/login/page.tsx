@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { sendWelcomeEmail, requestPasswordReset } from "@/app/actions/email";
 
 const quotes = [
     { text: "The first draft is just you telling yourself the story.", author: "Terry Pratchett" },
@@ -42,7 +43,7 @@ export default function LoginPage() {
 
         try {
             if (isSignUp) {
-                const { error } = await supabase.auth.signUp({
+                const { data, error } = await supabase.auth.signUp({
                     email,
                     password,
                     options: {
@@ -50,12 +51,36 @@ export default function LoginPage() {
                     },
                 });
                 if (error) throw error;
+
+                // Send welcome email via Resend
+                await sendWelcomeEmail(email);
+
                 alert("Verification email sent accurately. Please check your inbox.");
             } else {
                 const { error } = await supabase.auth.signInWithPassword({ email, password });
                 if (error) throw error;
                 router.push("/dashboard");
                 router.refresh();
+            }
+        } catch (err: any) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleResetPassword = async () => {
+        if (!email) {
+            setError("Please enter your email first to receive a reset link.");
+            return;
+        }
+        setLoading(true);
+        try {
+            const result = await requestPasswordReset(email, window.location.origin);
+            if (result.success) {
+                alert("Password reset instructions sent via Resend.");
+            } else {
+                alert("Failed to send reset email. Check console.");
             }
         } catch (err: any) {
             setError(err.message);
@@ -189,6 +214,18 @@ export default function LoginPage() {
                                 />
                             </div>
                         </div>
+
+                        {!isSignUp && (
+                            <div className="flex justify-end pr-2">
+                                <button
+                                    type="button"
+                                    onClick={handleResetPassword}
+                                    className="text-[9px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-mint transition-colors italic"
+                                >
+                                    Forgot Password?
+                                </button>
+                            </div>
+                        )}
 
                         {error && (
                             <motion.div

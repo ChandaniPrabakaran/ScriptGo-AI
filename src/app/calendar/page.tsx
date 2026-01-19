@@ -6,7 +6,8 @@ import {
     Loader2, Plus, Calendar as CalendarIcon, ArrowLeft, Send, Sparkles,
     Globe, Layout, ChevronRight, ChevronLeft, Command, Clock, Search, X, Layers,
     Target, Zap, PencilLine, Terminal, BookOpen, Activity, Rocket, Cpu, Map,
-    Boxes, Shield, Film, Hash, Briefcase, Star, MessageSquare, Settings
+    Boxes, Shield, Film, Hash, Briefcase, Star, MessageSquare, Settings,
+    Copy, CheckCircle2, Users
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -35,12 +36,14 @@ export default function CalendarPage() {
     const [days, setDays] = useState(7);
     const [language, setLanguage] = useState("English");
     const [platform, setPlatform] = useState("YouTube");
+    const [targetAudience, setTargetAudience] = useState("General Social Media Users");
 
     const [loading, setLoading] = useState(false);
     const [calendars, setCalendars] = useState<any[]>([]);
     const [selectedCalendar, setSelectedCalendar] = useState<CalendarDay[] | null>(null);
     const [selectedCalendarId, setSelectedCalendarId] = useState<string | null>(null);
     const [selectedDay, setSelectedDay] = useState<CalendarDay | null>(null);
+    const [copied, setCopied] = useState(false);
 
     const router = useRouter();
     const supabase = createClient();
@@ -63,7 +66,7 @@ export default function CalendarPage() {
         e.preventDefault();
         setLoading(true);
         try {
-            const result = await generateCalendar({ topic, tone, platform, language, days });
+            const result = await generateCalendar({ topic, tone, platform, language, days, targetAudience });
             setSelectedCalendar(result.content);
             setSelectedCalendarId(result.id);
             fetchCalendars();
@@ -72,6 +75,26 @@ export default function CalendarPage() {
         } finally {
             setLoading(false);
         }
+    };
+
+    const handleCopyAll = async () => {
+        if (!selectedCalendar) return;
+        const textToCopy = selectedCalendar.map(day => {
+            const dayScript = day.script.map(s => `${s.visual ? `[${s.visual}]\n` : ''}${s.audio}`).join('\n');
+            return `--- DAY ${day.day}: ${day.title} ---\n${dayScript}`;
+        }).join('\n\n\n');
+        await navigator.clipboard.writeText(textToCopy);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    };
+
+    const handleCopyDay = async () => {
+        if (!selectedDay) return;
+        const dayScript = selectedDay.script.map(s => `${s.visual ? `[${s.visual}]\n` : ''}${s.audio}`).join('\n');
+        const textToCopy = `DAY ${selectedDay.day}: ${selectedDay.title}\n\n${dayScript}`;
+        await navigator.clipboard.writeText(textToCopy);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
     };
 
     return (
@@ -147,6 +170,21 @@ export default function CalendarPage() {
                                     className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-medium focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 italic text-white leading-relaxed"
                                     required
                                 />
+                                <div className="space-y-4 pt-4 border-t border-white/[0.03]">
+                                    <div className="flex items-center gap-4 text-white/40">
+                                        <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+                                            <Users className="w-4 h-4" />
+                                        </div>
+                                        <span className="text-[10px] font-black uppercase tracking-[0.4em]">Target Audience</span>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        value={targetAudience}
+                                        onChange={(e) => setTargetAudience(e.target.value)}
+                                        placeholder="e.g., Aspiring Entrepreneurs"
+                                        className="w-full h-14 bg-white/[0.02] border border-white/[0.08] rounded-2xl px-6 text-sm font-medium focus:border-mint/30 outline-none transition-all text-white italic"
+                                    />
+                                </div>
                             </div>
 
                             {/* Options Matrix */}
@@ -169,35 +207,50 @@ export default function CalendarPage() {
 
                                 <div className="space-y-4">
                                     <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Content Vibe</label>
-                                    <select
-                                        value={tone}
-                                        onChange={(e) => setTone(e.target.value)}
-                                        className="w-full h-12 bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 text-[10px] font-black uppercase tracking-widest italic outline-none text-white appearance-none cursor-pointer hover:bg-white/[0.04]"
-                                    >
-                                        {["Professional", "Epic", "Funny", "Educational"].map(v => <option key={v} className="bg-coffee">{v}</option>)}
-                                    </select>
+                                    <div className="flex flex-wrap gap-2">
+                                        {["Professional", "Epic", "Funny", "Educational"].map(v => (
+                                            <button
+                                                key={v}
+                                                type="button"
+                                                onClick={() => setTone(v)}
+                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${tone === v ? 'bg-mint text-coffee' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                            >
+                                                {v}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
 
                                 <div className="space-y-4">
                                     <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Platform</label>
-                                    <select
-                                        value={platform}
-                                        onChange={(e) => setPlatform(e.target.value)}
-                                        className="w-full h-12 bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 text-[10px] font-black uppercase tracking-widest italic outline-none text-white appearance-none cursor-pointer hover:bg-white/[0.04]"
-                                    >
-                                        {["YouTube", "TikTok", "Reels", "LinkedIn"].map(p => <option key={p} className="bg-coffee">{p}</option>)}
-                                    </select>
+                                    <div className="flex flex-wrap gap-2">
+                                        {["YouTube", "TikTok", "Reels", "LinkedIn"].map(p => (
+                                            <button
+                                                key={p}
+                                                type="button"
+                                                onClick={() => setPlatform(p)}
+                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${platform === p ? 'bg-mint text-coffee' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                            >
+                                                {p}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
 
                                 <div className="space-y-4">
                                     <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Language</label>
-                                    <select
-                                        value={language}
-                                        onChange={(e) => setLanguage(e.target.value)}
-                                        className="w-full h-12 bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 text-[10px] font-black uppercase tracking-widest italic outline-none text-white appearance-none cursor-pointer hover:bg-white/[0.04]"
-                                    >
-                                        {["English", "Tamil", "Spanish", "Hindi"].map(l => <option key={l} className="bg-coffee">{l}</option>)}
-                                    </select>
+                                    <div className="flex flex-wrap gap-2">
+                                        {["English", "Tamil", "Spanish", "Hindi"].map(l => (
+                                            <button
+                                                key={l}
+                                                type="button"
+                                                onClick={() => setLanguage(l)}
+                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${language === l ? 'bg-mint text-coffee' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                            >
+                                                {l}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
 
                                 <button
@@ -223,6 +276,13 @@ export default function CalendarPage() {
                                     className="px-8 py-3 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em] text-white hover:bg-mint hover:text-coffee transition-all italic flex items-center gap-3"
                                 >
                                     <PencilLine className="w-4 h-4" /> Open in Full Editor
+                                </button>
+                                <button
+                                    onClick={handleCopyAll}
+                                    className={`px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em] transition-all italic flex items-center gap-3 ${copied ? 'bg-mint text-coffee' : 'bg-white/5 border border-white/10 text-white/40 hover:text-white'}`}
+                                >
+                                    {copied ? <CheckCircle2 className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /> : <Copy className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
+                                    {copied ? 'Copied' : 'Copy Strategy'}
                                 </button>
                             </div>
 
@@ -359,6 +419,13 @@ export default function CalendarPage() {
                                 </div>
 
                                 <div className="p-10 border-t border-white/[0.05] flex justify-end gap-6 bg-white/[0.02]">
+                                    <button
+                                        onClick={handleCopyDay}
+                                        className={`h-14 px-12 rounded-full font-black text-[10px] uppercase tracking-[0.4em] transition-all italic flex items-center gap-3 ${copied ? 'bg-mint text-coffee' : 'bg-white/5 border border-white/10 text-white/40 hover:text-white'}`}
+                                    >
+                                        {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                                        {copied ? 'Copied Day' : 'Copy Post'}
+                                    </button>
                                     <button onClick={() => router.push(`/editor?id=${selectedCalendarId}`)} className="bg-white text-coffee h-14 px-12 rounded-full font-black text-[10px] uppercase tracking-[0.4em] hover:bg-mint hover:scale-105 transition-all shadow-2xl shadow-mint/10 italic">Open Editor</button>
                                 </div>
                             </motion.div>

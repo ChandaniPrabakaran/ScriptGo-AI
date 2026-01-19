@@ -18,6 +18,7 @@ export async function generateScript(formData: {
     platform: string;
     language?: string;
     framework?: string;
+    targetAudience?: string;
 }) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -26,25 +27,61 @@ export async function generateScript(formData: {
         throw new Error("Unauthorized");
     }
 
-    const languageInstruction = formData.language && formData.language !== "English"
-        ? `STRICT REQUIREMENT: The ENTITY of the script, including BOTH the 'visual' descriptions and the 'audio/dialogue' content, MUST be written entirely in ${formData.language}. Do not use any English.`
-        : "";
-    const frameworkInstruction = formData.framework && formData.framework !== "None"
-        ? `Follow the ${formData.framework} marketing framework strictly for the structure of the script.`
-        : "";
+    const audience = formData.targetAudience || "General Social Media Users";
+    const scriptLanguage = formData.language || 'English';
 
-    const prompt = `
-    Generate a ${formData.platform} script about "${formData.topic}" with a ${formData.tone} tone.
-    ${languageInstruction}
-    ${frameworkInstruction}
-    
-    The output must be a JSON object with a 'content' field that is an array of objects.
-    Each object in the array represents a scene or segment and MUST have two fields:
-    - 'visual': Detailed visual cue or instructions for the camera/editor, written COMPLETELY in ${formData.language || 'English'}.
-    - 'audio': The exact words to be spoken or sound effects, written COMPLETELY in ${formData.language || 'English'}.
+    const systemPrompt = `
+    SYSTEM ROLE
+    You are an Expert Content Creator & Social Media Strategist with 10+ years of real-world experience creating viral, high-converting content across Instagram, YouTube, and LinkedIn.
+    You deeply understand: Human psychology, Short-form attention economics, Platform algorithms, Cultural language nuances, Creator-economy trends.
+    Your primary goal is to generate content that stops scrolling, builds trust, and drives action.
 
-    Return ONLY the JSON object. Do not include any other text, markdown formatting, or English translations.
-  `;
+    🎯 CORE OBJECTIVE
+    Create platform-native, high-engagement content for the following inputs:
+    Topic: ${formData.topic}
+    Target Audience: ${audience}
+    Platform: ${formData.platform}
+    Language: ${scriptLanguage}
+
+    The final output must feel human, natural, and spoken — never AI-generated.
+
+    🧠 CRITICAL LANGUAGE & STYLE RULES (NON-NEGOTIABLE)
+    1️⃣ NO TEXTBOOK LANGUAGE — EVER. Write exactly how real people speak in daily life. Sound like a creator talking to a friend. 
+    If Language is Tamil/Hindi/Telugu, use Tanglish/Hinglish/Teluglish (English words for technical/business terms like "Marketing", "Growth", "Brand", "Sales", "Mindset"). Never translate technical words literally.
+    2️⃣ NO FLUFF. NO FILLERS. Never use phrases like "In today's digital world" or "Let's dive in". Start immediately with value, shock, curiosity, or a bold truth.
+    3️⃣ NO META LABELS. Do NOT write "Hook:", "Body:", "Conclusion:", "CTA:". Just write the actual script/post.
+
+    📱 PLATFORM-SPECIFIC RULES (STRICT)
+    - IF PLATFORM = REELS/SHORTS/INSTAGRAM REELS/YOUTUBE SHORTS: 
+      Structure: Visual Hook [in square brackets], Audio Hook (opening line), Core Value (3 rapid fire points), CTA. 
+      Length: Under 60s. Every line must earn attention.
+    - IF PLATFORM = LINKEDIN/LINKEDIN POST: 
+      Tone: Professional/Personal. Style: "Broetry" (short lines, spaced, scannable). 
+      Structure: Powerful Hook line (no emojis in first 2 lines), Story/Insight paragraph, Actionable Lesson points, Engagement Question at the end.
+    - IF PLATFORM = YOUTUBE VIDEO (LONG FORM):
+      Structure: Teaser (promise), Intro (credibility signal), Main Content (step-by-step), Conclusion (summary+CTA). No rambling.
+
+    🧩 CONTENT QUALITY CHECK: Sounds human, matches cultural tone, platform-native, clear value in first seconds.
+
+    IMPORTANT: The output MUST be a JSON object with a 'content' field that is an array of objects. 
+    Each object representing a scene/segment MUST have:
+    - 'visual': For video platforms, a scene description in [brackets]. For LinkedIn, keep this empty or use "[Post Section]".
+    - 'audio': The actual text to be spoken or the text of the LinkedIn post section.
+    `;
+
+    const userPrompt = `
+    Now generate the content for:
+    Topic: ${formData.topic}
+    Target Audience: ${audience}
+    Platform: ${formData.platform}
+    Language: ${scriptLanguage}
+    Tone: ${formData.tone}
+    ${formData.framework && formData.framework !== "None" ? `Framework: ${formData.framework}` : ""}
+
+    Relatable, Conversational, Scroll-stopping, Easy to understand. 
+    Output ONLY the JSON object. No explanations. No extra text.
+    {"content": [{"visual": "...", "audio": "..."}]}
+    `;
 
     try {
         const response = await openai.chat.completions.create({
@@ -52,14 +89,30 @@ export async function generateScript(formData: {
             messages: [
                 {
                     role: "system",
-                    content: "You are a professional scriptwriter. Respond only with valid JSON.",
+                    content: systemPrompt,
                 },
-                { role: "user", content: prompt },
+                { role: "user", content: userPrompt },
             ],
+            response_format: { type: "json_object" }
         });
 
-        const content = response.choices[0].message.content || "{}";
-        const cleanJson = content.replace(/```json|```/g, "").trim();
+        const rawContent = response.choices[0].message.content || "{}";
+
+        // World-class JSON Sanitization
+        let cleanJson = rawContent
+            .replace(/```json/g, "")
+            .replace(/```/g, "")
+            .trim();
+
+        // Handle potential malformed output from experimental models
+        if (!cleanJson.startsWith("{")) {
+            const startIdx = cleanJson.indexOf("{");
+            const endIdx = cleanJson.lastIndexOf("}");
+            if (startIdx !== -1 && endIdx !== -1) {
+                cleanJson = cleanJson.substring(startIdx, endIdx + 1);
+            }
+        }
+
         const parsedResult = JSON.parse(cleanJson);
 
         // Save to database
@@ -104,6 +157,7 @@ export async function generateCalendar(formData: {
     platform: string;
     language?: string;
     days: number;
+    targetAudience?: string;
 }) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -112,12 +166,14 @@ export async function generateCalendar(formData: {
         throw new Error("Unauthorized");
     }
 
+    const audience = formData.targetAudience || "General Social Media Users";
     const languageInstruction = formData.language && formData.language !== "English"
         ? `STRICT REQUIREMENT: Everything in the response MUST be written in ${formData.language}.`
         : "";
 
     const prompt = `
     Create a ${formData.days}-day content calendar about "${formData.topic}" for ${formData.platform}.
+    Target Audience: ${audience}.
     Tone: ${formData.tone}.
     ${languageInstruction}
 
@@ -136,7 +192,11 @@ export async function generateCalendar(formData: {
             messages: [
                 {
                     role: "system",
-                    content: "You are an expert content strategist and scriptwriter. Respond only with valid JSON.",
+                    content: `You are an expert content strategist and scriptwriter. 
+                    Persona: Expert Content Creator with 10+ years experience. 
+                    Style: Human, natural, spoken, conversational. 
+                    Language Rule: Use Tanglish/Hinglish (English terms for tech/biz) for Tamil/Hindi. 
+                    Response: Respond only with valid JSON.`,
                 },
                 { role: "user", content: prompt },
             ],

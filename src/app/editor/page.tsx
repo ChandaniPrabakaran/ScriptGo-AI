@@ -6,12 +6,14 @@ import {
     Loader2, Plus, Send, ArrowLeft, Save, LogOut, Zap,
     Sparkles, Filter, Globe, Users, Layers, ChevronLeft,
     Settings, PencilLine, Terminal, BookOpen, Activity, Cpu,
-    Rocket, Wand2, Boxes, Palette, Layout, Command, Shield
+    Rocket, Wand2, Boxes, Palette, Layout, Command, Shield, Mail,
+    Copy, CheckCircle2, Download, Trash2
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
+import { sendScriptToEmail } from "@/app/actions/email";
 
 interface ScriptRow {
     visual: string;
@@ -44,6 +46,7 @@ export default function EditorPage() {
 function EditorContent() {
     const [projectTitle, setProjectTitle] = useState("");
     const [topic, setTopic] = useState("");
+    const [targetAudience, setTargetAudience] = useState("Small Business Owners");
     const [tone, setTone] = useState("Professional");
     const [platform, setPlatform] = useState("YouTube");
     const [language, setLanguage] = useState("English");
@@ -53,10 +56,23 @@ function EditorContent() {
     const [saveLoading, setSaveLoading] = useState(false);
     const [script, setScript] = useState<ScriptRow[]>([]);
     const [scriptId, setScriptId] = useState<string | null>(null);
+    const [emailLoading, setEmailLoading] = useState(false);
+    const [userEmail, setUserEmail] = useState<string | null>(null);
+    const [showVisuals, setShowVisuals] = useState(false);
+    const [viewMode, setViewMode] = useState<"grid" | "text">("grid");
+    const [copied, setCopied] = useState(false);
 
     const router = useRouter();
     const searchParams = useSearchParams();
     const supabase = createClient();
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (user) setUserEmail(user.email ?? null);
+        };
+        fetchUser();
+    }, []);
 
     useEffect(() => {
         const id = searchParams.get("id");
@@ -95,7 +111,8 @@ function EditorContent() {
                 tone,
                 platform,
                 language,
-                framework
+                framework,
+                targetAudience
             });
             setScript(result.content);
             setScriptId(result.id);
@@ -119,6 +136,30 @@ function EditorContent() {
         } finally {
             setSaveLoading(false);
         }
+    };
+
+    const handleEmailScript = async () => {
+        if (!userEmail || script.length === 0) return;
+        setEmailLoading(true);
+        try {
+            const result = await sendScriptToEmail(userEmail, projectTitle || "Untitled Script", script);
+            if (result.success) {
+                alert("Script sent to your email!");
+            } else {
+                alert("Failed to send email. Check console.");
+            }
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setEmailLoading(false);
+        }
+    };
+
+    const handleCopy = async () => {
+        const textToCopy = script.map(r => `${r.visual ? `[Visual: ${r.visual}]\n` : ''}${r.audio}`).join('\n\n');
+        await navigator.clipboard.writeText(textToCopy);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
     };
 
     const handleEdit = (index: number, field: keyof ScriptRow, value: string) => {
@@ -153,7 +194,23 @@ function EditorContent() {
                                 value={topic}
                                 onChange={(e) => setTopic(e.target.value)}
                                 placeholder="Describe your vision..."
-                                className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-medium focus:border-mint/30 outline-none min-h-[140px] resize-none transition-all placeholder:text-white/5 leading-relaxed text-white italic"
+                                className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 text-sm font-medium focus:border-mint/30 outline-none min-h-[120px] resize-none transition-all placeholder:text-white/5 leading-relaxed text-white italic"
+                            />
+                        </div>
+
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-4 text-white/40">
+                                <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+                                    <Users className="w-4 h-4" />
+                                </div>
+                                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Target Audience</span>
+                            </div>
+                            <input
+                                type="text"
+                                value={targetAudience}
+                                onChange={(e) => setTargetAudience(e.target.value)}
+                                placeholder="e.g., Aspiring Entrepreneurs"
+                                className="w-full h-14 bg-white/[0.02] border border-white/[0.08] rounded-2xl px-6 text-sm font-medium focus:border-mint/30 outline-none transition-all text-white italic"
                             />
                         </div>
                     </section>
@@ -279,14 +336,46 @@ function EditorContent() {
                 </div>
 
                 <header className="h-20 sticky top-0 z-40 flex items-center justify-between px-10 bg-coffee/60 backdrop-blur-3xl border-b border-white/[0.03]">
-                    <div className="flex items-center gap-4">
-                        <div className="w-2 h-2 rounded-full bg-mint animate-pulse shadow-[0_0_10px_#B4DBC0]" />
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-mint italic">
-                            {projectTitle ? `scriptGo // ${projectTitle}` : "scriptGo // Ready to write"}
-                        </h2>
+                    <div className="flex items-center gap-8">
+                        <div className="flex items-center gap-4">
+                            <div className="w-2 h-2 rounded-full bg-mint animate-pulse shadow-[0_0_10px_#B4DBC0]" />
+                            <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-mint italic">
+                                {projectTitle ? `scriptGo // ${projectTitle}` : "scriptGo // Ready to write"}
+                            </h2>
+                        </div>
+                        <div className="h-6 w-px bg-white/5" />
+                        <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
+                            <button
+                                onClick={() => setViewMode("grid")}
+                                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${viewMode === "grid" ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'text-white/20 hover:text-white'}`}
+                            >
+                                Production
+                            </button>
+                            <button
+                                onClick={() => setViewMode("text")}
+                                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${viewMode === "text" ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'text-white/20 hover:text-white'}`}
+                            >
+                                Script
+                            </button>
+                        </div>
                     </div>
                     <div className="flex items-center gap-6">
+                        <button
+                            onClick={handleCopy}
+                            className={`px-6 py-3 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-3 transition-all italic ${copied ? 'bg-mint text-coffee shadow-mint/40' : 'bg-white/5 text-white hover:bg-white/10'}`}
+                        >
+                            {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                            {copied ? 'Copied' : 'Copy'}
+                        </button>
                         <div className="h-8 w-px bg-white/5" />
+                        <button
+                            onClick={handleEmailScript}
+                            disabled={emailLoading || script.length === 0}
+                            className="bg-white/5 text-white px-8 py-3 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-3 hover:bg-mint hover:text-coffee transition-all shadow-xl italic"
+                        >
+                            {emailLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
+                            Email Script
+                        </button>
                         <button
                             onClick={handleSave}
                             disabled={saveLoading}
@@ -301,53 +390,97 @@ function EditorContent() {
                 <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
                     <div className="max-w-5xl mx-auto pb-40">
                         {script.length > 0 ? (
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.98 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                className="glass-card overflow-hidden bg-[#0f090a]/40 border-white/[0.05]"
-                            >
-                                <div className="grid grid-cols-2 bg-white/[0.02] border-b border-white/[0.05] text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">
-                                    <div className="p-8 border-r border-white/5 flex items-center gap-3">
-                                        <Palette className="w-4 h-4" /> Visual Direction
+                            viewMode === "grid" ? (
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.98 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    className="glass-card overflow-hidden bg-[#0f090a]/40 border-white/[0.05]"
+                                >
+                                    <div className="flex items-center justify-between p-6 border-b border-white/5">
+                                        <div className="flex items-center gap-4">
+                                            <button
+                                                onClick={() => setShowVisuals(!showVisuals)}
+                                                className={`flex items-center gap-3 px-4 py-2 rounded-xl border transition-all ${showVisuals ? 'bg-mint/10 border-mint/20 text-mint' : 'bg-white/5 border-white/10 text-white/30 hover:text-white'}`}
+                                            >
+                                                <Palette className="w-3.5 h-3.5" />
+                                                <span className="text-[9px] font-black uppercase tracking-widest">{showVisuals ? 'Visuals: On' : 'Visuals: Off'}</span>
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div className="p-8 flex items-center gap-3">
-                                        <Activity className="w-4 h-4" /> Audio / Voiceover
+                                    <div className={`grid ${showVisuals ? 'grid-cols-[300px_1fr]' : 'grid-cols-1'} bg-white/[0.02] border-b border-white/[0.05] text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic`}>
+                                        {showVisuals && (
+                                            <div className="p-8 border-r border-white/5 flex items-center gap-3">
+                                                <Palette className="w-4 h-4" /> Visual Direction
+                                            </div>
+                                        )}
+                                        <div className="p-8 flex items-center gap-3">
+                                            <Activity className="w-4 h-4" /> Audio / Voiceover
+                                        </div>
                                     </div>
-                                </div>
 
-                                {script.map((row, i) => (
-                                    <motion.div
-                                        key={i}
-                                        initial={{ opacity: 0, x: -10 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: i * 0.05 }}
-                                        className="grid grid-cols-2 border-b border-white/[0.03] last:border-0 min-h-[160px] group relative focus-within:z-10"
-                                    >
-                                        <div className="absolute inset-0 bg-mint/[0.01] opacity-0 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
-                                        <textarea
-                                            value={row.visual}
-                                            onChange={(e) => handleEdit(i, "visual", e.target.value)}
-                                            className="w-full bg-transparent p-10 text-sm text-white/30 focus:text-white focus:bg-white/[0.01] outline-none resize-none h-full border-r border-white/[0.03] transition-all leading-relaxed font-medium italic relative z-10"
-                                            placeholder="Describe visual sequence..."
-                                        />
-                                        <textarea
-                                            value={row.audio}
-                                            onChange={(e) => handleEdit(i, "audio", e.target.value)}
-                                            className="w-full bg-transparent p-10 text-sm text-white focus:bg-mint/[0.03] outline-none resize-none h-full transition-all font-semibold leading-relaxed italic relative z-10"
-                                            placeholder="Write script dialog..."
-                                        />
-                                    </motion.div>
-                                ))}
+                                    {script.map((row, i) => (
+                                        <motion.div
+                                            key={i}
+                                            initial={{ opacity: 0, x: -10 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            transition={{ delay: i * 0.05 }}
+                                            className={`grid ${showVisuals ? 'grid-cols-[300px_1fr]' : 'grid-cols-1'} border-b border-white/[0.03] last:border-0 min-h-[120px] group relative focus-within:z-10`}
+                                        >
+                                            <div className="absolute inset-0 bg-mint/[0.01] opacity-0 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
+                                            {showVisuals && (
+                                                <textarea
+                                                    value={row.visual}
+                                                    onChange={(e) => handleEdit(i, "visual", e.target.value)}
+                                                    className="w-full bg-transparent p-10 text-[11px] text-white/30 focus:text-white focus:bg-white/[0.01] outline-none resize-none h-full border-r border-white/[0.03] transition-all leading-relaxed font-medium italic relative z-10"
+                                                    placeholder="Describe visual sequence..."
+                                                />
+                                            )}
+                                            <textarea
+                                                value={row.audio}
+                                                onChange={(e) => handleEdit(i, "audio", e.target.value)}
+                                                className="w-full bg-transparent p-10 text-base text-white focus:bg-mint/[0.03] outline-none resize-none h-full transition-all font-semibold leading-relaxed italic relative z-10"
+                                                placeholder="Write script dialog..."
+                                            />
+                                        </motion.div>
+                                    ))}
 
-                                <div className="p-10 bg-white/[0.01]">
-                                    <button
-                                        onClick={() => setScript([...script, { visual: "", audio: "" }])}
-                                        className="w-full py-6 rounded-2xl border border-dashed border-white/10 text-white/10 hover:text-mint hover:border-mint/30 hover:bg-mint/5 transition-all text-[10px] font-black uppercase tracking-[0.4em] italic flex items-center justify-center gap-4"
-                                    >
-                                        <Plus className="w-4 h-4" /> Add Row
-                                    </button>
-                                </div>
-                            </motion.div>
+                                    <div className="p-10 bg-white/[0.01]">
+                                        <button
+                                            onClick={() => setScript([...script, { visual: "", audio: "" }])}
+                                            className="w-full py-6 rounded-2xl border border-dashed border-white/10 text-white/10 hover:text-mint hover:border-mint/30 hover:bg-mint/5 transition-all text-[10px] font-black uppercase tracking-[0.4em] italic flex items-center justify-center gap-4"
+                                        >
+                                            <Plus className="w-4 h-4" /> Add Row
+                                        </button>
+                                    </div>
+                                </motion.div>
+                            ) : (
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.98 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    className="glass-card bg-[#0f090a]/40 p-16 border-white/[0.05] min-h-[600px] relative"
+                                >
+                                    <div className="absolute top-10 right-10 flex items-center gap-4">
+                                        <button
+                                            onClick={handleCopy}
+                                            className="p-3 bg-white/5 hover:bg-mint hover:text-coffee rounded-xl transition-all border border-white/10"
+                                            title="Copy Text"
+                                        >
+                                            {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                                        </button>
+                                        <div className="flex items-center gap-2 opacity-20">
+                                            <BookOpen className="w-4 h-4" />
+                                            <span className="text-[9px] font-black uppercase tracking-widest">Reader Mode</span>
+                                        </div>
+                                    </div>
+                                    <div className="max-w-3xl mx-auto space-y-10 whitespace-pre-wrap">
+                                        {script.map((row, i) => (
+                                            <p key={i} className="text-xl font-medium leading-relaxed italic text-white/90">
+                                                {row.audio}
+                                            </p>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            )
                         ) : (
                             <div className="h-[70vh] flex flex-col items-center justify-center text-center space-y-10">
                                 <div className="w-32 h-32 rounded-[40px] bg-white/[0.02] border border-white/[0.05] flex items-center justify-center relative group">
