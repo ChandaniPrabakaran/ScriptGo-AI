@@ -41,7 +41,7 @@ export async function sendScriptToEmail(email: string, title: string, content: a
         `).join("");
 
         await resend.emails.send({
-            from: "scriptGo <scripts@resend.dev>",
+            from: "scriptGo <onboarding@resend.dev>",
             to: email,
             subject: `Your Script: ${title}`,
             html: `
@@ -65,7 +65,7 @@ export async function sendScriptToEmail(email: string, title: string, content: a
 export async function sendPasswordResetEmail(email: string, resetLink: string) {
     try {
         await resend.emails.send({
-            from: "scriptGo <auth@resend.dev>",
+            from: "scriptGo <onboarding@resend.dev>",
             to: email,
             subject: "Reset your scriptGo password",
             html: `
