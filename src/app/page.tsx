@@ -137,7 +137,7 @@ const StatusTicker = () => {
         className="flex gap-20 items-center px-10"
       >
         {[...statuses, ...statuses].map((status, i) => (
-          <div key={i} className="flex items-center gap-4 text-[9px] font-black text-white/20 uppercase tracking-[0.6em] italic whitespace-nowrap">
+          <div key={i} className="flex items-center gap-4 text-[9px] font-black text-white/50 uppercase tracking-[0.6em] italic whitespace-nowrap">
             <div className="w-1.5 h-1.5 rounded-full bg-mint shadow-[0_0_8px_#B4DBC0]" />
             {status}
           </div>
@@ -357,7 +357,7 @@ export default function LandingPage() {
               >
                 <div className="text-mint/40 group-hover:text-mint group-hover:scale-110 transition-all flex justify-center">{stat.icon}</div>
                 <div className="text-2xl font-black italic tracking-tighter text-white">{stat.val}</div>
-                <div className="text-[9px] font-black text-white/10 uppercase tracking-[0.4em] italic">{stat.label}</div>
+                <div className="text-[9px] font-black text-white/40 uppercase tracking-[0.4em] italic">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -568,7 +568,7 @@ export default function LandingPage() {
               </div>
               <span className="text-xl font-black text-white uppercase italic tracking-tighter">scriptGo</span>
             </Link>
-            <p className="text-[9px] font-black text-white/10 uppercase tracking-[0.5em] italic text-center md:text-left">scriptGo Production // 2026</p>
+            <p className="text-[9px] font-black text-white/40 uppercase tracking-[0.5em] italic text-center md:text-left">scriptGo Production // 2026</p>
           </div>
 
           <div className="flex items-center gap-12">

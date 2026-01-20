@@ -118,7 +118,7 @@ export default function CalendarPage() {
                 <div className="flex items-center gap-6">
                     <button
                         onClick={() => setSelectedCalendar(null)}
-                        className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 hover:text-white transition-colors italic px-4 py-2"
+                        className="text-[9px] font-black uppercase tracking-[0.4em] text-white/50 hover:text-white transition-colors italic px-4 py-2"
                     >
                         History Archive
                     </button>
@@ -171,8 +171,8 @@ export default function CalendarPage() {
                                     required
                                 />
                                 <div className="space-y-4 pt-4 border-t border-white/[0.03]">
-                                    <div className="flex items-center gap-4 text-white/40">
-                                        <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+                                    <div className="flex items-center gap-4 text-white/70">
+                                        <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                                             <Users className="w-4 h-4" />
                                         </div>
                                         <span className="text-[10px] font-black uppercase tracking-[0.4em]">Target Audience</span>
@@ -182,7 +182,7 @@ export default function CalendarPage() {
                                         value={targetAudience}
                                         onChange={(e) => setTargetAudience(e.target.value)}
                                         placeholder="e.g., Aspiring Entrepreneurs"
-                                        className="w-full h-14 bg-white/[0.02] border border-white/[0.08] rounded-2xl px-6 text-sm font-medium focus:border-mint/30 outline-none transition-all text-white italic"
+                                        className="w-full h-14 bg-white/[0.02] border border-white/[0.08] rounded-2xl px-6 text-sm font-medium focus:border-mint/30 outline-none transition-all text-white italic placeholder:text-white/30"
                                     />
                                 </div>
                             </div>
@@ -190,14 +190,14 @@ export default function CalendarPage() {
                             {/* Options Matrix */}
                             <div className="lg:w-[600px] grid grid-cols-2 gap-8">
                                 <div className="space-y-4">
-                                    <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Duration</label>
+                                    <label className="text-[9px] font-black text-white/50 uppercase tracking-[0.6em] ml-1 italic">Duration</label>
                                     <div className="flex gap-2">
                                         {[7, 14, 30].map(d => (
                                             <button
                                                 key={d}
                                                 type="button"
                                                 onClick={() => setDays(d)}
-                                                className={`flex-1 h-12 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${days === d ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                                className={`flex-1 h-12 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${days === d ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}
                                             >
                                                 {d}d
                                             </button>
@@ -206,14 +206,14 @@ export default function CalendarPage() {
                                 </div>
 
                                 <div className="space-y-4">
-                                    <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Content Vibe</label>
+                                    <label className="text-[9px] font-black text-white/50 uppercase tracking-[0.6em] ml-1 italic">Content Vibe</label>
                                     <div className="flex flex-wrap gap-2">
                                         {["Professional", "Epic", "Funny", "Educational"].map(v => (
                                             <button
                                                 key={v}
                                                 type="button"
                                                 onClick={() => setTone(v)}
-                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${tone === v ? 'bg-mint text-coffee' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${tone === v ? 'bg-mint text-coffee' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}
                                             >
                                                 {v}
                                             </button>
@@ -222,14 +222,14 @@ export default function CalendarPage() {
                                 </div>
 
                                 <div className="space-y-4">
-                                    <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Platform</label>
+                                    <label className="text-[9px] font-black text-white/50 uppercase tracking-[0.6em] ml-1 italic">Platform</label>
                                     <div className="flex flex-wrap gap-2">
                                         {["YouTube", "TikTok", "Reels", "LinkedIn"].map(p => (
                                             <button
                                                 key={p}
                                                 type="button"
                                                 onClick={() => setPlatform(p)}
-                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${platform === p ? 'bg-mint text-coffee' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${platform === p ? 'bg-mint text-coffee' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}
                                             >
                                                 {p}
                                             </button>
@@ -238,14 +238,14 @@ export default function CalendarPage() {
                                 </div>
 
                                 <div className="space-y-4">
-                                    <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Language</label>
+                                    <label className="text-[9px] font-black text-white/50 uppercase tracking-[0.6em] ml-1 italic">Language</label>
                                     <div className="flex flex-wrap gap-2">
                                         {["English", "Tamil", "Spanish", "Hindi"].map(l => (
                                             <button
                                                 key={l}
                                                 type="button"
                                                 onClick={() => setLanguage(l)}
-                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${language === l ? 'bg-mint text-coffee' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}
+                                                className={`px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${language === l ? 'bg-mint text-coffee' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}
                                             >
                                                 {l}
                                             </button>
@@ -346,7 +346,7 @@ export default function CalendarPage() {
                                             </h4>
                                         </div>
                                         <div className="flex items-center justify-between relative z-10">
-                                            <span className="text-[8px] font-black uppercase tracking-[0.5em] text-white/10 italic">{new Date(cal.created_at).toLocaleDateString()}</span>
+                                            <span className="text-[8px] font-black uppercase tracking-[0.5em] text-white/40 italic">{new Date(cal.created_at).toLocaleDateString()}</span>
                                             <ChevronRight className="w-4 h-4 text-mint/0 group-hover:text-mint group-hover:translate-x-1 transition-all" />
                                         </div>
                                     </motion.button>

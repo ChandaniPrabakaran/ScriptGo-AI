@@ -120,7 +120,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                 </div>
 
                 <nav className="flex-1 p-6 space-y-4">
-                    <p className="hidden lg:block px-4 text-[9px] font-black text-white/20 uppercase tracking-[0.4em] mb-4 italic">Services</p>
+                    <p className="hidden lg:block px-4 text-[9px] font-black text-white/50 uppercase tracking-[0.4em] mb-4 italic">Services</p>
                     {[
                         { icon: <Layout />, label: "Dashboard", href: "/dashboard" },
                         { icon: <Map />, label: "Plan Month", href: "/calendar" },
@@ -130,7 +130,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                         <Link
                             key={item.label}
                             href={item.href}
-                            className="flex items-center justify-center lg:justify-start gap-4 p-4 lg:px-5 lg:py-4 rounded-2xl hover:bg-white/5 transition-all text-[11px] font-black uppercase tracking-widest text-white/30 hover:text-white group relative"
+                            className="flex items-center justify-center lg:justify-start gap-4 p-4 lg:px-5 lg:py-4 rounded-2xl hover:bg-white/5 transition-all text-[11px] font-black uppercase tracking-widest text-white/60 hover:text-white group relative"
                         >
                             <span className="group-hover:text-mint group-hover:scale-110 transition-all duration-300">{item.icon}</span>
                             <span className="hidden lg:block">{item.label}</span>
@@ -167,15 +167,15 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 group-focus-within:text-mint transition-colors" />
                             <input
                                 type="text"
-                                placeholder="Search scripts..."
+                                placeholder="Search strategy archive..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-3 text-[11px] font-bold tracking-tight focus:ring-1 focus:ring-mint/30 outline-none w-64 lg:w-96 transition-all text-white placeholder:text-white/10 italic"
+                                className="bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-3 text-[11px] font-bold tracking-tight focus:ring-1 focus:ring-mint/30 outline-none w-64 lg:w-96 transition-all text-white placeholder:text-white/30 italic"
                             />
                         </div>
                         <div className="flex items-center gap-4 bg-white/5 px-4 py-2 rounded-xl border border-white/10">
                             <User className="w-4 h-4 text-mint" />
-                            <span className="text-[10px] font-black text-white/40 uppercase tracking-widest italic">{userEmail.split('@')[0]}</span>
+                            <span className="text-[10px] font-black text-white/60 uppercase tracking-widest italic">{userEmail.split('@')[0]}</span>
                         </div>
                     </div>
                 </header>
@@ -273,10 +273,10 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                 <div className="flex items-center gap-6">
                                     <div className="text-white font-black text-2xl italic uppercase tracking-tighter">Your Scripts</div>
                                     <div className="h-4 w-px bg-white/10" />
-                                    <div className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">System Status: Ready</div>
+                                    <div className="text-[10px] font-black text-white/40 uppercase tracking-[0.5em] italic">System Status: Ready</div>
                                 </div>
                                 <div className="flex gap-4">
-                                    <button className="px-6 py-3 rounded-xl border border-white/5 text-[10px] font-black text-white/30 uppercase tracking-widest hover:text-white transition-all bg-[#0a0607]">Filter Scripts</button>
+                                    <button className="px-6 py-3 rounded-xl border border-white/5 text-[10px] font-black text-white/50 uppercase tracking-widest hover:text-white transition-all bg-[#0a0607]">Filter Scripts</button>
                                 </div>
                             </div>
 
@@ -326,10 +326,10 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                         href="/editor"
                                         className="glass-card bg-white/[0.02] border-dashed border-white/10 p-8 flex flex-col items-center justify-center gap-4 hover:border-mint/50 hover:bg-mint/[0.02] transition-all group min-h-[220px]"
                                     >
-                                        <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/10 group-hover:text-mint group-hover:border-mint transition-all">
-                                            <Plus className="w-7 h-7" />
+                                        <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/40 group-hover:text-mint group-hover:border-mint transition-all">
+                                            <Plus className="w-6 h-6" />
                                         </div>
-                                        <span className="text-[10px] font-black text-white/10 uppercase tracking-[0.4em] italic group-hover:text-white">New Script</span>
+                                        <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.4em] italic group-hover:text-white">New Script</span>
                                     </Link>
                                 </div>
                             </AnimatePresence>

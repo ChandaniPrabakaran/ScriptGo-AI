@@ -199,8 +199,8 @@ function EditorContent() {
                         </div>
 
                         <div className="space-y-4">
-                            <div className="flex items-center gap-4 text-white/40">
-                                <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+                            <div className="flex items-center gap-4 text-white/70">
+                                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                                     <Users className="w-4 h-4" />
                                 </div>
                                 <span className="text-[10px] font-black uppercase tracking-[0.4em]">Target Audience</span>
@@ -210,14 +210,14 @@ function EditorContent() {
                                 value={targetAudience}
                                 onChange={(e) => setTargetAudience(e.target.value)}
                                 placeholder="e.g., Aspiring Entrepreneurs"
-                                className="w-full h-14 bg-white/[0.02] border border-white/[0.08] rounded-2xl px-6 text-sm font-medium focus:border-mint/30 outline-none transition-all text-white italic"
+                                className="w-full h-14 bg-white/[0.02] border border-white/[0.08] rounded-2xl px-6 text-sm font-medium focus:border-mint/30 outline-none transition-all text-white italic placeholder:text-white/30"
                             />
                         </div>
                     </section>
 
                     <section className="space-y-10 pt-10 border-t border-white/[0.03]">
-                        <div className="flex items-center gap-4 text-white/40">
-                            <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+                        <div className="flex items-center gap-4 text-white/70">
+                            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                                 <Settings className="w-4 h-4" />
                             </div>
                             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Settings</span>
@@ -225,13 +225,13 @@ function EditorContent() {
                         <div className="space-y-10">
                             {/* Platform Quick Toggle */}
                             <div className="space-y-4">
-                                <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Target Platform</label>
+                                <label className="text-[9px] font-black text-white/50 uppercase tracking-[0.6em] ml-1 italic">Target Platform</label>
                                 <div className="flex flex-wrap gap-2">
                                     {["YouTube", "TikTok", "Reels", "Shorts", "LinkedIn"].map(p => (
                                         <button
                                             key={p}
                                             onClick={() => setPlatform(p)}
-                                            className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${platform === p ? 'bg-mint text-coffee scale-105' : 'bg-white/5 text-white/40 hover:text-white hover:bg-white/10'}`}
+                                            className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${platform === p ? 'bg-mint text-coffee scale-105' : 'bg-white/10 text-white/60 hover:text-white hover:bg-white/20'}`}
                                         >
                                             {p}
                                         </button>
@@ -241,13 +241,13 @@ function EditorContent() {
 
                             {/* Vibe Quick Toggle */}
                             <div className="space-y-4">
-                                <label className="text-[9px] font-black text-white/20 uppercase tracking-[0.6em] ml-1 italic">Script Vibe / Tone</label>
+                                <label className="text-[9px] font-black text-white/50 uppercase tracking-[0.6em] ml-1 italic">Script Vibe / Tone</label>
                                 <div className="flex flex-wrap gap-2">
                                     {["Professional", "Epic", "Funny", "Storytelling", "Educational"].map(t => (
                                         <button
                                             key={t}
                                             onClick={() => setTone(t)}
-                                            className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${tone === t ? 'bg-mint text-coffee scale-105 shadow-xl shadow-mint/20' : 'bg-white/5 text-white/40 hover:text-white hover:bg-white/10'}`}
+                                            className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${tone === t ? 'bg-mint text-coffee scale-105 shadow-xl shadow-mint/20' : 'bg-white/10 text-white/60 hover:text-white hover:bg-white/20'}`}
                                         >
                                             {t}
                                         </button>
@@ -291,18 +291,19 @@ function EditorContent() {
 
                     {/* Live Analytics Widget */}
                     <div className="glass-card bg-[#0f090a]/80 p-6 border-white/5 space-y-4">
-                        <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-[0.4em] text-white/20 italic">
+                        <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-[0.4em] text-white/40 italic">
                             <span>Script Analytics</span>
                             <div className="w-1.5 h-1.5 rounded-full bg-mint animate-pulse" />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-1">
-                                <div className="text-xl font-black text-white italic tracking-tighter">{script.reduce((acc, row) => acc + row.audio.split(' ').length, 0)}</div>
-                                <div className="text-[7px] font-black text-white/10 uppercase tracking-widest">Words</div>
+                            <div className="flex flex-col">
+                                <span className="text-xl font-black italic tracking-tighter text-white leading-none">{(script.reduce((acc, row) => acc + row.audio.split(' ').length, 0))}</span>
+                                <div className="text-[7px] font-black text-white/40 uppercase tracking-widest">Words</div>
                             </div>
-                            <div className="space-y-1 text-right">
-                                <div className="text-xl font-black text-mint italic tracking-tighter">{platform}</div>
-                                <div className="text-[7px] font-black text-white/10 uppercase tracking-widest">Format</div>
+                            <div className="h-6 w-px bg-white/10 mx-2" />
+                            <div className="flex flex-col">
+                                <span className="text-xl font-black italic tracking-tighter text-white leading-none">JSON</span>
+                                <div className="text-[7px] font-black text-white/40 uppercase tracking-widest">Format</div>
                             </div>
                         </div>
                     </div>
@@ -343,17 +344,17 @@ function EditorContent() {
                                 {projectTitle ? `scriptGo // ${projectTitle}` : "scriptGo // Ready to write"}
                             </h2>
                         </div>
-                        <div className="h-6 w-px bg-white/5" />
+                        <div className="h-6 w-px bg-white/10" />
                         <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
                             <button
                                 onClick={() => setViewMode("grid")}
-                                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${viewMode === "grid" ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'text-white/20 hover:text-white'}`}
+                                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${viewMode === "grid" ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'text-white/40 hover:text-white'}`}
                             >
                                 Production
                             </button>
                             <button
                                 onClick={() => setViewMode("text")}
-                                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${viewMode === "text" ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'text-white/20 hover:text-white'}`}
+                                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${viewMode === "text" ? 'bg-mint text-coffee shadow-lg shadow-mint/20' : 'text-white/40 hover:text-white'}`}
                             >
                                 Script
                             </button>
@@ -367,7 +368,7 @@ function EditorContent() {
                             {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                             {copied ? 'Copied' : 'Copy'}
                         </button>
-                        <div className="h-8 w-px bg-white/5" />
+                        <div className="h-8 w-px bg-white/10" />
                         <button
                             onClick={handleEmailScript}
                             disabled={emailLoading || script.length === 0}
@@ -400,16 +401,16 @@ function EditorContent() {
                                         <div className="flex items-center gap-4">
                                             <button
                                                 onClick={() => setShowVisuals(!showVisuals)}
-                                                className={`flex items-center gap-3 px-4 py-2 rounded-xl border transition-all ${showVisuals ? 'bg-mint/10 border-mint/20 text-mint' : 'bg-white/5 border-white/10 text-white/30 hover:text-white'}`}
+                                                className={`flex items-center gap-3 px-4 py-2 rounded-xl border transition-all ${showVisuals ? 'bg-mint/10 border-mint/20 text-mint' : 'bg-white/5 border-white/10 text-white/40 hover:text-white'}`}
                                             >
                                                 <Palette className="w-3.5 h-3.5" />
                                                 <span className="text-[9px] font-black uppercase tracking-widest">{showVisuals ? 'Visuals: On' : 'Visuals: Off'}</span>
                                             </button>
                                         </div>
                                     </div>
-                                    <div className={`grid ${showVisuals ? 'grid-cols-[300px_1fr]' : 'grid-cols-1'} bg-white/[0.02] border-b border-white/[0.05] text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic`}>
+                                    <div className={`grid ${showVisuals ? 'grid-cols-[300px_1fr]' : 'grid-cols-1'} bg-white/[0.02] border-b border-white/[0.05] text-[10px] font-black text-white/40 uppercase tracking-[0.5em] italic`}>
                                         {showVisuals && (
-                                            <div className="p-8 border-r border-white/5 flex items-center gap-3">
+                                            <div className="p-8 border-r border-white/10 flex items-center gap-3">
                                                 <Palette className="w-4 h-4" /> Visual Direction
                                             </div>
                                         )}
@@ -447,7 +448,7 @@ function EditorContent() {
                                     <div className="p-10 bg-white/[0.01]">
                                         <button
                                             onClick={() => setScript([...script, { visual: "", audio: "" }])}
-                                            className="w-full py-6 rounded-2xl border border-dashed border-white/10 text-white/10 hover:text-mint hover:border-mint/30 hover:bg-mint/5 transition-all text-[10px] font-black uppercase tracking-[0.4em] italic flex items-center justify-center gap-4"
+                                            className="w-full py-6 rounded-2xl border border-dashed border-white/10 text-white/40 hover:text-mint hover:border-mint/30 hover:bg-mint/5 transition-all text-[10px] font-black uppercase tracking-[0.4em] italic flex items-center justify-center gap-4"
                                         >
                                             <Plus className="w-4 h-4" /> Add Row
                                         </button>
@@ -467,7 +468,7 @@ function EditorContent() {
                                         >
                                             {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                                         </button>
-                                        <div className="flex items-center gap-2 opacity-20">
+                                        <div className="flex items-center gap-2 opacity-40">
                                             <BookOpen className="w-4 h-4" />
                                             <span className="text-[9px] font-black uppercase tracking-widest">Reader Mode</span>
                                         </div>
@@ -489,7 +490,7 @@ function EditorContent() {
                                 </div>
                                 <div className="space-y-4">
                                     <h3 className="text-3xl font-black italic text-white uppercase tracking-tighter">Editor Ready.</h3>
-                                    <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.6em] italic">Enter topic on the left to start writing.</p>
+                                    <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.6em] italic">Enter topic on the left to start writing.</p>
                                 </div>
                             </div>
                         )}
@@ -497,8 +498,8 @@ function EditorContent() {
                 </div>
 
                 {/* Footer Metadata */}
-                <div className="h-12 border-t border-white/[0.03] flex items-center justify-between px-10 bg-[#0a0607]/50">
-                    <div className="flex items-center gap-6 text-[8px] font-black text-white/10 uppercase tracking-[0.4em] italic">
+                <div className="h-20 shrink-0 border-t border-white/[0.03] flex items-center justify-between px-10 bg-[#070505]/40 backdrop-blur-3xl relative z-20">
+                    <div className="flex items-center gap-6 text-[8px] font-black text-white/40 uppercase tracking-[0.4em] italic">
                         <span className="flex items-center gap-2"><Command className="w-2.5 h-2.5" /> System Stable</span>
                         <span className="flex items-center gap-2"><Shield className="w-2.5 h-2.5" /> Secure Session</span>
                     </div>
