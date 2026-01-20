@@ -551,7 +551,7 @@ export default function LandingPage() {
                 <MagneticButton>
                   <Link href="/login" className="bg-mint text-coffee px-16 py-6 rounded-[32px] font-black text-sm uppercase tracking-widest hover:scale-110 transition-all shadow-2xl shadow-mint/20 italic">Sign Up Now</Link>
                 </MagneticButton>
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.6em] italic">System status: Online // Secure</p>
+                <p className="text-[10px] font-black text-white/60 uppercase tracking-[0.6em] italic">System status: Online // Secure</p>
               </div>
             </div>
           </section>
@@ -563,8 +563,8 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="flex flex-col items-center md:items-start gap-6">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center group-hover:bg-mint group-hover:border-mint transition-all">
-                <Rocket className="w-5 h-5 text-white/40 group-hover:text-coffee" />
+              <div className="w-10 h-10 bg-white/5 border border-white/20 rounded-xl flex items-center justify-center group-hover:bg-mint group-hover:border-mint transition-all">
+                <Rocket className="w-5 h-5 text-mint group-hover:text-coffee" />
               </div>
               <span className="text-xl font-black text-white uppercase italic tracking-tighter">scriptGo</span>
             </Link>
@@ -573,7 +573,7 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-12">
             {["Security", "Privacy", "Terms"].map(item => (
-              <Link key={item} href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-white transition-colors italic relative group overflow-hidden">
+              <Link key={item} href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-white/60 hover:text-white transition-colors italic relative group overflow-hidden">
                 <span className="block group-hover:-translate-y-full transition-transform duration-300">{item}</span>
                 <span className="absolute top-full left-0 block group-hover:-translate-y-full transition-transform duration-300 text-mint">{item}</span>
               </Link>

@@ -228,7 +228,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                     <h1 className="text-5xl lg:text-7xl font-black italic tracking-tighter text-white uppercase leading-none">
                                         Create your next <br /><span className="text-gradient">Viral Script.</span>
                                     </h1>
-                                    <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.3em] max-w-sm italic">Easy script writing for social media. Your ideas, perfectly written.</p>
+                                    <p className="text-white/60 text-[10px] font-black uppercase tracking-[0.3em] max-w-sm italic">Easy script writing for social media. Your ideas, perfectly written.</p>
                                 </div>
                                 <div className="flex flex-wrap items-center gap-6 relative z-10 mt-8">
                                     <Link href="/editor" className="flex items-center gap-4 bg-white text-coffee px-10 h-16 rounded-[24px] text-sm font-black uppercase tracking-tighter italic hover:bg-mint transition-all shadow-xl group/btn">
@@ -244,7 +244,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                 <div className="glass-card bg-[#0f090a]/60 p-10 flex flex-col justify-between group hover:border-mint/20 transition-all border-white/5">
                                     <div className="flex justify-between items-center mb-10">
                                         <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-mint group-hover:bg-mint group-hover:text-coffee transition-all"><TrendingUp className="w-6 h-6" /></div>
-                                        <span className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] italic">Performance</span>
+                                        <span className="text-[10px] font-black text-white/60 uppercase tracking-[0.4em] italic">Performance</span>
                                     </div>
                                     <div className="space-y-2">
                                         <div className="text-4xl font-black text-white italic tracking-tighter">94.2%</div>
@@ -261,7 +261,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                     <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-mint group-hover:rotate-6 transition-transform shadow-xl"><Archive className="w-7 h-7" /></div>
                                     <div className="space-y-1">
                                         <div className="text-3xl font-black text-white italic tracking-tighter">{scripts?.length || 0}</div>
-                                        <div className="text-[9px] font-black text-white/20 uppercase tracking-[0.4em] italic">Saved Scripts</div>
+                                        <div className="text-[9px] font-black text-white/60 uppercase tracking-[0.4em] italic">Saved Scripts</div>
                                     </div>
                                 </Link>
                             </div>
@@ -273,7 +273,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                 <div className="flex items-center gap-6">
                                     <div className="text-white font-black text-2xl italic uppercase tracking-tighter">Your Scripts</div>
                                     <div className="h-4 w-px bg-white/10" />
-                                    <div className="text-[10px] font-black text-white/40 uppercase tracking-[0.5em] italic">System Status: Ready</div>
+                                    <div className="text-[10px] font-black text-white/70 uppercase tracking-[0.5em] italic">System Status: Ready</div>
                                 </div>
                                 <div className="flex gap-4">
                                     <button className="px-6 py-3 rounded-xl border border-white/5 text-[10px] font-black text-white/50 uppercase tracking-widest hover:text-white transition-all bg-[#0a0607]">Filter Scripts</button>
@@ -302,7 +302,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                                 <div className="space-y-6">
                                                     <div className="flex items-center gap-3">
                                                         <div className="w-1.5 h-1.5 rounded-full bg-mint animate-pulse" />
-                                                        <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] italic">Script_{script.id.slice(0, 4)}</span>
+                                                        <span className="text-[10px] font-black text-white/70 uppercase tracking-[0.2em] italic">Script_{script.id.slice(0, 4)}</span>
                                                     </div>
                                                     <h4 className="font-black text-xl text-white uppercase italic leading-tight group-hover:text-mint transition-colors line-clamp-2 tracking-tighter">
                                                         {script.title}
@@ -310,7 +310,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                                                 </div>
 
                                                 <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
-                                                    <div className="flex items-center gap-3 text-[9px] font-black text-white/20 uppercase tracking-[0.3em] italic">
+                                                    <div className="flex items-center gap-3 text-[9px] font-black text-white/60 uppercase tracking-[0.3em] italic">
                                                         <Clock className="w-3.5 h-3.5" />
                                                         {new Date(script.created_at).toLocaleDateString()}
                                                     </div>

@@ -118,13 +118,13 @@ export default function CalendarPage() {
                 <div className="flex items-center gap-6">
                     <button
                         onClick={() => setSelectedCalendar(null)}
-                        className="text-[9px] font-black uppercase tracking-[0.4em] text-white/50 hover:text-white transition-colors italic px-4 py-2"
+                        className="text-[9px] font-black uppercase tracking-[0.4em] text-white/80 hover:text-white transition-colors italic px-4 py-2"
                     >
                         History Archive
                     </button>
                     <div className="h-6 w-px bg-white/5" />
                     <button className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all border border-white/5">
-                        <Settings className="w-4 h-4 text-white/40" />
+                        <Settings className="w-4 h-4 text-white/70" />
                     </button>
                 </div>
             </header>

@@ -408,9 +408,9 @@ function EditorContent() {
                                             </button>
                                         </div>
                                     </div>
-                                    <div className={`grid ${showVisuals ? 'grid-cols-[300px_1fr]' : 'grid-cols-1'} bg-white/[0.02] border-b border-white/[0.05] text-[10px] font-black text-white/40 uppercase tracking-[0.5em] italic`}>
+                                    <div className={`grid ${showVisuals ? 'grid-cols-[2fr_3fr]' : 'grid-cols-1'} bg-white/[0.02] border-b border-white/[0.1] text-[10px] font-black text-white/80 uppercase tracking-[0.5em] italic`}>
                                         {showVisuals && (
-                                            <div className="p-8 border-r border-white/10 flex items-center gap-3">
+                                            <div className="p-8 border-r border-white/10 bg-mint/[0.02] flex items-center gap-3 text-mint">
                                                 <Palette className="w-4 h-4" /> Visual Direction
                                             </div>
                                         )}
@@ -425,21 +425,23 @@ function EditorContent() {
                                             initial={{ opacity: 0, x: -10 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: i * 0.05 }}
-                                            className={`grid ${showVisuals ? 'grid-cols-[300px_1fr]' : 'grid-cols-1'} border-b border-white/[0.03] last:border-0 min-h-[120px] group relative focus-within:z-10`}
+                                            className={`grid ${showVisuals ? 'grid-cols-[2fr_3fr]' : 'grid-cols-1'} border-b border-white/[0.05] last:border-0 min-h-[140px] group relative focus-within:z-10`}
                                         >
                                             <div className="absolute inset-0 bg-mint/[0.01] opacity-0 group-focus-within:opacity-100 transition-opacity pointer-events-none" />
                                             {showVisuals && (
-                                                <textarea
-                                                    value={row.visual}
-                                                    onChange={(e) => handleEdit(i, "visual", e.target.value)}
-                                                    className="w-full bg-transparent p-10 text-[11px] text-white/30 focus:text-white focus:bg-white/[0.01] outline-none resize-none h-full border-r border-white/[0.03] transition-all leading-relaxed font-medium italic relative z-10"
-                                                    placeholder="Describe visual sequence..."
-                                                />
+                                                <div className="bg-white/[0.015] border-r border-white/10 relative group-focus-within:bg-mint/[0.02] transition-colors">
+                                                    <textarea
+                                                        value={row.visual}
+                                                        onChange={(e) => handleEdit(i, "visual", e.target.value)}
+                                                        className="w-full bg-transparent p-10 text-[12px] text-white/70 focus:text-white outline-none resize-none h-full transition-all leading-relaxed font-semibold italic relative z-10 placeholder:text-white/30"
+                                                        placeholder="Describe visual sequence..."
+                                                    />
+                                                </div>
                                             )}
                                             <textarea
                                                 value={row.audio}
                                                 onChange={(e) => handleEdit(i, "audio", e.target.value)}
-                                                className="w-full bg-transparent p-10 text-base text-white focus:bg-mint/[0.03] outline-none resize-none h-full transition-all font-semibold leading-relaxed italic relative z-10"
+                                                className="w-full bg-transparent p-10 text-lg text-white focus:bg-mint/[0.04] outline-none resize-none h-full transition-all font-bold leading-relaxed italic relative z-10 placeholder:text-white/40"
                                                 placeholder="Write script dialog..."
                                             />
                                         </motion.div>
