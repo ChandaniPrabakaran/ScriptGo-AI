@@ -250,11 +250,11 @@ export default function LoginPage() {
                             <button
                                 type="button"
                                 onClick={() => setIsSignUp(!isSignUp)}
-                                className="w-full text-center text-white/10 hover:text-mint transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
+                                className="w-full text-center text-mint hover:text-white transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
                             >
-                                <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
+                                <div className="h-px bg-mint/20 flex-1 group-hover:bg-white/20 transition-all" />
                                 {isSignUp ? "Already have an account? Login" : "New here? Register"}
-                                <div className="h-px bg-white/5 flex-1 group-hover:bg-mint/20 transition-all" />
+                                <div className="h-px bg-mint/20 flex-1 group-hover:bg-white/20 transition-all" />
                             </button>
                         </div>
                     </form>
