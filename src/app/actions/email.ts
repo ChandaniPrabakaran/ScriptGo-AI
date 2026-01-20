@@ -107,3 +107,50 @@ export async function requestPasswordReset(email: string, origin: string) {
         return { success: false, error };
     }
 }
+
+export async function sendVerificationEmail(email: string, verificationLink: string) {
+    try {
+        await transporter.sendMail({
+            from: `"scriptGo" <${process.env.EMAIL_USER}>`,
+            to: email,
+            subject: "Verify your scriptGo account",
+            html: `
+                <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #0d0d0d; color: #ffffff; border-radius: 20px;">
+                    <h1 style="color: #B4DBC0; font-style: italic; text-transform: uppercase;">Verify Account</h1>
+                    <p style="font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.7);">Ready to start generating viral scripts? Please verify your account to get started.</p>
+                    <a href="${verificationLink}" style="display: inline-block; margin-top: 20px; background-color: #B4DBC0; color: #0d0d0d; padding: 15px 30px; border-radius: 12px; font-weight: bold; text-decoration: none; text-transform: uppercase; font-size: 12px;">Verify Account</a>
+                    <p style="margin-top: 40px; font-size: 10px; color: rgba(255,255,255,0.3); font-style: italic;">Powered by scriptGo // Strategy Engine</p>
+                </div>
+            `
+        });
+        return { success: true };
+    } catch (error) {
+        console.error("Verification email error:", error);
+        return { success: false, error };
+    }
+}
+
+export async function requestSignupVerification(email: string, password: string, origin: string) {
+    try {
+        const supabase = createAdminClient();
+        const { data, error } = await supabase.auth.admin.generateLink({
+            type: 'signup',
+            email: email,
+            password: password,
+            options: {
+                redirectTo: `${origin}/auth/callback?next=/dashboard`
+            }
+        });
+
+        if (error) throw error;
+
+        if (data.properties?.action_link) {
+            return await sendVerificationEmail(email, data.properties.action_link);
+        }
+
+        return { success: false, error: "Link generation failed" };
+    } catch (error) {
+        console.error("Request signup verification error:", error);
+        return { success: false, error };
+    }
+}

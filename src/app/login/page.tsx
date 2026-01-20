@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { sendWelcomeEmail, requestPasswordReset } from "@/app/actions/email";
+import { sendWelcomeEmail, requestPasswordReset, requestSignupVerification } from "@/app/actions/email";
 
 const quotes = [
     { text: "The first draft is just you telling yourself the story.", author: "Terry Pratchett" },
@@ -43,19 +43,13 @@ export default function LoginPage() {
 
         try {
             if (isSignUp) {
-                const { data, error } = await supabase.auth.signUp({
-                    email,
-                    password,
-                    options: {
-                        emailRedirectTo: `${window.location.origin}/auth/callback`,
-                    },
-                });
-                if (error) throw error;
-
-                // Send welcome email via Resend
-                await sendWelcomeEmail(email);
-
-                alert("Verification email sent accurately. Please check your inbox.");
+                const result = await requestSignupVerification(email, password, window.location.origin);
+                if (result.success) {
+                    await sendWelcomeEmail(email);
+                    alert("Verification link sent! Please check your email and click the link to activate your account.");
+                } else {
+                    setError("Failed to generate verification link. Try again.");
+                }
             } else {
                 const { error } = await supabase.auth.signInWithPassword({ email, password });
                 if (error) throw error;
@@ -78,7 +72,7 @@ export default function LoginPage() {
         try {
             const result = await requestPasswordReset(email, window.location.origin);
             if (result.success) {
-                alert("Password reset instructions sent via Resend.");
+                alert("Password reset instructions have been sent to your email.");
             } else {
                 alert("Failed to send reset email. Check console.");
             }
