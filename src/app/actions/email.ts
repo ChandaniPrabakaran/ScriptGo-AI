@@ -1,13 +1,13 @@
 "use server";
 
-import { resend } from "@/lib/resend";
+import { transporter } from "@/lib/nodemailer";
 import { ReactNode } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function sendWelcomeEmail(email: string) {
     try {
-        await resend.emails.send({
-            from: "scriptGo <onboarding@resend.dev>",
+        await transporter.sendMail({
+            from: `"scriptGo" <${process.env.EMAIL_USER}>`,
             to: email,
             subject: "Welcome to scriptGo!",
             html: `
@@ -32,16 +32,16 @@ export async function sendWelcomeEmail(email: string) {
 export async function sendScriptToEmail(email: string, title: string, content: any[]) {
     try {
         const scriptHtml = content.map((row: any) => `
-            <div style="margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.02); border-left: 2px solid #B4DBC0;">
-                <p style="color: #B4DBC0; font-size: 10px; text-transform: uppercase; font-weight: bold;">Visual Direction</p>
-                <p style="font-style: italic; color: rgba(255,255,255,0.6); margin-top: 5px;">${row.visual}</p>
-                <p style="color: #ffffff; font-size: 10px; text-transform: uppercase; font-weight: bold; margin-top: 15px;">Script Content</p>
-                <p style="font-weight: 500; font-size: 14px; margin-top: 5px;">${row.audio}</p>
+            <div style="margin-bottom: 20px; padding: 15px; background: rgba(18,12,13,0.05); border-left: 2px solid #B4DBC0;">
+                <p style="color: #B4DBC0; font-size: 10px; text-transform: uppercase; font-weight: bold; margin: 0;">Visual Direction</p>
+                <p style="font-style: italic; color: #666; margin-top: 5px; margin-bottom: 15px;">${row.visual}</p>
+                <p style="color: #333; font-size: 10px; text-transform: uppercase; font-weight: bold; margin: 0;">Script Content</p>
+                <p style="font-weight: 500; font-size: 14px; margin-top: 5px; margin-bottom: 0;">${row.audio}</p>
             </div>
         `).join("");
 
-        await resend.emails.send({
-            from: "scriptGo <onboarding@resend.dev>",
+        await transporter.sendMail({
+            from: `"scriptGo" <${process.env.EMAIL_USER}>`,
             to: email,
             subject: `Your Script: ${title}`,
             html: `
@@ -64,8 +64,8 @@ export async function sendScriptToEmail(email: string, title: string, content: a
 
 export async function sendPasswordResetEmail(email: string, resetLink: string) {
     try {
-        await resend.emails.send({
-            from: "scriptGo <onboarding@resend.dev>",
+        await transporter.sendMail({
+            from: `"scriptGo" <${process.env.EMAIL_USER}>`,
             to: email,
             subject: "Reset your scriptGo password",
             html: `
