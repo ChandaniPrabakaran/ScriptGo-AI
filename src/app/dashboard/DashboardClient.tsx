@@ -120,7 +120,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                 </div>
 
                 <nav className="flex-1 p-6 space-y-4">
-                    <p className="hidden lg:block px-4 text-[9px] font-black text-white/50 uppercase tracking-[0.4em] mb-4 italic">Services</p>
+                    <p className="hidden lg:block px-4 text-[9px] font-black text-white/70 uppercase tracking-[0.4em] mb-4 italic">Services</p>
                     {[
                         { icon: <Layout />, label: "Dashboard", href: "/dashboard" },
                         { icon: <Map />, label: "Plan Month", href: "/calendar" },
@@ -130,7 +130,7 @@ export default function DashboardClient({ scripts, userEmail }: { scripts: any[]
                         <Link
                             key={item.label}
                             href={item.href}
-                            className="flex items-center justify-center lg:justify-start gap-4 p-4 lg:px-5 lg:py-4 rounded-2xl hover:bg-white/5 transition-all text-[11px] font-black uppercase tracking-widest text-white/60 hover:text-white group relative"
+                            className="flex items-center justify-center lg:justify-start gap-4 p-4 lg:px-5 lg:py-4 rounded-2xl hover:bg-white/5 transition-all text-[11px] font-black uppercase tracking-widest text-white/90 hover:text-white group relative"
                         >
                             <span className="group-hover:text-mint group-hover:scale-110 transition-all duration-300">{item.icon}</span>
                             <span className="hidden lg:block">{item.label}</span>
