@@ -250,19 +250,19 @@ export default function LoginPage() {
                             <button
                                 type="button"
                                 onClick={() => setIsSignUp(!isSignUp)}
-                                className="w-full text-center text-mint hover:text-white transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
+                                className="w-full text-center text-white/60 hover:text-mint transition-all text-[10px] font-black uppercase tracking-[0.5em] italic flex items-center justify-center gap-4 group"
                             >
-                                <div className="h-px bg-mint/20 flex-1 group-hover:bg-white/20 transition-all" />
+                                <div className="h-px bg-white/10 flex-1 group-hover:bg-mint/40 transition-all" />
                                 {isSignUp ? "Already have an account? Login" : "New here? Register"}
-                                <div className="h-px bg-mint/20 flex-1 group-hover:bg-white/20 transition-all" />
+                                <div className="h-px bg-white/10 flex-1 group-hover:bg-mint/40 transition-all" />
                             </button>
                         </div>
                     </form>
 
                     {/* Metadata Footer */}
-                    <div className="flex items-center justify-between text-[8px] font-black text-white/10 uppercase tracking-[0.5em] italic pt-16 mt-4 border-t border-white/[0.03]">
+                    <div className="flex items-center justify-between text-[8px] font-black text-white/40 uppercase tracking-[0.5em] italic pt-16 mt-4 border-t border-white/[0.03]">
                         <div className="flex items-center gap-3">
-                            <ShieldCheck className="w-4 h-4 text-mint/40" /> SSL SECURE AUTH
+                            <ShieldCheck className="w-4 h-4 text-mint" /> SSL SECURE AUTH
                         </div>
                         <div className="flex items-center gap-3">
                             <Command className="w-3 h-3" /> scriptGo v3.5
